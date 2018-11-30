@@ -1,0 +1,132 @@
+# Tables
+
+
+# Assumptions
+These tables satisfy the following assumptions: $1,\dots,n$ are entries; $a_1,\dots,a_m$ are column labels of the category $A$; $b_1,\dots,b_k$ are row labels of the category $B$.
+
+# Reference Ruleset
+A reference ruleset designed for this task is shown in Fig.~\ref{fig:illustrative_example},\,\textit{e}. 
+It contains only 7 rules that are executed in the following order:
+(1) data cleansing, (2) entry generation, (3) label generation, (4) associating entries with column labels, 
+(5) associating entries with row labels, (6) categorizing column labels, and (7) categorizing row labels.
+
+***
+
+## Pure CRL
+```
+import ru.icc.td.tabbyxl.model.*
+import ru.icc.td.tabbyxl.model.style.*
+
+rule #1
+  when
+    cell $c: $c.text == "NA"
+  then
+    set text "" to $c
+end
+
+rule #2
+  when
+    cell $c: ($c.cl % 2) == 0, !$c.blank
+  then
+    new entry $c
+end
+
+rule #3
+  when
+    cell $c: ($c.cl % 2) == 1
+  then
+    new label $c
+end
+
+rule #4
+  when
+    entry $e
+    label $l: $l.cell.cr == $e.cell.cr
+  then
+    add label $l to $e
+end
+
+rule #5
+  when
+    entry $e
+    label $l: $l.cell.rt == $e.cell.rt, $l.cell.cl == $e.cell.cl - 1
+  then
+    add label $l to $e
+end
+
+rule #6
+  when
+    label $l: $l.cell.rt == 1
+  then
+    set category "A" to $l
+end
+
+rule #7
+  when
+    label $l: $l.cell.rt > 1
+  then
+    set category "B" to $l
+end
+```
+
+***
+
+## CRL-dialect as DSL of Drools
+```
+import ru.icc.td.tabbyxl.model.*
+import ru.icc.td.tabbyxl.model.style.*
+
+rule #1 lock-on-active
+  when
+    cell $c: $c.text == "NA"
+  then
+    set text "" to $c
+    update $c
+end
+
+rule #2 lock-on-active
+  when
+    cell $c: ($c.cl % 2) == 0, !$c.blank
+  then
+    new entry $c
+    update $c
+end
+
+rule #3 lock-on-active
+  when
+    cell $c: ($c.cl % 2) == 1
+  then
+    new label $c
+    update $c
+end
+
+rule #4 no-loop true
+  when
+    entry $e
+    label $l: $l.cell.cr == $e.cell.cr
+  then
+    add label $l to $e
+end
+
+rule #5 no-loop true
+  when
+    entry $e
+    label $l: $l.cell.rt == $e.cell.rt, $l.cell.cl == $e.cell.cl - 1
+  then
+    add label $l to $e
+end
+
+rule #6 no-loop true
+  when
+    label $l: $l.cell.rt == 1
+  then
+    set category "A" to $l
+end
+
+rule #7 no-loop true
+  when
+    label $l: $l.cell.rt > 1
+  then
+    set category "B" to $l
+end
+```
