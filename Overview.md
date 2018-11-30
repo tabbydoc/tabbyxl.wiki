@@ -19,9 +19,9 @@
 
 ## [CRL Language](CRL-Language)
 
-# Usage
+# How-to Run
 
-## Params
+## [Usage](../blob/master/Usage.md)
 
 ## Run with CRL2J
 
