@@ -7,8 +7,8 @@ We deliberately resort to the two-way references between the layers to provide c
 
 ## Physical Layer
 
-`Cell` object represents common features of a cell that can be presented in tagged documents of well-known formats, such as Excel, Word, or HTML.
-We define `Cell` as a set of the following attributes:
+[`CCell`](../blob/master/src/main/java/ru/icc/td/tabbyxl/model/CCell.java) class represents common cell features that can be presented in tagged documents of well-known formats, such as Excel, Word, or HTML.
+`CCell` object is a cell with the following attributes:
 
 * _Location_: `cl` --- left column, `rt` --- top row, `cr` --- right column, and `rb` --- bottom row. A cell located on several consecutive rows and columns covers a few grid tiles, which always compose a rectangle. Moreover, two cells cannot overlap each other. 
 * _Style_: `font` --- font features (`name`, `color`, `height`, etc.), `bgColor` and `fgColor` --- background and foreground colors, `rotation` --- text rotation, `horzAlignment` and `vertAlignment` --- horizontal and vertical alignment, `leftBorder`, `topBorder`, `rightBorder`, and `bottomBorder` --- border features (types, colors), and `style` encapsulates the listed attributes.
