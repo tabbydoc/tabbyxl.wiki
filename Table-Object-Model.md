@@ -3,7 +3,7 @@ It includes two interrelated layers: _physical_ represented by the collection of
 and _logical_ that consists of three collections of entries (values), labels (keys), and categories (concepts).
 We deliberately resort to the two-way references between the layers to provide convenient access to their objects in table analysis and interpretation rules.
 
-<img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/table_object_model.png" alt="Table object model" width="400"/>
+<img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/table_object_model.png" alt="Table object model" width="350"/>
 
 ## Physical Layer
 
