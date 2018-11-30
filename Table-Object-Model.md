@@ -1,10 +1,38 @@
+# Concepts
+
+* A cell is characterized by the position (coordinates) in the column and row space, style, and content.
+* A cell can be located on several consecutive rows and columns, covering several grid tiles which always form a rectangle.
+* A cell can contain only text not images.
+* One cell can contain several data items simultaneously.
+
+***
+
+Moreover, the class of processed tables is also restricted by the following general assumptions about relationships of cells.
+\begin{itemize}
+\item A cell can serve as either entry or label. 
+The terms ``entry'' and ``label'' correspond to the meaning that was suggested in the paper \citep{Wang1996}.
+An entry represents a data value and a label describes (addresses) entries. 
+\item A label can address entries and other labels either in rows or columns only 
+thus labels can form hierarchical relationships among themselves. 
+\item A label can be a value of a dimension.
+\end{itemize}
+
+***
+<img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/table_concepts.png" alt="Table Concepts" width="500"/>
+
+***
+
+# Model
+
 The model is designed for representing both a physical structure and logical data items of an arbitrary table in the process of its analysis and interpretation.
-
-<img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/table_object_model.png" alt="Table object model" width="350"/>
-
 It includes two interrelated layers: _physical_ represented by the collection of cells 
 and _logical_ that consists of three collections of _entries_ (values), _labels_ (keys), and _categories_ (concepts).
 We deliberately resort to the two-way references between the layers to provide convenient access to their objects in table analysis and interpretation rules.
+
+***
+<img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/table_object_model.png" alt="Table object model" width="350"/>
+
+***
 
 ## Physical Layer
 
