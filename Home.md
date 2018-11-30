@@ -1,5 +1,5 @@
 Welcome to the TabbyXL wiki!
 
-* Concepts
-* CRL Overview
+* [Overview](overview)
+* [CRL Language](CRL Language)
 * [Example](example)
