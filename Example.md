@@ -2,7 +2,7 @@
 
 
 # Assumptions
-These tables satisfy the following assumptions: $1,\dots,n$ are entries; $a_1,\dots,a_m$ are column labels of the category $A$; $b_1,\dots,b_k$ are row labels of the category $B$.
+These tables satisfy the following assumptions: `1`,...,`n` are entries; `a1`,...,`am` are column labels of the category `A`; `b1`,...,`bk` are row labels of the category `B`.
 
 # Reference Ruleset
 A reference ruleset designed for this task is shown in Fig.~\ref{fig:illustrative_example},\,\textit{e}. 
