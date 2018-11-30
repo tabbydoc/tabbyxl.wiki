@@ -1,5 +1,5 @@
 The table object model is designed for representing both a physical structure and logical data items of an arbitrary table in the process of its analysis and interpretation (see Fig. 1).
-It includes two interrelated layers: _physical _ represented by the collection of cells 
+It includes two interrelated layers: _physical_ represented by the collection of cells 
 and _logical_ that consists of three collections of entries (values), labels (keys), and categories (concepts).
 We deliberately resort to the two-way references between the layers to provide convenient access to their objects in table analysis and interpretation rules.
 
