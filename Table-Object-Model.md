@@ -38,16 +38,16 @@ c6=(cl=2,rt=4,cr=2,rb=4,text="11.2",type=NUMERIC)
 
 ## Logical Layer
 
-[`CEntry`](../blob/master/src/main/java/ru/icc/td/tabbyxl/model/CEntry.java) object serves to represent a data value of a table. It consists of the following attributes: `value` — a value (text), 
-`labels` — a set of labels associated with this entry, and `cell` — the physical layer reference to a cell as its origin that serves as data provenance. 
+[`CEntry`](../blob/master/src/main/java/ru/icc/td/tabbyxl/model/CEntry.java) object is an entry of a table. It consists of the following attributes: _value_ — a value (text), 
+_labels_ — a set of labels associated with this entry, and _cell_ — a reference to a cell as its origin that serves as data provenance. 
 An entry can be associated with only one label in each category.
 
-[`CLabel`](../blob/master/src/main/java/ru/icc/td/tabbyxl/model/CLabel.java) represents a label (key) that addresses one or more entries (data values). It is defined as follows: `value` — a value (text), 
-`children` — a set of labels which are children of this label, 
-`parent` — its parent label, `category` — an associated category, `cell` — the physical layer reference to a cell as its origin (data provenance). 
+[`CLabel`](../blob/master/src/main/java/ru/icc/td/tabbyxl/model/CLabel.java) object is a label (key) that addresses one or more entries (data values). It is defined as follows: _value_ — a value (text), 
+_children_ — a set of labels which are children of this label, 
+_parent_ — its parent label, _category_ — an associated category, _cell_ — a reference to a cell as its origin (data provenance). 
 
-[`CCategory`](../blob/master/src/main/java/ru/icc/td/tabbyxl/model/CCategory.java) models a category of labels as follows: `name` — an internal name, 
-`URI` — a uniform resource identifier representing this category (concept) in an external vocabulary, `labels` — a set of its labels.
+[`CCategory`](../blob/master/src/main/java/ru/icc/td/tabbyxl/model/CCategory.java) is a category of labels as follows: _name_ — an internal name, 
+_URI_ — a uniform resource identifier representing this category (concept) in an external vocabulary, _labels_ — a set of its labels.
 Each label is associated with only one category. Labels combined into a category can be organized as one or more trees.
 
 This layer allows representing items differently depending on table transformation goals.
