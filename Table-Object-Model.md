@@ -38,15 +38,15 @@ c6=(cl=2,rt=4,cr=2,rb=4,text="11.2",type=NUMERIC)
 
 ## Logical Layer
 
-[`Entry`](../blob/master/src/main/java/ru/icc/td/tabbyxl/model/CEntry.java) object serves to represent a data value of a table. It consists of the following attributes: `value` — a value (text), 
+[`CEntry`](../blob/master/src/main/java/ru/icc/td/tabbyxl/model/CEntry.java) object serves to represent a data value of a table. It consists of the following attributes: `value` — a value (text), 
 `labels` — a set of labels associated with this entry, and `cell` — the physical layer reference to a cell as its origin that serves as data provenance. 
 An entry can be associated with only one label in each category.
 
-[`Label`](../blob/master/src/main/java/ru/icc/td/tabbyxl/model/CLabel.java) represents a label (key) that addresses one or more entries (data values). It is defined as follows: `value` — a value (text), 
+[`CLabel`](../blob/master/src/main/java/ru/icc/td/tabbyxl/model/CLabel.java) represents a label (key) that addresses one or more entries (data values). It is defined as follows: `value` — a value (text), 
 `children` — a set of labels which are children of this label, 
 `parent` — its parent label, `category` — an associated category, `cell` — the physical layer reference to a cell as its origin (data provenance). 
 
-[`Category`](../blob/master/src/main/java/ru/icc/td/tabbyxl/model/CCategory.java) models a category of labels as follows: `name` — an internal name, 
+[`CCategory`](../blob/master/src/main/java/ru/icc/td/tabbyxl/model/CCategory.java) models a category of labels as follows: `name` — an internal name, 
 `URI` — a uniform resource identifier representing this category (concept) in an external vocabulary, `labels` — a set of its labels.
 Each label is associated with only one category. Labels combined into a category can be organized as one or more trees.
 
