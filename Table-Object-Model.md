@@ -20,7 +20,7 @@ It deliberately resorts to the two-way references between the layers to provide 
 * _Annotation_: _mark_ — a user-defined word or phrase to annotate the cell.
 * _Logical layer references_: _entries_ (a set of entries) and _labels_ (a set of labels) originated from this cell. One cell can contain several entries and labels at the same time. 
 
-For example, an initial state of some cells (`c1`,...,`c6`) shown above can be represented as follows:
+For example, an initial state of some cells (`c1`,...,`c6`) shown in the picture above can be represented as follows:
 
 ```
 c1=(cl=1,rt=1,cr=1,rb=2,text=null)
@@ -46,7 +46,7 @@ An entry can be associated with only one label in each category.
 Each label is associated with only one category. Labels combined into a category can be organized as one or more trees.
 
 This layer allows representing items differently depending on table transformation goals.
-For example, one of the possible target can generate the entry (`e1`), labels (`l1`,...,`l5`), and categories (`d1`,...,`d4`) for the table shown above:
+For example, one of the possible goals can generate the entry (`e1`), labels (`l1`,...,`l5`), and categories (`d1`,...,`d4`) from the table shown in the picture above as follows:
 
 ```
 e1=(value="11200", labels={l1,l2,l3,l5}, cell=c6)
