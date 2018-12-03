@@ -1,5 +1,10 @@
 The model is designed for representing both a physical structure and logical data items of an arbitrary table in the process of its analysis and interpretation. The picture below demonstrates the data items of the model (cells, entries, labels, and categories)
 
+The model is implemented by the package [`ru.icc.td.tabbyxl.model`](../tree/master/src/main/java/ru/icc/td/tabbyxl/model).
+The classes of the package correspond to naming conventions of `JavaBeans` specification.
+Data items of the model (cells, entries, labels, and categories) are objects of these classes. 
+They can be asserted as facts into the working memory of any rule engine that is compatible with `JSR-94` specification.
+
 <p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/table_concepts.png" alt="Table Concepts" width="500"/></p>
 
 The model includes two interrelated layers: _physical_ represented by the collection of cells 
@@ -60,8 +65,3 @@ d2=(name="FISCAL YEAR", labels={l2,...})
 d3=(name="CURRENCY", labels={l3,...})
 d4=(name="PRODUCT", labels={l4,l5,...})
 ```
-
-The model is implemented by the package [`ru.icc.td.tabbyxl.model`](../tree/master/src/main/java/ru/icc/td/tabbyxl/model).
-The classes of the package correspond to naming conventions of `JavaBeans` specification.
-Data items of the model (cells, entries, labels, and categories) are objects of these classes. 
-They can be asserted as facts into the working memory of any rule engine that is compatible with `JSR-94` specification.
