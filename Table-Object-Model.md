@@ -14,9 +14,9 @@ It deliberately resorts to the two-way references between the layers to provide 
 
 `CCell` object represents a cell with the following features:
 
-* _Location_: `cl` — left column, `rt` — top row, `cr` — right column, and `rb` — bottom row. A cell can be located on several consecutive rows and columns, covering a few grid tiles, which always compose a rectangle. Moreover, two cells cannot overlap each other. 
+* _Location_: _cl_ — left column, _rt_ — top row, _cr_ — right column, and _rb_ — bottom row. A cell can be located on several consecutive rows and columns, covering a few grid tiles, which always compose a rectangle. Moreover, two cells cannot overlap each other. 
 * _Style_ ([`CStyle`](../blob/master/src/main/java/ru/icc/td/tabbyxl/model/style/CStyle.java)): _font_ ([`CFont`](../blob/master/src/main/java/ru/icc/td/tabbyxl/model/style/CFont.java)) — font features (_name_, _color_, _height_, etc.), _bgColor_ and _fgColor_ --- background and foreground colors, _rotation_ — text rotation, _horzAlignment_ ([`HorzAlignment`](../blob/master/src/main/java/ru/icc/td/tabbyxl/model/style/HorzAlignment.java)) and _vertAlignment_ ([`VertAlignment`](../blob/master/src/main/java/ru/icc/td/tabbyxl/model/style/VertAlignment.java)) — horizontal and vertical alignment, _leftBorder_, _topBorder_, _rightBorder_, and _bottomBorder_ ([`CBorder`](../blob/master/src/main/java/ru/icc/td/tabbyxl/model/style/CBorder.java)) — border features (types, colors, ect.).
-* _Content_: _text_ — textual content, _indent_, and _type_ ([`CellType`](../blob/master/src/main/java/ru/icc/td/tabbyxl/model/CellType.java)) — its literal data type (`NUMERIC`, `DATE`, `STRING`, etc.).
+* _Content_: _text_ — textual content, _indent_, and _type_ ([`CellType`](../blob/master/src/main/java/ru/icc/td/tabbyxl/model/CellType.java)) — its literal data type (_NUMERIC_, _DATE_, _STRING_, etc.).
 * _Annotation_: _mark_ — a user-defined word or phrase to annotate the cell.
 * _Logical layer references_: _entries_ (a set of entries) and _labels_ (a set of labels) originated from this cell. One cell can contain several entries and labels at the same time. 
 
