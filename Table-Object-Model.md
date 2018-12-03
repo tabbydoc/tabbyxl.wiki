@@ -1,29 +1,11 @@
-Moreover, the class of processed tables is also restricted by the following general assumptions about relationships of cells.
-\begin{itemize}
-\item A cell can serve as either entry or label. 
-The terms ``entry'' and ``label'' correspond to the meaning that was suggested in the paper \citep{Wang1996}.
-An entry represents a data value and a label describes (addresses) entries. 
-\item A label can address entries and other labels either in rows or columns only 
-thus labels can form hierarchical relationships among themselves. 
-\item A label can be a value of a dimension.
-\end{itemize}
-
-***
 <img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/table_concepts.png" alt="Table Concepts" width="500"/>
-
-***
-
-# Model
 
 The model is designed for representing both a physical structure and logical data items of an arbitrary table in the process of its analysis and interpretation.
 It includes two interrelated layers: _physical_ represented by the collection of cells 
 and _logical_ that consists of three collections of _entries_ (values), _labels_ (keys), and _categories_ (concepts).
 We deliberately resort to the two-way references between the layers to provide convenient access to their objects in table analysis and interpretation rules.
 
-***
 <img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/table_object_model.png" alt="Table object model" width="350"/>
-
-***
 
 ## Physical Layer
 
@@ -32,10 +14,10 @@ We deliberately resort to the two-way references between the layers to provide c
 `CCell` object represents a cell with the following features:
 
 * _Location_: `cl` --- left column, `rt` --- top row, `cr` --- right column, and `rb` --- bottom row. A cell can be located on several consecutive rows and columns, covering a few grid tiles, which always compose a rectangle. Moreover, two cells cannot overlap each other. 
-* _Style_ ([`CStyle`](../blob/master/src/main/java/ru/icc/td/tabbyxl/model/style/CStyle.java)): `font` ([`CFont`](../blob/master/src/main/java/ru/icc/td/tabbyxl/model/style/CFont.java)) --- font features (`name`, `color`, `height`, etc.), `bgColor` and `fgColor` --- background and foreground colors, `rotation` --- text rotation, `horzAlignment` and `vertAlignment` --- horizontal and vertical alignment, `leftBorder`, `topBorder`, `rightBorder`, and `bottomBorder` --- border features (types, colors), and `style` encapsulates the listed attributes.
-* _Content_: `text` --- textual content, `indent` --- indent, and `type` --- its literal data type (`NUMERIC`, `DATE`, `STRING`, etc.).
-* _Annotation_: `mark` --- a user-defined word or phrase to annotate the cell.
-* _Logical layer references_: `entries` (a set of entries) and `labels` (a set of labels) originated from this cell. Thus, a cell can contain several entries and labels. 
+* _Style_ ([`CStyle`](../blob/master/src/main/java/ru/icc/td/tabbyxl/model/style/CStyle.java)): _font_ ([`CFont`](../blob/master/src/main/java/ru/icc/td/tabbyxl/model/style/CFont.java)) --- font features (_name_, _color_, _height_, etc.), _bgColor_ and _fgColor_ --- background and foreground colors, _rotation_ --- text rotation, _horzAlignment_ ([`HorzAlignment`](../blob/master/src/main/java/ru/icc/td/tabbyxl/model/style/HorzAlignment.java)) and _vertAlignment_ ([`VertAlignment`](../blob/master/src/main/java/ru/icc/td/tabbyxl/model/style/VertAlignment.java)) --- horizontal and vertical alignment, _leftBorder_, _topBorder_, _rightBorder_, and _bottomBorder_ ([`CBorder`](../blob/master/src/main/java/ru/icc/td/tabbyxl/model/style/CBorder.java)) --- border features (types, colors, ect.).
+* _Content_: _text_ --- textual content, _indent_, and _type_ ([`CellType`](../blob/master/src/main/java/ru/icc/td/tabbyxl/model/CellType.java)) --- its literal data type (`NUMERIC`, `DATE`, `STRING`, etc.).
+* _Annotation_: _mark_ --- a user-defined word or phrase to annotate the cell.
+* _Logical layer references_: _entries_ (a set of entries) and _labels_ (a set of labels) originated from this cell. One cell can contain several entries and labels at the same time. 
 
 For example, an initial state of some cells (`c1`,...,`c6`) shown above can be represented as follows:
 
