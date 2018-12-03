@@ -14,10 +14,10 @@ It deliberately resorts to the two-way references between the layers to provide 
 
 `CCell` object represents a cell with the following features:
 
-* _Location_: `cl` --- left column, `rt` --- top row, `cr` --- right column, and `rb` --- bottom row. A cell can be located on several consecutive rows and columns, covering a few grid tiles, which always compose a rectangle. Moreover, two cells cannot overlap each other. 
-* _Style_ ([`CStyle`](../blob/master/src/main/java/ru/icc/td/tabbyxl/model/style/CStyle.java)): _font_ ([`CFont`](../blob/master/src/main/java/ru/icc/td/tabbyxl/model/style/CFont.java)) --- font features (_name_, _color_, _height_, etc.), _bgColor_ and _fgColor_ --- background and foreground colors, _rotation_ --- text rotation, _horzAlignment_ ([`HorzAlignment`](../blob/master/src/main/java/ru/icc/td/tabbyxl/model/style/HorzAlignment.java)) and _vertAlignment_ ([`VertAlignment`](../blob/master/src/main/java/ru/icc/td/tabbyxl/model/style/VertAlignment.java)) --- horizontal and vertical alignment, _leftBorder_, _topBorder_, _rightBorder_, and _bottomBorder_ ([`CBorder`](../blob/master/src/main/java/ru/icc/td/tabbyxl/model/style/CBorder.java)) --- border features (types, colors, ect.).
-* _Content_: _text_ --- textual content, _indent_, and _type_ ([`CellType`](../blob/master/src/main/java/ru/icc/td/tabbyxl/model/CellType.java)) --- its literal data type (`NUMERIC`, `DATE`, `STRING`, etc.).
-* _Annotation_: _mark_ --- a user-defined word or phrase to annotate the cell.
+* _Location_: `cl` — left column, `rt` — top row, `cr` — right column, and `rb` — bottom row. A cell can be located on several consecutive rows and columns, covering a few grid tiles, which always compose a rectangle. Moreover, two cells cannot overlap each other. 
+* _Style_ ([`CStyle`](../blob/master/src/main/java/ru/icc/td/tabbyxl/model/style/CStyle.java)): _font_ ([`CFont`](../blob/master/src/main/java/ru/icc/td/tabbyxl/model/style/CFont.java)) — font features (_name_, _color_, _height_, etc.), _bgColor_ and _fgColor_ --- background and foreground colors, _rotation_ — text rotation, _horzAlignment_ ([`HorzAlignment`](../blob/master/src/main/java/ru/icc/td/tabbyxl/model/style/HorzAlignment.java)) and _vertAlignment_ ([`VertAlignment`](../blob/master/src/main/java/ru/icc/td/tabbyxl/model/style/VertAlignment.java)) — horizontal and vertical alignment, _leftBorder_, _topBorder_, _rightBorder_, and _bottomBorder_ ([`CBorder`](../blob/master/src/main/java/ru/icc/td/tabbyxl/model/style/CBorder.java)) — border features (types, colors, ect.).
+* _Content_: _text_ — textual content, _indent_, and _type_ ([`CellType`](../blob/master/src/main/java/ru/icc/td/tabbyxl/model/CellType.java)) — its literal data type (`NUMERIC`, `DATE`, `STRING`, etc.).
+* _Annotation_: _mark_ — a user-defined word or phrase to annotate the cell.
 * _Logical layer references_: _entries_ (a set of entries) and _labels_ (a set of labels) originated from this cell. One cell can contain several entries and labels at the same time. 
 
 For example, an initial state of some cells (`c1`,...,`c6`) shown above can be represented as follows:
@@ -33,16 +33,16 @@ c6=(cl=2,rt=4,cr=2,rb=4,text="11.2",type=NUMERIC)
 
 ## Logical Layer
 
-[`Entry`](../blob/master/src/main/java/ru/icc/td/tabbyxl/model/CEntry.java) object serves to represent a data value of a table. It consists of the following attributes: `value` --- a value (text), 
-`labels` --- a set of labels associated with this entry, and `cell` --- the physical layer reference to a cell as its origin that serves as data provenance. 
+[`Entry`](../blob/master/src/main/java/ru/icc/td/tabbyxl/model/CEntry.java) object serves to represent a data value of a table. It consists of the following attributes: `value` — a value (text), 
+`labels` — a set of labels associated with this entry, and `cell` — the physical layer reference to a cell as its origin that serves as data provenance. 
 An entry can be associated with only one label in each category.
 
-[`Label`](../blob/master/src/main/java/ru/icc/td/tabbyxl/model/CLabel.java) represents a label (key) that addresses one or more entries (data values). It is defined as follows: `value` --- a value (text), 
-`children` --- a set of labels which are children of this label, 
-`parent` --- its parent label, `category` --- an associated category, `cell` --- the physical layer reference to a cell as its origin (data provenance). 
+[`Label`](../blob/master/src/main/java/ru/icc/td/tabbyxl/model/CLabel.java) represents a label (key) that addresses one or more entries (data values). It is defined as follows: `value` — a value (text), 
+`children` — a set of labels which are children of this label, 
+`parent` — its parent label, `category` — an associated category, `cell` — the physical layer reference to a cell as its origin (data provenance). 
 
-[`Category`](../blob/master/src/main/java/ru/icc/td/tabbyxl/model/CCategory.java) models a category of labels as follows: `name` --- an internal name, 
-`URI` --- a uniform resource identifier representing this category (concept) in an external vocabulary, `labels` --- a set of its labels.
+[`Category`](../blob/master/src/main/java/ru/icc/td/tabbyxl/model/CCategory.java) models a category of labels as follows: `name` — an internal name, 
+`URI` — a uniform resource identifier representing this category (concept) in an external vocabulary, `labels` — a set of its labels.
 Each label is associated with only one category. Labels combined into a category can be organized as one or more trees.
 
 This layer allows representing items differently depending on table transformation goals.
