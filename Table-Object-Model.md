@@ -17,8 +17,7 @@ It deliberately resorts to the two-way references between the layers to provide 
 
 [`CCell`](../blob/master/src/main/java/ru/icc/td/tabbyxl/model/CCell.java) class represents common cell features that can be presented in tagged documents of well-known formats, such as Excel, Word, or HTML.
 
-`CCell` object represents a cell with the following features:
-
+`CCell` object is a cell with the following features:
 * _Location_: _cl_ — left column, _rt_ — top row, _cr_ — right column, and _rb_ — bottom row. A cell can be located on several consecutive rows and columns, covering a few grid tiles, which always compose a rectangle. Moreover, two cells cannot overlap each other. 
 * _Style_ ([`CStyle`](../blob/master/src/main/java/ru/icc/td/tabbyxl/model/style/CStyle.java)): _font_ ([`CFont`](../blob/master/src/main/java/ru/icc/td/tabbyxl/model/style/CFont.java)) — font features (_name_, _color_, _height_, etc.), _bgColor_ and _fgColor_ --- background and foreground colors, _rotation_ — text rotation, _horzAlignment_ ([`HorzAlignment`](../blob/master/src/main/java/ru/icc/td/tabbyxl/model/style/HorzAlignment.java)) and _vertAlignment_ ([`VertAlignment`](../blob/master/src/main/java/ru/icc/td/tabbyxl/model/style/VertAlignment.java)) — horizontal and vertical alignment, _leftBorder_, _topBorder_, _rightBorder_, and _bottomBorder_ ([`CBorder`](../blob/master/src/main/java/ru/icc/td/tabbyxl/model/style/CBorder.java)) — border features (types, colors, ect.).
 * _Content_: _text_ — textual content, _indent_, and _type_ ([`CellType`](../blob/master/src/main/java/ru/icc/td/tabbyxl/model/CellType.java)) — its literal data type (_NUMERIC_, _DATE_, _STRING_, etc.).
@@ -38,7 +37,7 @@ c6=(cl=2,rt=4,cr=2,rb=4,text="11.2",type=NUMERIC)
 
 ## Logical Layer
 
-[`CEntry`](../blob/master/src/main/java/ru/icc/td/tabbyxl/model/CEntry.java) object is an entry of a table. It consists of the following attributes: _value_ — a value (text), 
+[`CEntry`](../blob/master/src/main/java/ru/icc/td/tabbyxl/model/CEntry.java) object is an entry of a table. It consists of the following features: _value_ — a value (text), 
 _labels_ — a set of labels associated with this entry, and _cell_ — a reference to a cell as its origin that serves as data provenance. 
 An entry can be associated with only one label in each category.
 
