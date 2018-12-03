@@ -2,11 +2,11 @@ The model is designed for representing both a physical structure and logical dat
 
 <p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/table_concepts.png" alt="Table Concepts" width="500"/></p>
 
-It includes two interrelated layers: _physical_ represented by the collection of cells 
+The model includes two interrelated layers: _physical_ represented by the collection of cells 
 and _logical_ that consists of three collections of _entries_ (values), _labels_ (keys), and _categories_ (concepts).
 We deliberately resort to the two-way references between the layers to provide convenient access to their objects in table analysis and interpretation rules.
 
-<img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/table_object_model.png" alt="Table object model" width="350"/>
+<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/table_object_model.png" alt="Table object model" width="350"/></p>
 
 ## Physical Layer
 
