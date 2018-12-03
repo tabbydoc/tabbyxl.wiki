@@ -1,10 +1,10 @@
-The model is designed for representing both a physical structure and logical data items of an arbitrary table in the process of its analysis and interpretation.
+The model is designed for representing both a physical structure and logical data items of an arbitrary table in the process of its analysis and interpretation. The picture below demonstrates the data items of the model (cells, entries, labels, and categories)
 
 <p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/table_concepts.png" alt="Table Concepts" width="500"/></p>
 
 The model includes two interrelated layers: _physical_ represented by the collection of cells 
 and _logical_ that consists of three collections of _entries_ (values), _labels_ (keys), and _categories_ (concepts).
-We deliberately resort to the two-way references between the layers to provide convenient access to their objects in table analysis and interpretation rules.
+It deliberately resorts to the two-way references between the layers to provide convenient access to their objects in table analysis and interpretation rules. The picture below depicts the relationships between the model data items.
 
 <p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/table_object_model.png" alt="Table object model" width="350"/></p>
 
