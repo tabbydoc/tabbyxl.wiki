@@ -3,7 +3,6 @@
 ### About TabbyXL
 - [[About]]
 - [[Input and Output Data]]
-- [[Input and Output Data]]
 - [[Table Object Model]]
 - [[Table Analysis and Interpretation Rules]]
 ### How-to Run
@@ -13,3 +12,4 @@
 - [[Run with Drools]]
 - [[Run with JESS]]
 - [[Example]]
+- [[Basic Troubleshooting]]
