@@ -1,7 +1,6 @@
-## [[Home|Home]]
+## [[About|About]]
 
 ### Overview
-- [[About]]
 - [[Input and Output Data]]
 - [[CRL Language]]
   - [ANTLR Grammar of CRL](../blob/master/src/main/resources/crl_gram.g)
