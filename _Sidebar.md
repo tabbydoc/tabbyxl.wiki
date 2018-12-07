@@ -18,7 +18,8 @@
 - [[Basic Troubleshooting]]
 ### Advanced example
 - [[Data description]]
-- [[Ground-truth data]]
+  - [[Files]]
+  - [[Ground-truth data]]
 - [[Experiment description]]
 - [[Ruleset]]
 - [[Steps to reproduce]]
