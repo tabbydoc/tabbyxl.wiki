@@ -11,9 +11,9 @@
 - [[Run with Drools-DSL]]
 - [[Run with Drools]]
 - [[Run with JESS]]
-- [[Example]]
+- [[Simple example]]
 - [[Basic Troubleshooting]]
-### TabbyXL2: Experiment Data
+### Advanced example
 - [[Data description]]
 - [[Ground-truth data]]
 - [[Experiment description]]
