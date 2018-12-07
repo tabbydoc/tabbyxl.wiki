@@ -21,7 +21,7 @@
   - [[Files]]
   - [[Ground-truth data]]
 - [[Experiment description]]
-- [[Ruleset]]
+  - [[Ruleset]]
 - [[Steps to reproduce]]
   - [[With CRL2J]]
   - [[With DROOLS-DSL]]
