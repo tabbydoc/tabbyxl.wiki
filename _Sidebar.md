@@ -4,7 +4,7 @@
 - [[About]]
 - [[Input and Output Data]]
 - [[CRL Language]]
-  - [[ANTLR Grammar of CRL]]
+  - [[ANTLR Grammar of CRL]]((../blob/master/src/main/resources/crl_gram.g))
   - [[DSL specification of CRL-dialect for Drools]]
 - [[Table Object Model]]
 - [[Table Analysis and Interpretation Rules]]
