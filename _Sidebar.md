@@ -5,7 +5,7 @@
 - [[Input and Output Data]]
 - [[CRL Language]]
   - [ANTLR Grammar of CRL](../blob/master/src/main/resources/crl_gram.g)
-  - [DSL specification of CRL-dialect for Drools]https://github.com/tabbydoc/tabbyxl/blob/master/src/main/resources/crl2.dsl)
+  - [DSL specification of CRL-dialect for Drools](https://github.com/tabbydoc/tabbyxl/blob/master/src/main/resources/crl2.dsl)
 - [[Table Object Model]]
 - [[Table Analysis and Interpretation Rules]]
 ### How-to Run
