@@ -3,3 +3,11 @@ TabbyXL is a software platform aiming at rule-based converting data from arbitra
 ## Architecture
 
 ## Functionality
+
+The software platform enables developing programs for spreadsheet data extraction and transformation,
+supporting the following functions:
+* _Cell cleansing_ is intended to correct an inaccurate layout and content of a hand-coded table: 
+`merge` combines two adjacent cells when they share one border.
+* _Role analysis_ aims at recovering _entries_ (data values) and _labels_ (keys) as functional data items presented in a table.
+* _Structural analysis_ enables recovering pairs of two kinds: entry-label and label-label.
+* _Interpretation_ serves to recover label-category pairs.
