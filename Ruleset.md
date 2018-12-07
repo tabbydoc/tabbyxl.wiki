@@ -13,3 +13,5 @@ We used this ruleset to transform the tables of the dataset into the relational 
 * The three rules: `Rule-12`, `Rule-13` and `Rule-14`, place labels into synthetic categories: `ColCat`, `RowCat1,...,RowCatN`.
 * `Rule-15` associates an entry with a terminal label when they are originated from cells located in the same column.
 * `Rule-16` connects an entry and all labels when their cells are in the same row.
+
+The ruleset was implemented in two formats CRL (`result/crl2j/rules.dslr` or `result/drools-dsl/rules.dslr`) and CLP (`result/jess/rules.clp`).
