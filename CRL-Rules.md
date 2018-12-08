@@ -72,7 +72,7 @@ Cell splitting is mostly needed to divide merged cells that contain entries.
 Since an entry can be associated with only one label in each category, when a cell consists of _n_ tiles and contains _m_ entries, then usually it should be considered as a container for _n_ x _m_ repeating entries. 
 In these cases, cell splitting allows avoiding the complexity of associating entries from merged cells with labels from one category.
 
-#### Example 1.
+#### Example 1
 The table shown in the picture below (_a_) contains the merged cells (`1`, `4`, and `5`).
 We can split them, using the following rule:
 ```
@@ -101,6 +101,105 @@ set indent integer_value to $cell
 ```
 
 ## Role analysis
+
+This stage aims to recover entries and labels as functional data items presented in tables. 
+We also enable associating cells with user-defined marks (tags) that can assist in both role and structural analysis.
+
+### Cell annotating
+
+The action provides annotating a cell `$cell` with a tag word or phrase `string_value`:
+```
+set mark string_value to $cell
+```
+
+The assigned mark can substitute the corresponding constraints in subsequent rules.
+It allows using more laconic conditions in subsequent rules.
+The typical practice is to set a mark to all cells, which play the same role or are located in the same table functional region. 
+Thereafter, we can use these marks in subsequent rules instead of repeating constraints on cell location in the regions.
+
+#### Example 2
+Looking at the pivot tables shown in the picture below, 
+we can assume that each of them has an empty cell (stub head region) located in the top-left corner.
+It can be considered as a _critical cell_ (Nagy, 2012) which determines three functional regions: body, head, and stub.
+
+The rule based on the assumption adds the tag word (`body`) to each cell `$c` located in the body.
+```
+rule #2
+  when
+    cell $cc: cl == 1, rt == 1, blank
+    cell $c: cl > $cc.cr, rt > $cc.rb
+  then
+    set mark "body" to $c
+end
+```
+Similarly, we can write rules for marking the corresponding cells with the words: `head` and `stub`.
+As a result of matching these rules against the cells of the table (_b_), we recover the following facts:
+```
+ c1=(cl=3, rt=3, cr=3, rb=3, value="1", mark="body"),...,
+c12=(cl=6, rt=5, cr=6, rb=5, value="5", mark="body"),
+c13=(cl=3, rt=1, cr=4, rb=1, value="a", mark="head"),...,
+c18=(cl=6, rt=2, cr=6, rb=2, value="d", mark="head"),
+c19=(cl=1, rt=3, cr=1, rb=4, value="e", mark="stub"),...,
+c23=(cl=2, rt=5, cr=2, rb=5, value="g", mark="stub")
+```
+
+### Entry and label generating
+
+Two actions presented below generate entries and labels in a cell `$cell`, 
+using string expressions `entry_value` and `label_value` usually obtained as a result of string processing its textual content:
+```
+new entry $cell as entry_value
+new label $cell as label_value
+```
+
+The following short form creates an entry and a label from the cell text:
+```
+new entry $cell
+new label $cell
+```
+
+#### Example 3 
+The bilingual table (_a_) duplicates labels in two languages (Greek and Latin symbols).
+Assuming that the first label (word) in a cell is written in one language and the second in other, we can use the rule below
+to generate two labels from each cell located in the leftmost column or the topmost row:
+```
+rule #3
+  when
+    cell $c: cl==1 || rt==1, !blank
+  then
+    new label $c as token($c, 0)
+    new label $c as token($c, 1)
+end
+```
+In this example, we expect that the function `token` is implemented as a Java-method and imported into the rules.
+It returns a token (word) specified by an index from text of a cell.
+
+For the table (_a_) this rule generates 8 labels:
+```
+l1=(value="(alpha)"), l2=(value="a"),..., l7=(value="(delta)"), l8=(value="d")
+```
+
+\includegraphics{SampleMultivaluedCells}
+
+For tables similar to the one shown in the picture above (_b_), where any cell under the topmost row contains a text as `key=value`, 
+the following rule creates a label from the key-part and an entry from the value-part of the text:
+```
+rule #4
+  when
+    cell $c: rt > 1
+  then
+    new label $c as left($c, '=')
+    new entry $c as right($c, '=')
+end
+```
+The functions `left` and `right` are implemented as Java-methods.
+In the presented case, they extract substrings before and after the character (`=`) respectively.
+
+For the table (_b_) this rule generates 9 entries and 9 labels:
+```
+e1=(value="1"),..., e9=(value="9"), 
+l1=(value="a"),..., l9=(value="i")
+```
 
 ## Structural analysis
 
