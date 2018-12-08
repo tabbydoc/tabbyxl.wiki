@@ -1,5 +1,6 @@
 The table analysis and interpretation rules are intended to map explicit features (layout, style, and text of cells) of an arbitrary table into its implicit semantic data items (entries, labels, and categories).
-They are expressed as production rules.
+
+Each rule is expressed as a production in the form presented below
 ```
 rule #i
   when 
