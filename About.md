@@ -2,6 +2,7 @@ TabbyXL is a software platform aiming at rule-based converting data from arbitra
 
 ## Architecture
 
+<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/architecture.png" alt="Architecture" width="700"/></p>
 
 The architecture determines an interaction of the following main components:
 * **Table Object Model** (**TOM**) is designed for representing both physical _cells_ and logical _data items_ of an arbitrary table. 
