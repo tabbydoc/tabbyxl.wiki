@@ -76,11 +76,13 @@ In these cases, cell splitting allows avoiding the complexity of associating ent
 The table shown in the picture below (_a_) contains the merged cells (`1`, `4`, and `5`).
 We can split them, using the following rule:
 ```
-when
-  cell $cc: cl == 1, rt == 1, blank
-  cell $c: cl > $cc.cr, rt > $cc.rb
-then
-  split $c
+rule #1
+  when
+    cell $cc: cl == 1, rt == 1, blank
+    cell $c: cl > $cc.cr, rt > $cc.rb
+  then
+    split $c
+end
 ```
 As a result, the table (_a_) is transformed into the table (_b_).
 
