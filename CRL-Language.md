@@ -1,7 +1,7 @@
 CRL grammar in Extended Backus-Naur form is demonstrated below.
 ```
-rule       = 'rule' <a Java integer literal> 'when' condition 'then' action 'end' <EOL> {rule} <EOF>
-condition  = query identifier [':' constraint {',' constraint} [',' assignment {',' assignment}]] <EOL> {condition}
+rule         = 'rule' <a Java integer literal> 'when' condition 'then' action 'end' <EOL> {rule} <EOF>
+condition    = query identifier [':' constraint {',' constraint} [',' assignment {',' assignment}]] <EOL> {condition}
 constraint   = <a Java boolean expr>
 assignment   = identifier ':' <a valid Java expr>
 query        = 'cell' | 'entry' | 'label' | 'category' | 'no cells' | 'no entries' | 'no labels' | 'no categories' 
