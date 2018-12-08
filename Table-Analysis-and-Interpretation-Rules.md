@@ -51,6 +51,52 @@ The firt part of these conditions is a keyword for satisfying a type of facts. T
 
 ## Cell cleansing
 
+### Cell merging
+
+Two cells can be merged when they share one border.
+The action combines two adjacent cells `$cell1` and `$cell2` into the one merged cell: 
+```
+merge $cell1 with $cell2
+```
+As a result, the addressee `$cell2` becomes a merged cell with new coordinates that span both cells. 
+
+### Cell splitting
+This action allows dividing a merged cell `$cell` that spans _n_-tiles into _n_-cells.
+```
+split $cell
+```
+Each of the _n_-cells completely copies content and style from the merged cell and coordinates from the corresponding tile. 
+
+Cell splitting is mostly needed to divide merged cells that contain entries. 
+Since an entry can be associated with only one label in each category, when a cell consists of _n_ tiles and contains _m_ entries, then usually it should be considered as a container for _n_ x _m_ repeating entries. 
+In these cases, cell splitting allows avoiding the complexity of associating entries from merged cells with labels from one category.
+
+#### Example 1.
+The table shown in the picture below (_a_) contains the merged cells (`1`, `4`, and `5`).
+We can split them, using the following rule:
+```
+when
+  cell $cc: cl == 1, rt == 1, blank
+  cell $c: cl > $cc.cr, rt > $cc.rb
+then
+  split $c
+```
+As a result, the table (_a_) is transformed into the table (_b_).
+
+### Cell content modification
+
+There are two actions modifying cell content.
+The first sets a new value `string_value` to a cell `$cell`:
+```
+set text string_value to $cell
+```
+Some string processing (e.g. regular expressions and string matching algorithms) implemented as Java-methods can be involved in the action. 
+
+The second one modifies the indent value `integer_value` of a cell `$cell`:
+```
+set indent integer_value to $cell
+```
+
 ## Role analysis
 
 ## Structural analysis
