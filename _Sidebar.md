@@ -2,10 +2,10 @@
 
 ### Overview
 - [[About]]
-- [[Table Object Model]]
 - [[Data Requirements]]
-- [[Table Analysis and Interpretation Rules]]
+- [[Table Object Model]]
 - [[CRL Language]]
+- [[CRL Rules]]
 - [[CRL Rule Object Model]]
 - [[References]]
 ### How-to Run
