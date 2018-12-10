@@ -11,10 +11,10 @@ This example demonstrates an experiment on transforming 200 arbitrary tables of 
     * [DRL (Drools)]()
     * [CLP (JESS)]()
 * [Steps to reproduce]()
-    * [With CRL2J]()
-    * [With Drools-DSL]()
-    * [With Drools]()
-    * [With JESS]()
+    * [With CRL2J](#with-crl2)
+    * [With Drools-DSL](#with-drools-dsl)
+    * [With Drools](#with-drools)
+    * [With JESS](#with-jess)
 * [Performance evaluation]()
 * [References]()
 
@@ -173,17 +173,17 @@ Run `TabbyXL2` in your console as explained below.
 
 In order to obtain results, run the executable JAR with the following command:
 ```bash
-java -jar TabbyXL2.jar -input data/TangoDataset.xlsx -ruleset results/crl2j/rules.dslr -ignoreSuperscript true -useCellText false -debuggingMode false -output results/crl2j/extracted -useShortNames true
+java -jar TabbyXL.jar -input data/TangoDataset.xlsx -ruleset results/crl2j/rules.dslr -ignoreSuperscript true -useCellText false -debuggingMode false -output results/crl2j/extracted -useShortNames true
 ```
 
 *Note that, with this option, you should run `java` included in JDK, not JRE. Otherwise, you get the following message:*
 ```
 java.lang.IllegalStateException
-        at ru.icc.cells.ssdc.engine.compiler.CharSequenceCompiler.<init>(CharSequenceCompiler.java:28)
-        at ru.icc.cells.ssdc.engine.RuleCodeGen.compileAllRules(RuleCodeGen.java:23)
-        at ru.icc.cells.ssdc.TabbyXL.loadEngine(TabbyXL.java:738)
-        at ru.icc.cells.ssdc.TabbyXL.fireWithOurEngine(TabbyXL.java:748)
-        at ru.icc.cells.ssdc.TabbyXL.main(TabbyXL.java:499)
+        at ru.icc.td.tabbyxl.crl2j.compiler.CharSequenceCompiler.<init>(CharSequenceCompiler.java:28)
+        at ru.icc.td.tabbyxl.crl2j.RuleCodeGen.compileAllRules(RuleCodeGen.java:23)
+        at ru.icc.td.tabbyxl.TabbyXL.loadEngine(TabbyXL.java:738)
+        at ru.icc.td.tabbyxl.TabbyXL.fireWithOurEngine(TabbyXL.java:748)
+        at ru.icc.td.tabbyxl.TabbyXL.main(TabbyXL.java:499)
 ```
 *If you see this message, then, please, check that you run `java` included in JDK (try to use `"%JAVA_HOME%/bin/java"` instead of `java`).*
 
@@ -191,7 +191,7 @@ See the extracted data in the output directory `results/crl2j/extracted`.
 
 In order to evaluate the obtained results, run the executable JAR with the following command:
 ```bash
-java -cp TabbyXL2.jar ru.icc.cells.ssdc.evaluation.Evaluator results/crl2j/extracted data/gt
+java -cp TabbyXL.jar ru.icc.td.tabbyxl.evaluation.Evaluator results/crl2j/extracted data/gt
 ```
 
 See the results of the performance evaluation in the console output.
@@ -200,7 +200,7 @@ See the results of the performance evaluation in the console output.
 
 In order to obtain results, run the executable JAR with the following command:
 ```bash
-java -jar TabbyXL2.jar -input data/TangoDataset.xlsx -ruleset results/drools-dsl/rules.dslr -ignoreSuperscript true -useCellText false -debuggingMode false -output results/drools-dsl/extracted -useShortNames true -ruleEngineConfig results/drools-dsl/config/drools-dsl.properties
+java -jar TabbyXL.jar -input data/TangoDataset.xlsx -ruleset results/drools-dsl/rules.dslr -ignoreSuperscript true -useCellText false -debuggingMode false -output results/drools-dsl/extracted -useShortNames true -ruleEngineConfig results/drools-dsl/config/drools-dsl.properties
 ```
 
 See the extracted data in the output directory `results/drools-dsl/extracted`.
@@ -218,7 +218,7 @@ See the extracted data in the output directory `results/drools-dsl/extracted`.
 
 In order to evaluate the obtained results, run the executable JAR with the following command:
 ```bash
-java -cp TabbyXL2.jar ru.icc.cells.ssdc.evaluation.Evaluator results/drools-dsl/extracted data/gt
+java -cp TabbyXL.jar ru.icc.td.tabbyxl.evaluation.Evaluator results/drools-dsl/extracted data/gt
 ```
 
 See the results of the performance evaluation in the console output.
@@ -229,18 +229,18 @@ Install [JESS](http://www.jessrules.com) firstly. Download it from [the official
 
 In order to obtain results, run the executable JAR with the following command on Windows:
 ```bash
-java -cp results/jess/config/lib/jess.jar;TabbyXL2.jar ru.icc.cells.ssdc.TabbyXL -input data/TangoDataset.xlsx -ruleset results/jess/rules.clp -ignoreSuperscript true -useCellText false -debuggingMode false -output results/jess/extracted -useShortNames true -ruleEngineConfig results/jess/config/jess.properties
+java -cp results/jess/config/lib/jess.jar;TabbyXL.jar ru.icc.td.tabbyxl.TabbyXL -input data/TangoDataset.xlsx -ruleset results/jess/rules.clp -ignoreSuperscript true -useCellText false -debuggingMode false -output results/jess/extracted -useShortNames true -ruleEngineConfig results/jess/config/jess.properties
 ```
 Or run the executable JAR with the following command on Linux:
 ```bash
-java -cp results/jess/config/lib/jess.jar:TabbyXL2.jar ru.icc.cells.ssdc.TabbyXL -input data/TangoDataset.xlsx -ruleset results/jess/rules.clp -ignoreSuperscript true -useCellText false -debuggingMode false -output results/jess/extracted -useShortNames true -ruleEngineConfig results/jess/config/jess.properties
+java -cp results/jess/config/lib/jess.jar:TabbyXL.jar ru.icc.td.tabbyxl.TabbyXL -input data/TangoDataset.xlsx -ruleset results/jess/rules.clp -ignoreSuperscript true -useCellText false -debuggingMode false -output results/jess/extracted -useShortNames true -ruleEngineConfig results/jess/config/jess.properties
 ```
 
 See the extracted data in the output directory `results/jess/extracted`.
 
 In order to evaluate the obtained results, run the executable JAR with the following command:
 ```bash
-java -cp TabbyXL2.jar ru.icc.cells.ssdc.evaluation.Evaluator results/jess/extracted data/gt
+java -cp TabbyXL.jar ru.icc.td.tabbyxl.evaluation.Evaluator results/jess/extracted data/gt
 ```
 
 See the results of the performance evaluation in the console output.
