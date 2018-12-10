@@ -16,8 +16,8 @@ end
 ```
 
 `#n`, a number that follows the keyword `rule`, determines the order of executing this rule. 
-The left-hand side (`when`) of a rule consists of one or more _conditions_ that enable to query available facts which are cells, entries, labels, and categories of a table.
-Each of the conditions listed in the left-hand side of a rule has to be true to execute its right-hand side (`then`) that contains _actions_ to modify the existed or to generate new facts about the table.
+The left-hand side (`when`) of a rule consists of one or more [_conditions_](#conditions) that enable to query available facts which are cells, entries, labels, and categories of a table.
+Each of the conditions listed in the left-hand side of a rule has to be true to execute its right-hand side (`then`) that contains [_actions_](#actions) to modify the existed or to generate new facts about the table.
 
 # Contents
 
