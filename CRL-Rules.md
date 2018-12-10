@@ -69,6 +69,8 @@ The first part of these conditions is a keyword for satisfying a type of facts. 
 # Actions
 
 ## Cell cleansing
+Hand-coded tables often have an inaccurate layout (e.g. improperly split or merged cells) and messy text content (e.g. typos, homoglyphs, extra spaces, or errors in indents).
+We address several actions to the issues of cell cleansing, that can be used as the preprocessing stage.
 
 ### Cell merging
 
