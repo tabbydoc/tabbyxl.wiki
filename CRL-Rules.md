@@ -295,7 +295,11 @@ set parent $label1 to $label2
 #### Example 6
 A header located in the stub (leftmost column) often begins with an indent presented as a series of spaces, dots, or other padding characters. 
 Usually, the indents denote hierarchical label-label pairs.
-For example, when each level in a label hierarchy augments the indents with two additional dots (Fig. _a_), 
+
+For example, when each level in a label hierarchy augments the indents with two additional dots as shown in the picture below,
+
+<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/sample_struct2.png" alt="Sample Table" width="200"/></p>
+ 
 we can recover label-label pairs as follows: 
 ```
 rule #7
@@ -308,6 +312,7 @@ rule
     set parent $c1.label to $c2.label
 end
 ```
+
 As a result, we recover the following label-label pairs:
 ```
 (c,c1), (c1,c11), (c1,c12), (c,c2), (c2,c21), (d,d1), (d1,d11) 
