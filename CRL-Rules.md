@@ -237,4 +237,81 @@ l1=(value="a"),..., l9=(value="i")
 
 ## Structural analysis
 
+This stage recovers pairs of two kinds: entry-label and label-label.
+
+### Entry-label associating
+
+The action below binds an entry `$entry` with a label `$label`: 
+```
+add label $label to $entry
+```
+
+There are two additional ways to create an entry-label pair.
+The first associates an entry `$entry` with a label specified by its value (`label_value`) from a category indicated by its name (`category_name`):
+```
+add label label_value of category_name to $entry
+```
+
+The second creates a pair between them similarly but using a defined category `$category`:
+```
+add label label_value of $category to $entry
+```
+In both cases, we try to find or create the label in the specified category.
+
+\includegraphics{SamplesForStructuralAnalysis}
+
+The table with the indentation in the stub for indicating a row label hierarchy (_a_); 
+the table where the gray fill color of the cell is used as a reference to the footnote `e` (_b_); 
+the table containing two category names: `A` and `B` (_c_); the table with grouped labels (_d_).
+
+#### Example 5
+
+The table in Fig. _b_ depicts the use of a cell background color ([`Color.GRAY`](https://docs.oracle.com/javase/7/docs/api/java/awt/Color.html) in the cell `B2`) as a reference to the footnote (`e`).
+We can recover this relationship, using the style features as follows:
+```
+rule #5
+  when
+    entry $e: cell.style.bgColor == Color.GRAY
+  then
+    add label "e" of "footnotes" to $e
+end
+```
+We assume that the following facts exist before executing the rule:
+```
+c1=(style.bgColor=Color.GRAY, entries={e1}),
+e1=(value="1", cell=c1)
+```
+As a result, we generate the new facts after its execution:
+```
+e1=(value="1", cell=c1, labels={l1}), l1=(value="e", category=d1),
+d1=(name="footnotes", labels={l1})
+```
+
+### Label-label associating
+This action connects two labels `$label1` as a parent and `$label2` as its child:
+```
+set parent $label1 to $label2
+```
+
+#### Example 6
+A header located in the stub (leftmost column) often begins with an indent presented as a series of spaces, dots, or other padding characters. 
+Usually, the indents denote hierarchical label-label pairs.
+For example, when each level in a label hierarchy augments the indents with two additional dots (Fig. _a_), 
+we can recover label-label pairs as follows: 
+```
+rule #7
+rule
+  when
+    cell $c1: cl == 1
+    cell $c2: cl == 1, rt > $c1.rt, indent == $c1.indent + 2
+    no cells: cl == 1, rt > $c1.rt, rt < $c2.rt, indent == $c1.indent
+  then
+    set parent $c1.label to $c2.label
+end
+```
+As a result, we recover the following label-label pairs:
+```
+(c,c1), (c1,c11), (c1,c12), (c,c2), (c2,c21), (d,d1), (d1,d11) 
+```
+
 ## Interpretation
