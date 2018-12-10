@@ -209,7 +209,7 @@ l1=(value="α"), l2=(value="a"),..., l7=(value="𝛿"), l8=(value="d")
 
 #### Example 4
 
-For tables similar to the one shown in the picture below shown in the picture below, 
+For tables similar to the one shown in the picture below, 
 
 <p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/sample_mvc2.png" alt="Sample Table 3" width="250"/></p>
 
