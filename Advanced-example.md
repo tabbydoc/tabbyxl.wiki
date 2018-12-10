@@ -6,8 +6,8 @@ This example demonstrates an experiment on transforming 200 arbitrary tables of 
     * [Ground-truth data]()
 * [Experiment description]()
 * [Ruleset Implementations](ruleset-implementations)
-    * [Pure CRL (CRL2J)](#pure-crl-(crl2j))
-    * [CRL-dialect as DSL of Drools (Drools-DSL)]()
+    * [Pure CRL](#pure-crl)
+    * [CRL-dialect as DSL of Drools]()
     * [DRL (Drools)]()
     * [CLP (JESS)]()
 * [Steps to reproduce]()
@@ -121,7 +121,9 @@ We used this ruleset to transform the tables of the dataset into the relational 
 The ruleset was implemented in two formats CRL (`result/crl2j/rules.dslr` or `result/drools-dsl/rules.dslr`) and CLP (`result/jess/rules.clp`).
 
 # Ruleset Implementations
-## Pure CRL (CRL2J)
+
+## Pure CRL
+
 ```
 import ru.icc.td.tabbyxl.model.*
 import ru.icc.td.tabbyxl.model.style.*
