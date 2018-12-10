@@ -258,15 +258,12 @@ add label label_value of $category to $entry
 ```
 In both cases, we try to find or create the label in the specified category.
 
-\includegraphics{SamplesForStructuralAnalysis}
-
-The table with the indentation in the stub for indicating a row label hierarchy (_a_); 
-the table where the gray fill color of the cell is used as a reference to the footnote `e` (_b_); 
-the table containing two category names: `A` and `B` (_c_); the table with grouped labels (_d_).
-
 #### Example 5
 
 The table in Fig. _b_ depicts the use of a cell background color ([`Color.GRAY`](https://docs.oracle.com/javase/7/docs/api/java/awt/Color.html) in the cell `B2`) as a reference to the footnote (`e`).
+
+<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/sample_struct1.png" alt="Sample Table" width="200"/></p>
+
 We can recover this relationship, using the style features as follows:
 ```
 rule #5
@@ -276,11 +273,13 @@ rule #5
     add label "e" of "footnotes" to $e
 end
 ```
+
 We assume that the following facts exist before executing the rule:
 ```
 c1=(style.bgColor=Color.GRAY, entries={e1}),
 e1=(value="1", cell=c1)
 ```
+
 As a result, we generate the new facts after its execution:
 ```
 e1=(value="1", cell=c1, labels={l1}), l1=(value="e", category=d1),
