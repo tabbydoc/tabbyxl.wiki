@@ -260,7 +260,7 @@ In both cases, we try to find or create the label in the specified category.
 
 #### Example 5
 
-The table in Fig. _b_ depicts the use of a cell background color ([`Color.GRAY`](https://docs.oracle.com/javase/7/docs/api/java/awt/Color.html) in the cell `B2`) as a reference to the footnote (`e`).
+The table shown in the picture below depicts the use of a cell background color ([`Color.GRAY`](https://docs.oracle.com/javase/7/docs/api/java/awt/Color.html) in the cell `B2`) as a reference to the footnote (`e`).
 
 <p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/sample_struct1.png" alt="Sample Table" width="200"/></p>
 
