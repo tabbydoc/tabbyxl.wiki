@@ -3,7 +3,7 @@ They map explicit features (layout, style, and text of cells) of an arbitrary ta
 
 Each rule is expressed as a production in the form presented below
 ```
-rule #i
+rule #n
   when 
     condition1
     condition2
@@ -15,9 +15,9 @@ rule #i
 end
 ```
 
-A number that follows the keyword `rule` determines the order of executing this rule. 
+`#n`, a number that follows the keyword `rule`, determines the order of executing this rule. 
 The left hand side (`when`) of a rule consists of one or more _conditions_ that enable to query available facts which are cells, entries, labels, and categories of a table.
-Each of the conditions listed in the left hand side of a rule has to be true to execute its right hand side (`then`) that contains _actions_ to modify the existed or to generate new facts about the table.
+Each of the conditions listed in the left-hand side of a rule has to be true to execute its right-hand side (`then`) that contains _actions_ to modify the existed or to generate new facts about the table.
 
 # Conditions
 
@@ -79,7 +79,7 @@ The table shown in the picture below (_a_) contains the merged cells (`1`, `4`, 
 
 We can split them, using the following rule:
 ```
-rule #1
+rule #n
   when
     cell $cc: cl == 1, rt == 1, blank
     cell $c: cl > $cc.cr, rt > $cc.rb
@@ -128,7 +128,7 @@ It can be considered as a _critical cell_ (Nagy, 2012) which determines three fu
 
 The rule based on the assumption adds the tag word (`body`) to each cell `$c` located in the body.
 ```
-rule #2
+rule #n1
   when
     cell $cc: cl == 1, rt == 1, blank
     cell $c: cl > $cc.cr, rt > $cc.rb
@@ -139,7 +139,7 @@ end
 Similarly, we can write rules for marking the corresponding cells with the words: `head` and `stub`.
 
 ```
-rule #3
+rule #n2
   when
     cell $cc: cl == 1, rt == 1, blank
     cell $c: cl > $cc.cr, rb <= $cc.rb
@@ -147,7 +147,7 @@ rule #3
     set mark "head" to $c
 end
 
-rule #4
+rule #n3
   when
     cell $cc: cl == 1, rt == 1, blank
     cell $c: cr <= $cc.cr, rt > $cc.rb
@@ -184,14 +184,14 @@ new label $cell
 ```
 
 #### Example 3 
-The bilingual table shown in the picture below duplicates labels in two languages (Greek and Latin symbols).
+The bilingual table that is shown in the picture below duplicates labels in two languages (Greek and Latin symbols).
 
 <p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/sample_mvc1.png" alt="Sample Table 3" width="250"/></p>
 
 Assuming that the first label (word) in a cell is written in one language and the second in other, we can use the rule below
 to generate two labels from each cell located in the leftmost column or the topmost row:
 ```
-rule #3
+rule #n
   when
     cell $c: cl==1 || rt==1, !blank
   then
@@ -217,7 +217,7 @@ where any cell under the topmost row contains a text as `key=value`,
 the following rule creates a label from the key-part and an entry from the value-part of the text:
 
 ```
-rule #4
+rule #n
   when
     cell $c: rt > 1
   then
@@ -266,7 +266,7 @@ The table shown in the picture below depicts the use of a cell background color 
 
 We can recover this relationship, using the style features as follows:
 ```
-rule #5
+rule #n
   when
     entry $e: cell.style.bgColor == Color.GRAY
   then
@@ -301,7 +301,7 @@ For example, when each level in a label hierarchy augments the indents with two 
  
 we can recover label-label pairs as follows: 
 ```
-rule #7
+rule #n
 rule
   when
     cell $c1: cl == 1
@@ -347,7 +347,7 @@ the first one describes column labels and the second one addresses row labels.
 
 The rule below creates a category from the first token (word) contained in the top-left corner cell and uses it to categorize column labels:
 ```
-rule #x
+rule #n
   when
     cell $cc: cl == 1, rt == 1
     label $l: cell.rt == 1
@@ -382,7 +382,7 @@ The stub of the pivot table shown in the picture below consists of two columns.
 We can suppose that all stub labels originated from one column belong to the same undefined category.
 The rule below arranges its stub labels (see also [Example 2](#example-2)) into two groups (`{h, i}` and `{j, k, l}`):
 ```
-rule #x
+rule #n
   when
     label $l1: cell.mark == "stub"
     label} $l2: cell.mark == "stub", cell.rt == $l1.cell.rt
