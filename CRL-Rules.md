@@ -21,21 +21,21 @@ Each of the conditions listed in the left-hand side of a rule has to be true to 
 
 # Contents
 
-* [Conditions](conditions)
-* [Actions](actions)
-    * [Cell cleansing](cell-cleansing)
-        * [Cell merging](cell-merging)
-        * [Cell splitting](cell-splitting)
-        * [Cell content modification](cell-content-modification)
-    * [Role analysis](role-analysis)
-        * [Cell annotating](cell-annotating)
-        * [Entry and label generating](entry-and-label-generating)
-    * [Structural analysis](structural-analysis)
-        * [Entry-label associating](entry-label-associating)
-        * [Label-label associating](label-label-associating)
-    * [Interpretation](interpretation)
-        * [Label categorizing](label-categorizing)
-        * [Label grouping](label-grouping)
+* [Conditions](#conditions)
+* [Actions](#actions)
+    * [Cell cleansing](#cell-cleansing)
+        * [Cell merging](#cell-merging)
+        * [Cell splitting](#cell-splitting)
+        * [Cell content modification](#cell-content-modification)
+    * [Role analysis](#role-analysis)
+        * [Cell annotating](#cell-annotating)
+        * [Entry and label generating](#entry-and-label-generating)
+    * [Structural analysis](#structural-analysis)
+        * [Entry-label associating](#entry-label-associating)
+        * [Label-label associating](#label-label-associating)
+    * [Interpretation](#interpretation)
+        * [Label categorizing](#label-categorizing)
+        * [Label grouping](#label-grouping)
 
 # Conditions
 
