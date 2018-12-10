@@ -9,6 +9,7 @@
 - [[CRL Rule Object Model]]
 - [[References]]
 ### How-to Run
+- [[Install]]
 - [[Usage]]
 - [[Run with CRL2J]]
 - [[Run with Drools-DSL]]
