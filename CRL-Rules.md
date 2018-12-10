@@ -209,10 +209,13 @@ l1=(value="α"), l2=(value="a"),..., l7=(value="𝛿"), l8=(value="d")
 
 #### Example 4
 
-For tables similar to the one shown in the picture above shown in the picture below, 
+For tables similar to the one shown in the picture below shown in the picture below, 
+
 <p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/sample_mvc2.png" alt="Sample Table 3" width="250"/></p>
+
 where any cell under the topmost row contains a text as `key=value`, 
 the following rule creates a label from the key-part and an entry from the value-part of the text:
+
 ```
 rule #4
   when
@@ -222,6 +225,7 @@ rule #4
     new entry $c as right($c, '=')
 end
 ```
+
 The functions `left` and `right` are implemented as Java-methods.
 In the presented case, they extract substrings before and after the character (`=`) respectively.
 
