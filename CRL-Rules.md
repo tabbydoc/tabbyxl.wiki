@@ -136,7 +136,28 @@ rule #2
 end
 ```
 Similarly, we can write rules for marking the corresponding cells with the words: `head` and `stub`.
-As a result of matching these rules against the cells of the table (_b_), we recover the following facts:
+
+```
+rule #3
+  when
+    cell $cc: cl == 1, rt == 1, blank
+    cell $c: cl > $cc.cr, rb <= $cc.rb
+  then
+    set mark "head" to $c
+end
+
+rule #4
+  when
+    cell $cc: cl == 1, rt == 1, blank
+    cell $c: cr <= $cc.cr, rt > $cc.rb
+  then
+    set mark "stub" to $c
+end
+```
+As a result of matching these rules against the cells of the table shown in the picture below, 
+<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/sample_cc.png" alt="Sample Table 2" width="500"/></p>
+
+we recover the following facts:
 ```
  c1=(cl=3, rt=3, cr=3, rb=3, value="1", mark="body"),...,
 c12=(cl=6, rt=5, cr=6, rb=5, value="5", mark="body"),
