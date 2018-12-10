@@ -338,7 +338,7 @@ In the latter case, we try to find or create the category with this name.
 Some tables contain category names among their headings.
 The stub head of the table shown in the picture below contains two category names: `A` is for the category of the column labels (`a1`, `a2`, and `a3`) and `B` is for the category of the row labels (`b1` and `b2`).
 
-<p>pic</p>
+<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/sample_interpret1.png" alt="Sample Table" width="200"/></p>
 
 The names can be used to create corresponding categories and to categorize labels.
 In the case of tables similar to this one, 
@@ -356,11 +356,7 @@ rule #x
 end
 ```
 
-In case of the table shown in the picture below, 
-
-<p>pic</p>
-
-we generate the following facts:
+In the case of the shown table, we generate the following facts:
 ```
 l1=(value="a1", category=d1), l2=(value="a2", category=d1), 
 l3=(value="a3", category=d1), d1=(name="A", labels={l1, l2, l3})
@@ -381,7 +377,7 @@ All labels of a group can be associated with only one category.
 
 The stub of the pivot table shown in the picture below consists of two columns.
 
-<p>pic</p>
+<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/sample_interpret2.png" alt="Sample Table" width="200"/></p>
 
 We can suppose that all stub labels originated from one column belong to the same undefined category.
 The rule below arranges its stub labels into two groups (`{h, i}` and `{j, k, l}`):
