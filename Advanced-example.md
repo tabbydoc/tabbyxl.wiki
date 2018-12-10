@@ -1,15 +1,24 @@
-- [[Data description]]
-  - [[Files]]
-  - [[Ground-truth data]]
-- [[Experiment description]]
-  - [[Ruleset]]
-- [[Steps to reproduce]]
-  - [[With CRL2J]]
-  - [[With DROOLS-DSL]]
-  - [[With JESS]]
-- [[Performance evaluation]]
+This example demonstrates an experiment on transforming 200 arbitrary tables of the existing dataset into the relational form.
 
-## Data description
+# Contents
+* [Data description]()
+    * [Files]()
+    * [Ground-truth data]()
+* [Experiment description]()
+* [Ruleset Implementations]()
+    * [Pure CRL]()
+    * [CRL-dialect as DSL of Drools]()
+    * [DRL (Drools)]()
+    * [CLP (JESS)]()
+* [Steps to reproduce]()
+    * [With CRL2J]()
+    * [With Drools-DSL]()
+    * [With Drools]()
+    * [With JESS]()
+* [Performance evaluation]()
+* [References]()
+
+# Data description
 
 This dataset is designed to evaluate `TabbyXL2, version 1.0.1`, a tool for the rule-based transformation of spreadsheet data from arbitrary to relational tables, that is freely available at [GitHub](https://github.com/cellsrg/tabbyxl2/releases/tag/v1.0.1). Our source data are based on the existing dataset of tables called `Troy_200` ([Nagy, 2016](#references)) that contains 200 arbitrary tables as CSV files collected from 10 different government statistical websites. They were collected for the experiment on data extraction from tables that is presented in the paper ([Embley et al., 2016](#references)). We use its earlier version that stores the original tables with style features (fonts, alignment, and indentation) as Excel spreadsheets (available at the [link](http://tango.byu.edu/data)).
 
@@ -24,7 +33,7 @@ The dataset provides all required data to reproduce the experiment including the
 * `DROOLS-DSL` option: `TabbyXL2` automatically maps CRL rules to DRL ones with the DSL specification, and runs the executing them with [Drools Expert](https://www.drools.org) rule engine.
 * `JESS` option: `TabbyXL2` runs the executing CLP ruleset corresponding to our CRL ruleset with [JESS](http://www.jessrules.com) rule engine.
 
-### Files
+## Files
 
 The experiment dataset includes the following files
 
@@ -52,7 +61,7 @@ The experiment dataset includes the following files
 |`result/jess/rules.clp`    | CLP (CLIPS) ruleset                                                      |
 |`README.md`                | this file                                                                |
 
-### Ground-truth data
+## Ground-truth data
 
 The collected ground-truth data covers both the role and structural analysis. Their form is designed for human readability. Moreover, they are independent of the presence of critical cells in tables.
 
@@ -70,7 +79,7 @@ In `LABELS` recordset each record presents a label as a triple `<value, provenan
 |`balance`|`T4`        |`other ict goods [R3]`|
 |`imports`|`S4`        |`other ict goods [R3]`|
 
-## Experiment description
+# Experiment description
 
 We put all of Troy_200 tables with style features into the single spreadsheet file (`data/TangoDataset.xlsx`). Each of 200 tables is located in a separate sheet. The pair of tags `$START` and `$END` points out to its location inside the sheet. We initially used this file in our previous experiment described in the paper ([Shigarov et al., 2016](#references)).
 
@@ -91,7 +100,7 @@ The results of the performance evaluation of all options are stored into the log
 
 The performance evaluation confirms the applicability of the implemented rulesets to process a bunch of different arbitrary tables of the same genre (government statistical websites). The experiment demonstrates that `TabbyXL2` can be used for developing programs for the transformation of spreadsheet data into the relational form.
 
-### Ruleset
+## Ruleset
 
 We used this ruleset to transform the tables of the dataset into the relational form. It consists of 16 following rules:
 * `Rule-1` replaces each cell value matching `\#` or `s` on `0`.
@@ -111,7 +120,7 @@ We used this ruleset to transform the tables of the dataset into the relational 
 
 The ruleset was implemented in two formats CRL (`result/crl2j/rules.dslr` or `result/drools-dsl/rules.dslr`) and CLP (`result/jess/rules.clp`).
 
-## Steps to reproduce
+# Steps to reproduce
 
 Download and install [Java SE Development Kit 8](http://www.oracle.com/technetwork/java/javase/downloads) or more.
 
@@ -160,7 +169,7 @@ cd <path to your directory>
 ```
 Run `TabbyXL2` in your console as explained below.
 
-### With CRL2J
+## With CRL2J
 
 In order to obtain results, run the executable JAR with the following command:
 ```bash
@@ -187,7 +196,7 @@ java -cp TabbyXL2.jar ru.icc.cells.ssdc.evaluation.Evaluator results/crl2j/extra
 
 See the results of the performance evaluation in the console output.
 
-### With DROOLS-DSL
+## With DROOLS-DSL
 
 In order to obtain results, run the executable JAR with the following command:
 ```bash
@@ -214,7 +223,7 @@ java -cp TabbyXL2.jar ru.icc.cells.ssdc.evaluation.Evaluator results/drools-dsl/
 
 See the results of the performance evaluation in the console output.
 
-### With JESS
+## With JESS
 
 Install [JESS](http://www.jessrules.com) firstly. Download it from [the official site](http://www.jessrules.com/jess/download.shtml). Unpack the library file `jess.jar` from the downloaded archive (`Jess71p2.zip`) and place it into the directory `results/jess/config/lib`.
 
@@ -236,7 +245,7 @@ java -cp TabbyXL2.jar ru.icc.cells.ssdc.evaluation.Evaluator results/jess/extrac
 
 See the results of the performance evaluation in the console output.
 
-### Comparison of the performance evaluation results
+# Performance evaluation
 
 As a result of the performance evaluation, using any option (`CRL2J`, `DROOLS-DSL`, or `JESS`), you will see the following results at the end of the output:
 
@@ -284,11 +293,7 @@ List of tables processed with errors:
 
 If you see the same output with all three options then it means that this experiment has been successfully reproduced.
 
-## Previous dataset
-
-Our previous dataset [Shigarov, 2017a](#references) for the performance evaluation of `TabbyXL` system presented in the paper [Shigarov&Mikhailov, 2017b](#references) is also available at [Mendeley Data](https://data.mendeley.com/datasets/448jdx7gcr/1).
-
-## References
+# References
 * Nagy G. TANGO-DocLab web tables from international statistical sites, (Troy_200), 1, ID: Troy_200_1. [link](http://tc11.cvc.uab.es/datasets/Troy_200_1)
 * Embley D., Krishnamoorthy M., Nagy G., & Seth S. (2016). Converting heterogeneous statistical tables on the web to searchable databases. Int. J. on Document Analysis and Recognition, 19(2), 119-138. [link](https://link.springer.com/article/10.1007/s10032-016-0259-1)
 * Shigarov A., Paramonov V., Belykh P., & Bondarev A. (2016) Rule-Based Canonicalization of Arbitrary Tables in Spreadsheets. Proc. 22nd Int. Conf. on Information and Software Technologies, pp. 78-91. [link](http://link.springer.com/chapter/10.1007/978-3-319-46254-7_7)
