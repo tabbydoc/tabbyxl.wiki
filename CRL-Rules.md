@@ -16,8 +16,26 @@ end
 ```
 
 `#n`, a number that follows the keyword `rule`, determines the order of executing this rule. 
-The left hand side (`when`) of a rule consists of one or more _conditions_ that enable to query available facts which are cells, entries, labels, and categories of a table.
+The left-hand side (`when`) of a rule consists of one or more _conditions_ that enable to query available facts which are cells, entries, labels, and categories of a table.
 Each of the conditions listed in the left-hand side of a rule has to be true to execute its right-hand side (`then`) that contains _actions_ to modify the existed or to generate new facts about the table.
+
+# Contents
+
+* [Conditions](conditions)
+* [Actions](actions)
+    * [Cell cleansing](cell-cleansing)
+        * [Cell merging](cell-merging)
+        * [Cell splitting](cell-splitting)
+        * [Cell content modification](cell-content-modification)
+    * [Role analysis](role-analysis)
+        * [Cell annotating](cell-annotating)
+        * [Entry and label generating](entry-and-label-generating)
+    * [Structural analysis](structural-analysis)
+        * [Entry-label associating](entry-label-associating)
+        * [Label-label associating](label-label-associating)
+    * [Interpretation](interpretation)
+        * [Label categorizing](label-categorizing)
+        * [Label grouping](label-grouping)
 
 # Conditions
 
@@ -46,7 +64,7 @@ no entries: constraints
 no labels: constraints
 no categories: constraints
 ```
-The firt part of these conditions is a keyword for satisfying a type of facts. The second part contains constraints on the facts.
+The first part of these conditions is a keyword for satisfying a type of facts. The second part contains constraints on the facts.
 
 # Actions
 
