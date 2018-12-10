@@ -95,7 +95,7 @@ In these cases, cell splitting allows avoiding the complexity of associating ent
 #### Example 1
 The table shown in the picture below (_a_) contains the merged cells (`1`, `4`, and `5`).
 
-<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/sample_corners.png" alt="Sample Table" width="500"/></p>
+<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/sample_clean1.png" alt="Sample Table" width="500"/></p>
 
 We can split them, using the following rule:
 ```
@@ -176,7 +176,8 @@ rule #n3
 end
 ```
 As a result of matching these rules against the cells of the table shown in the picture below, 
-<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/sample_cc.png" alt="Sample Table" width="250"/></p>
+
+<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/sample_annot1.png" alt="Sample Table" width="250"/></p>
 
 we recover the following facts:
 ```
@@ -206,7 +207,7 @@ new label $cell
 #### Example 3 
 The bilingual table that is shown in the picture below duplicates labels in two languages (Greek and Latin symbols).
 
-<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/sample_mvc1.png" alt="Sample Table" width="250"/></p>
+<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/sample_role1.png" alt="Sample Table" width="250"/></p>
 
 Assuming that the first label (word) in a cell is written in one language and the second in other, we can use the rule below
 to generate two labels from each cell located in the leftmost column or the topmost row:
@@ -231,7 +232,7 @@ l1=(value="α"), l2=(value="a"),..., l7=(value="𝛿"), l8=(value="d")
 
 For tables similar to the one shown in the picture below, 
 
-<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/sample_mvc2.png" alt="Sample Table" width="250"/></p>
+<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/sample_role2.png" alt="Sample Table" width="250"/></p>
 
 where any cell under the topmost row contains a text as `key=value`, 
 the following rule creates a label from the key-part and an entry from the value-part of the text:
