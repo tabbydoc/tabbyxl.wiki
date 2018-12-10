@@ -5,8 +5,8 @@ This example demonstrates an experiment on transforming 200 arbitrary tables of 
     * [Files]()
     * [Ground-truth data]()
 * [Experiment description]()
-* [Ruleset Implementations]()
-    * [Pure CRL (CRL2J)]()
+* [Ruleset Implementations](ruleset-implementations)
+    * [Pure CRL (CRL2J)](#pure-crl-(crl2j))
     * [CRL-dialect as DSL of Drools (Drools-DSL)]()
     * [DRL (Drools)]()
     * [CLP (JESS)]()
@@ -119,6 +119,152 @@ We used this ruleset to transform the tables of the dataset into the relational 
 * `Rule-16` connects an entry and all labels when their cells are in the same row.
 
 The ruleset was implemented in two formats CRL (`result/crl2j/rules.dslr` or `result/drools-dsl/rules.dslr`) and CLP (`result/jess/rules.clp`).
+
+# Ruleset Implementations
+## Pure CRL (CRL2J)
+```
+import ru.icc.td.tabbyxl.model.*
+import ru.icc.td.tabbyxl.model.style.*
+
+rule #1
+  when
+    cell $c : rt > 1, cl > 1, !blank, text.matches( "#|s" )
+  then
+    set text "0" to $c
+    update $c
+end
+
+rule #2
+  when
+    cell $c : rt > 1, cl > 1, !blank, text.matches( "F|\\.|\\.{2}+|\\.{3}+|\\u2026|\\u2014|x|-|NA" )
+  then
+    set text null to $c
+    update $c
+end
+
+rule #3
+  when
+    cell $c : rt > 1, cl > 1, !blank, text.matches( "(\\u2012|\\u2013|\\u2014|\\u2015|\\u002D|\\u2212|\\uFF0D)(\\d+(\\s|\\.|,)?\\d*)+(E|%|\\*)?" ), $t :text
+  then
+    set text "-".concat($t.substring(1)) to $c
+    update $c
+end
+
+rule #4
+  when
+    cell $c : rt == 1, cl > 1, !blank
+  then
+    set mark "ColumnHeading" to $c
+    new label $c
+    update $c
+end
+
+rule #5
+  when
+    cell $c1 : mark == "ColumnHeading"
+    cell $c2 : mark == null, rt > 1, cl > 1, !blank, rt == $c1.rb + 1, ( $c1.cl <= cl && cr < $c1.cr ) || ( $c1.cl < cl  && cr <= $c1.cr )
+  then
+    set mark "ColumnHeading" to $c2
+    new label $c2
+    set parent $c1.label to $c2.label
+    update $c1
+    update $c2
+end
+
+rule #6
+  when
+    cell $c : rt > 1, cl == 1, !blank, mark == null
+  then
+    set mark "RowHeading" to $c
+    new label $c
+    update $c
+end
+
+rule #7
+  when
+    cell $c0 : rt == 1, cl == 1, !blank
+    cell $c1 : rt > 1, cl > 1, !blank, mark == null, !text.matches( "(-|\\+|\\$)?(\\d+(\\s|\\.|,)?\\d*)+(E|%|\\*)?" )
+    cell $c2 : rt > 1, cl > 1, !blank, mark == null, cl <= $c1.cl
+  then
+    set mark "RowHeading" to $c2
+    new label $c2
+    update $c2
+end
+
+rule #8
+  when
+    cell $c : cl > 1, rt > 1, !blank, mark == null
+  then
+    set mark "DataCell" to $c
+    new entry $c
+    update $c
+end
+
+rule #9
+  when
+    cell $c : cl == 1, mark == "RowHeading", (int)text.charAt(0) == 45, $t : text
+  then
+    set indent 2 to $c
+    update $c
+end
+
+rule #10
+  when
+    cell $c1 : cl == 1, mark == "RowHeading"
+    cell $c2 : cl == 1, mark == "RowHeading", rt > $c1.rt, indent == $c1.indent + 2
+    no cells : cl == 1, mark == "RowHeading", indent == $c1.indent, rt > $c1.rt, rt < $c2.rt
+  then
+    set parent $c1.label to $c2.label
+end
+
+rule #11
+  when
+    cell $c1 : cl == 1, mark == "RowHeading", style.font.bold, indent == 0, !text.matches( "(?i)(Total\\s*)|(I alt\\s*)|(All\\s*)" )
+    cell $c2 : cl == 1, mark == "RowHeading", rt > $c1.rt, style.font.normal, indent == 0
+    no cells : cl == 1, mark == "RowHeading", style.font.bold, rt > $c1.rt, rt < $c2.rt, indent == 0
+  then
+    set parent $c1.label to $c2.label
+end
+
+rule #12
+  when
+    cell $c : mark == "ColumnHeading"
+  then
+    set category "ColumnHeading" to $c.label
+end
+
+rule #13
+  when
+    cell $c1 : rt == 1, cl > 1, !blank, $index: cl
+    cell $c2 : mark == "RowHeading", cl == $c1.cl
+  then
+    set category "RowHeading" + $index to $c2.label
+end
+
+rule #14
+  when
+    cell $c1 : rt == 1, cl == 1
+    cell $c2 : mark == "RowHeading", cl == 1
+  then
+    set category "RowHeading1" to $c2.label
+end
+
+rule #15
+  when
+    cell $c1 : mark == "ColumnHeading", label.terminal
+    cell $c2 : mark == "DataCell", cl == $c1.cl
+  then
+    add label $c1.label to $c2.entry
+end
+
+rule #16
+  when
+    cell $c1 : mark == "RowHeading"
+    cell $c2 : mark == "DataCell", rt == $c1.rt
+  then
+    add label $c1.label to $c2.entry
+end
+```
 
 # Steps to reproduce
 
