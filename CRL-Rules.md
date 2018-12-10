@@ -48,14 +48,14 @@ label variable: constraints, assignments
 category variable: constraints, assignments
 ```
 
-The condition consists of three parts. In its order of occurrence, the first is a keyword which denotes one of the following fact types: `cell`, `entry`, `label`, or `category`. 
+The condition consists of three parts. In its order of occurrence, the first is a keyword which denotes one of the following fact types: `cell` ([`CCell`](../blob/master/src/main/java/ru/icc/td/tabbyxl/model/CCell.java)), `entry` ([`CEntry`](../blob/master/src/main/java/ru/icc/td/tabbyxl/model/CEntry.java)), `label` ([`CLabel`](../blob/master/src/main/java/ru/icc/td/tabbyxl/model/CLabel.java)), or `category` ([`CCategory`](../blob/master/src/main/java/ru/icc/td/tabbyxl/model/CCategory.java)) (see the [table object model](table-object-model)). 
 The second is `variable`, a variable of the specified fact type. 
 The third optional part begins with the colon character. 
 It defines constraints for restricting the requested facts and assignments for binding additional variables with values.
 A _constraint_ is a boolean expression in Java.
 The comma character separating the constraints is the logical conjunction of them. 
 An _assignment_ (`variable: value`) sets a value (Java expression) to a variable.
-A condition without constraints allows querying all facts of specified type. 
+A condition without constraints allows querying all facts of a specified type. 
 
 The second kind of conditions determines that there exist no facts of a specified type, which satisfy a set of constraints:
 ```
