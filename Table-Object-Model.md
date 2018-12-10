@@ -46,7 +46,7 @@ _children_ — a set of labels which are children of this label,
 _parent_ — its parent label, _category_ — an associated category, _cell_ — a reference to a cell as its origin (data provenance). 
 
 [`CCategory`](../blob/master/src/main/java/ru/icc/td/tabbyxl/model/CCategory.java) is a category of labels as follows: _name_ — an internal name, 
-_URI_ — a uniform resource identifier representing this category (concept) in an external vocabulary, _labels_ — a set of its labels.
+_reference_ — a uniform resource identifier representing this category (concept) in an external vocabulary, _labels_ — a set of its labels.
 Each label is associated with only one category. Labels combined into a category can be organized as one or more trees.
 
 This layer allows representing items differently depending on table transformation goals.
