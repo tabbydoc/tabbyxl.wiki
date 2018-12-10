@@ -89,7 +89,7 @@ split $cell
 Each of the _n_-cells completely copies content and style from the merged cell and coordinates from the corresponding tile. 
 
 Cell splitting is mostly needed to divide merged cells that contain entries. 
-Since an entry can be associated with only one label in each category, when a cell consists of _n_ tiles and contains _m_ entries, then usually it should be considered as a container for _n_ x _m_ repeating entries. 
+Since an entry can be associated with only one label in each category, when a cell consists of _n_-tiles and contains _m_-entries, then usually it should be considered as a container for _n_ x _m_ repeating entries. 
 In these cases, cell splitting allows avoiding the complexity of associating entries from merged cells with labels from one category.
 
 #### Example 1
