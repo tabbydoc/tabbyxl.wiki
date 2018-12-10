@@ -1,3 +1,5 @@
+This simple example demonstrates the main functionality of the software platform
+
 # Source and target tables
 
 The picture below illustrates two arbitrary tables (_a_) and (_b_) with the same layout features and their canonicalized versions (_c_) and (_d_).
@@ -12,7 +14,7 @@ A reference ruleset designed for this task contains only 7 rules that are execut
 (1) data cleansing, (2) entry generation, (3) label generation, (4) associating entries with column labels, 
 (5) associating entries with row labels, (6) categorizing column labels, and (7) categorizing row labels.
 
-We demonstrate two implementations of this ruleset: 
+Two possible implementations of this ruleset are presented below: 
 * [Pure CRL](#pure-crl) for running with [**CRL2J**](run-with-crl2j)
 * [CRL-dialect as DSL of Drools](#crl-dialect-as-dsl-of-drools) for running with [**Drools**](run-with-drools-dsl)
 
