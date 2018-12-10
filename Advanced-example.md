@@ -11,7 +11,7 @@ This example demonstrates an experiment on transforming 200 arbitrary tables of 
     * [DRL (Drools)]()
     * [CLP (JESS)]()
 * [Steps to reproduce]()
-    * [With CRL2J](#with-crl2)
+    * [With CRL2J](#with-crl2j)
     * [With Drools-DSL](#with-drools-dsl)
     * [With Drools](#with-drools)
     * [With JESS](#with-jess)
@@ -196,7 +196,7 @@ java -cp TabbyXL.jar ru.icc.td.tabbyxl.evaluation.Evaluator results/crl2j/extrac
 
 See the results of the performance evaluation in the console output.
 
-## With DROOLS-DSL
+## With Drools-DSL
 
 In order to obtain results, run the executable JAR with the following command:
 ```bash
@@ -222,6 +222,8 @@ java -cp TabbyXL.jar ru.icc.td.tabbyxl.evaluation.Evaluator results/drools-dsl/e
 ```
 
 See the results of the performance evaluation in the console output.
+
+## With Drools
 
 ## With JESS
 
