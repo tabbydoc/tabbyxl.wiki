@@ -1,4 +1,5 @@
-CRL grammar in Extended Backus-Naur form is demonstrated below.
+CRL is a domain-specific language designed to express table analysis and interpretation rules (see [CRL rules](crl-rules)).
+Its grammar in Extended Backus-Naur form is demonstrated below.
 ```
 rule         = 'rule' <a Java integer literal> 'when' condition 'then' action 'end' <EOL> {rule} <EOF>
 condition    = query identifier [':' constraint {',' constraint} [',' assignment {',' assignment}]] <EOL> {condition}
