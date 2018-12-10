@@ -318,3 +318,79 @@ As a result, we recover the following label-label pairs:
 ```
 
 ## Interpretation
+
+The stage includes actions for recovering label-category pairs.
+
+### Label categorizing
+ 
+The action of label categorizing consists in associating a label `$label` with a category `$category`:
+```
+set category $category to $label
+```
+
+Furthermore, a string expression `category_name` presenting the name of a category can also be used as an argument:
+```
+set category category_name to $label
+```
+In the latter case, we try to find or create the category with this name.
+
+#### Example 7
+Some tables contain category names among their headings.
+The stub head of the table shown in the picture below contains two category names: `A` is for the category of the column labels (`a1`, `a2`, and `a3`) and `B` is for the category of the row labels (`b1` and `b2`).
+
+<p>pic</p>
+
+The names can be used to create corresponding categories and to categorize labels.
+In the case of tables similar to this one, 
+we can assume that a cell in the top-left corner (stub head) contains two category names:
+the first one describes column labels and the second one addresses row labels.
+
+The rule below creates a category from the first token (word) contained in the top-left corner cell and uses it to categorize column labels:
+```
+rule #x
+  when
+    cell $cc: cl == 1, rt == 1
+    label $l: cell.rt == 1
+  then
+    set category token($cc, 0) to $l
+end
+```
+
+In case of the table shown in the picture below, 
+
+<p>pic</p>
+
+we generate the following facts:
+```
+l1=(value="a1", category=d1), l2=(value="a2", category=d1), 
+l3=(value="a3", category=d1), d1=(name="A", labels={l1, l2, l3})
+```
+
+### Label grouping
+
+Arbitrary tables often place all labels of one category in the same row or column.
+Consequently, we can suppose that the labels belong to a category without defining its name.
+In the cases, grouping two or more labels means that they all belong to an undefined category.
+The action places two labels `$label1` and `$label2` in one group:
+```
+group $label1 with $label2
+```
+All labels of a group can be associated with only one category. 
+
+#### Example 8
+
+The stub of the pivot table shown in the picture below consists of two columns.
+
+<p>pic</p>
+
+We can suppose that all stub labels originated from one column belong to the same undefined category.
+The rule below arranges its stub labels into two groups (`{h, i}` and `{j, k, l}`):
+```
+rule #x
+  when
+    label $l1: cell.mark == "stub"
+    label} $l2: cell.mark == "stub", cell.rt == $l1.cell.rt
+  then
+    group $l1 with $l2
+end
+```
