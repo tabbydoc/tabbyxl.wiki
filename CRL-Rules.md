@@ -121,6 +121,7 @@ The typical practice is to set a mark to all cells, which play the same role or 
 Thereafter, we can use these marks in subsequent rules instead of repeating constraints on cell location in the regions.
 
 #### Example 2
+
 Looking at the pivot tables shown in the picture below, 
 we can assume that each of them has an empty cell (stub head region) located in the top-left corner.
 It can be considered as a _critical cell_ (Nagy, 2012) which determines three functional regions: body, head, and stub.
@@ -155,7 +156,7 @@ rule #4
 end
 ```
 As a result of matching these rules against the cells of the table shown in the picture below, 
-<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/sample_cc.png" alt="Sample Table 2" width="500"/></p>
+<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/sample_cc.png" alt="Sample Table 2" width="250"/></p>
 
 we recover the following facts:
 ```
