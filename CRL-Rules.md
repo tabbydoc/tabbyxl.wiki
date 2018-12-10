@@ -184,7 +184,10 @@ new label $cell
 ```
 
 #### Example 3 
-The bilingual table (_a_) duplicates labels in two languages (Greek and Latin symbols).
+The bilingual table shown in the picture below duplicates labels in two languages (Greek and Latin symbols).
+
+<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/sample_mvc1.png" alt="Sample Table 3" width="250"/></p>
+
 Assuming that the first label (word) in a cell is written in one language and the second in other, we can use the rule below
 to generate two labels from each cell located in the leftmost column or the topmost row:
 ```
@@ -197,16 +200,18 @@ rule #3
 end
 ```
 In this example, we expect that the function `token` is implemented as a Java-method and imported into the rules.
-It returns a token (word) specified by an index from text of a cell.
+It returns a token (word) specified by an index from the text of a cell.
 
-For the table (_a_) this rule generates 8 labels:
+For the table this rule generates 8 labels:
 ```
-l1=(value="(alpha)"), l2=(value="a"),..., l7=(value="(delta)"), l8=(value="d")
+l1=(value="α"), l2=(value="a"),..., l7=(value="𝛿"), l8=(value="d")
 ```
 
-\includegraphics{SampleMultivaluedCells}
+#### Example 4
 
-For tables similar to the one shown in the picture above (_b_), where any cell under the topmost row contains a text as `key=value`, 
+For tables similar to the one shown in the picture above shown in the picture below, 
+<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/sample_mvc2.png" alt="Sample Table 3" width="250"/></p>
+where any cell under the topmost row contains a text as `key=value`, 
 the following rule creates a label from the key-part and an entry from the value-part of the text:
 ```
 rule #4
@@ -220,7 +225,7 @@ end
 The functions `left` and `right` are implemented as Java-methods.
 In the presented case, they extract substrings before and after the character (`=`) respectively.
 
-For the table (_b_) this rule generates 9 entries and 9 labels:
+For the table this rule generates 9 entries and 9 labels:
 ```
 e1=(value="1"),..., e9=(value="9"), 
 l1=(value="a"),..., l9=(value="i")
