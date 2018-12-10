@@ -1,5 +1,6 @@
 # Tables
 
+<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/simple_example.png" alt="Simple Example" width="400"/></p>
 
 # Assumptions
 These tables satisfy the following assumptions: `1`,...,`n` are entries; `a1`,...,`am` are column labels of the category `A`; `b1`,...,`bk` are row labels of the category `B`.
