@@ -5,14 +5,16 @@ The picture below illustrates two arbitrary tables (_a_) and (_b_) with the same
 <p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/simple_example.png" alt="Simple Example" width="400"/></p>
 
 These tables satisfy the following assumptions: `1`,...,`n` are entries; `a1`,...,`am` are column labels of the category `A`; `b1`,...,`bk` are row labels of the category `B`.
+The illustrative task consists in converting source tables like (_a_) and (_b_) to target tables like (_c_) and (_d_).
 
 # Reference Ruleset
-A reference ruleset designed for this task is shown in Fig.~\ref{fig:illustrative_example},\,\textit{e}. 
-It contains only 7 rules that are executed in the following order:
+A reference ruleset designed for this task contains only 7 rules that are executed in the following order:
 (1) data cleansing, (2) entry generation, (3) label generation, (4) associating entries with column labels, 
 (5) associating entries with row labels, (6) categorizing column labels, and (7) categorizing row labels.
 
-***
+We demonstrate two implementations of this ruleset: 
+* [Pure CRL](#pure-crl) for running with **CRL2J**
+* [CRL-dialect as DSL of Drools](#crl-dialect-as-dsl-of-drools) for running with **Drools**
 
 ## Pure CRL
 ```
