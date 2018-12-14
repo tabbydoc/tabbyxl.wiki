@@ -1,4 +1,4 @@
-This example demonstrates an experiment on transforming 200 arbitrary tables of the existing dataset into the relational form.
+This example demonstrates the performance evaluation of rulesets for transforming 200 arbitrary tables of the existing dataset into the relational form. It was also published as the [dataset](https://data.mendeley.com/datasets/publish-confirmation/ydcr7mcrtp/4).
 
 # Contents
 * [Data description]()
@@ -17,8 +17,6 @@ This example demonstrates an experiment on transforming 200 arbitrary tables of 
     * [With JESS](#with-jess)
 * [Performance evaluation]()
 * [References]()
-
-# TabbyXL: Dataset for the Performance Evaluation of a Software Platform for Rule-Based Spreadsheet Data Extraction and Transformation
 
 # Data Description
 
