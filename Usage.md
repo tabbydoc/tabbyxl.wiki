@@ -1,4 +1,4 @@
-In order to run the executable JAR, you may use the following command with parameters  
+Use the following command to run TabbyXL
 ```
 java -jar TabbyXL.jar <params>
 
@@ -22,3 +22,20 @@ Only two parameters are mandatory
 * `-ruleset <path>`
 
 *We recommend you to use JRE 8 or more*
+
+# Run with CRL2J
+
+Do not specify `ruleEngineConfig` param if you choose to use **CRL2J** option.
+
+*Note that, with this option, you should run `java` included in JDK, not JRE. Otherwise, you get the following message:*
+```java
+Exception in thread "main" java.lang.IllegalStateException
+        at ru.icc.td.tabbyxl.crl2j.compiler.CharSequenceCompiler.<init>(CharSequenceCompiler.java:44)
+        at ru.icc.td.tabbyxl.crl2j.RuleCodeGen.compileAllRules(RuleCodeGen.java:38)
+        at ru.icc.td.tabbyxl.TabbyXL.loadCRL2J(TabbyXL.java:638)
+        at ru.icc.td.tabbyxl.TabbyXL.runRulesetWithCRL2J(TabbyXL.java:648)
+        at ru.icc.td.tabbyxl.TabbyXL.main(TabbyXL.java:487)
+```
+
+*If you see this message, then, please, check that you run `java` included in JDK. You also can try to use `%JAVA_HOME%/bin/java` instead of `java`.*
+```bash
