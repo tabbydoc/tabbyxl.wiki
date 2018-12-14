@@ -1,8 +1,8 @@
-# Install from binaries
+# From Binaries
 
 
 
-# Install from sources
+# From Sources
 
 First, you need to clone the project into your directory
 ```bash
