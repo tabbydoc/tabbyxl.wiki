@@ -25,7 +25,7 @@ Only two parameters are mandatory
 
 # Run with CRL2J
 
-Do not specify `ruleEngineConfig` param if you choose to use **CRL2J** option.
+Do not specify `-ruleEngineConfig` param if you choose to use **CRL2J** option.
 
 *Note that, with this option, you should run `java` included in JDK, not JRE. Otherwise, you get the following message:*
 ```java
@@ -39,3 +39,22 @@ Exception in thread "main" java.lang.IllegalStateException
 
 *If you see this message, then, please, check that you run `java` included in JDK. You also can try to use `%JAVA_HOME%/bin/java` instead of `java`.*
 ```bash
+
+# Run with Drools-DSL
+
+Create the following configuration file (*.properties) with **Drools-DSL** settings:
+```
+RULE_SERVICE_PROVIDER = http://drools.org/
+RULE_SERVICE_PROVIDER_IMPL = org.drools.jsr94.rules.RuleServiceProviderImpl
+SOURCE = dslr
+DSL = <specify the path to crl2.dsl file>
+```
+*Note that the configuration file contains the path to the DSL-specification of CRL-dialect in `DSL` attribute.
+You should put the correct path to the DSL-specification in `DSL` attribute.*
+
+Specify the path to this configuration file in `-ruleEngineConfig` param to run the rule execution with **Drools-DSL** 
+
+# Run with Drools
+
+# Run with JESS
+
