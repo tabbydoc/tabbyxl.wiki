@@ -1,3 +1,9 @@
+# Install from binaries
+
+
+
+# Install from sources
+
 First, you need to clone the project into your directory
 ```bash
 git clone https://github.com/tabbydoc/tabbyxl.git
@@ -11,7 +17,7 @@ mvn clean install
 
 You may test the newly compiled and packaged JAR file with the following command:
 ```bash
-java -jar target/TabbyXL-1.0.2-jar-with-dependencies.jar -input examples/data/smpl.xlsx -ruleset examples/rules/smpl.dslr -output examples/results
+java -jar target/TabbyXL-1.0.3-jar-with-dependencies.jar -input examples/data/smpl.xlsx -ruleset examples/rules/smpl.dslr -output examples/results
 ```
 or run the testing script
 ```bash
