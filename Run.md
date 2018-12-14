@@ -1,3 +1,5 @@
+# Usage
+
 Use the following command to run TabbyXL:
 
 ```
