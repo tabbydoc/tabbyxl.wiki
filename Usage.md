@@ -1,4 +1,5 @@
-Use the following command to run TabbyXL
+Use the following command to run TabbyXL:
+
 ```
 java -jar TabbyXL.jar <params>
 
@@ -21,13 +22,14 @@ Only two parameters are mandatory
 * `-input <path>`
 * `-ruleset <path>`
 
-*We recommend you to use JRE 8 or more*
+*We recommend you to use JDK 8 or more*
 
 # Run with CRL2J
 
 Do not specify `-ruleEngineConfig` param if you choose to use **CRL2J** option.
 
 *Note that, with this option, you should run `java` included in JDK, not JRE. Otherwise, you get the following message:*
+
 ```java
 Exception in thread "main" java.lang.IllegalStateException
         at ru.icc.td.tabbyxl.crl2j.compiler.CharSequenceCompiler.<init>(CharSequenceCompiler.java:44)
@@ -42,19 +44,52 @@ Exception in thread "main" java.lang.IllegalStateException
 
 # Run with Drools-DSL
 
-Create the following configuration file (*.properties) with **Drools-DSL** settings:
-```
+Create the configuration file (drools-dsl.properties) with **Drools-DSL** settings as follows:
+
+```java
 RULE_SERVICE_PROVIDER = http://drools.org/
 RULE_SERVICE_PROVIDER_IMPL = org.drools.jsr94.rules.RuleServiceProviderImpl
 SOURCE = dslr
 DSL = <specify the path to crl2.dsl file>
 ```
 *Note that the configuration file contains the path to the DSL-specification of CRL-dialect in `DSL` attribute.
-You should put the correct path to the DSL-specification in `DSL` attribute.*
+Make sure that this path is correct.*
 
-Specify the path to this configuration file in `-ruleEngineConfig` param to run the rule execution with **Drools-DSL** 
+Specify the path to this configuration file in `-ruleEngineConfig` param to run the rule execution with **Drools-DSL**. 
 
 # Run with Drools
 
+Create the configuration file (drools.properties) with **Drools** settings as follows:
+
+```java
+RULE_SERVICE_PROVIDER = http://drools.org/
+RULE_SERVICE_PROVIDER_IMPL = org.drools.jsr94.rules.RuleServiceProviderImpl
+SOURCE = drl
+```
+Specify the path to this configuration file in `-ruleEngineConfig` param to run the rule execution with **Drools**.
+
 # Run with JESS
 
+Install [JESS](http://www.jessrules.com) firstly. Download it from [the official site](http://www.jessrules.com/jess/download.shtml). Unpack the library file `jess.jar` from the downloaded archive (`Jess71p2.zip`) and into a directory.
+
+Create the configuration file (jess.properties) with **Jess** settings as follows:
+
+```
+RULE_SERVICE_PROVIDER = jess.jsr94
+RULE_SERVICE_PROVIDER_IMPL = jess.jsr94.RuleServiceProviderImpl
+SOURCE = clp
+```
+
+In order to obtain results, run the executable JAR with the following command on Windows:
+
+```bash
+java -cp <specify the path to the directory of jess.jar>;TabbyXL.jar <params>
+```
+
+or run the executable JAR with the following command on Linux:
+
+```bash
+java -cp <specify the path to the directory of jess.jar>:TabbyXL.jar  <params>
+```
+
+Specify the path to this configuration file in `-ruleEngineConfig` param to run the rule execution with **Jess**. 
