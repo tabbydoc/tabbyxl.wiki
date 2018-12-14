@@ -9,13 +9,9 @@
 - [[CRL Rule Object Model]]
 - [[References]]
 ### How-to Run
-- [[Install]]
-- [[Usage]]
-- [[Run with CRL2J]]
-- [[Run with Drools-DSL]]
-- [[Run with Drools]]
-- [[Run with JESS]]
-- [[Basic Troubleshooting]]
+- [[Installing]]
+- [[Using]]
+- [[Troubleshooting]]
 ### Examples
 - [[Simple example]]
 - [[Advanced example]]
