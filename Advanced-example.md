@@ -18,20 +18,25 @@ This example demonstrates an experiment on transforming 200 arbitrary tables of 
 * [Performance evaluation]()
 * [References]()
 
-# Data description
+# TabbyXL: Dataset for the Performance Evaluation of a Software Platform for Rule-Based Spreadsheet Data Extraction and Transformation
 
-This dataset is designed to evaluate `TabbyXL2, version 1.0.1`, a tool for the rule-based transformation of spreadsheet data from arbitrary to relational tables, that is freely available at [GitHub](https://github.com/cellsrg/tabbyxl2/releases/tag/v1.0.1). Our source data are based on the existing dataset of tables called `Troy_200` ([Nagy, 2016](#references)) that contains 200 arbitrary tables as CSV files collected from 10 different government statistical websites. They were collected for the experiment on data extraction from tables that is presented in the paper ([Embley et al., 2016](#references)). We use its earlier version that stores the original tables with style features (fonts, alignment, and indentation) as Excel spreadsheets (available at the [link](http://tango.byu.edu/data)).
+# Data Description
+
+This dataset is designed to evaluate `TabbyXL, version 1.0.3`, a software platform for rule-based transformation of spreadsheet data from arbitrary to relational tables, that is freely available at [GitHub](https://github.com/tabbydoc/tabbyxl/releases/tag/v1.0.3). 
+
+Our source data are based on the existing dataset of tables called `Troy_200` ([Nagy, 2016](#references)) that contains 200 arbitrary tables as CSV files collected from 10 different government statistical websites. They were collected for the experiment on data extraction from tables that is presented in the paper ([Embley, 2016](#references)). We use its earlier version that stores the original tables with style features (fonts, alignment, and indentation) as Excel spreadsheets (available at [http://tango.byu.edu/data](http://tango.byu.edu/data)).
 
 The dataset contains the following material:
 * all of `Troy_200` tables with style features put into a single spreadsheet file;
-* the ground-truth data we prepared for the automatic performance evaluation of TabbyXL2 in the role and structural stages of the table analysis;
-* CRL and CLP rulesets designed for transforming `Troy_200` arbitrary tables into the relational form;
-* the log files with the results of the program running and with the results of the performance evaluation of `TabbyXL2`.
+* the ground-truth data we prepared for the automatic performance evaluation of the role and structural stages of the table analysis;
+* Rulesets in [CRL](https://github.com/tabbydoc/tabbyxl/wiki/CRL-Language) (see [Shigarov, 2017](#references)), [DSLR](https://docs.jboss.org/drools/release/7.7.0.Final/drools-docs/html_single/#_domain_specific_languages), [DRL](https://docs.jboss.org/drools/release/7.7.0.Final/drools-docs/html_single/index.html#_droolslanguagereferencechapter), and [CLP](https://www.jessrules.com/jess/docs/71/basics.html) formats designed for transforming `Troy_200` arbitrary tables into the relational form;
+* Log files with the results of the program running and with the results of the performance evaluation of `TabbyXL`.
 
-The dataset provides all required data to reproduce the experiment including the program running and automatic performance evaluation of `TabbyXL2`, using three following options:
-* `CRL2J` option: `TabbyXL2` automatically generates Java source code from CRL rules with our CRL interpreter and compile it to Java byte code, and then runs this generated program with JRE.
-* `DROOLS-DSL` option: `TabbyXL2` automatically maps CRL rules to DRL ones with the DSL specification, and runs the executing them with [Drools Expert](https://www.drools.org) rule engine.
-* `JESS` option: `TabbyXL2` runs the executing CLP ruleset corresponding to our CRL ruleset with [JESS](http://www.jessrules.com) rule engine.
+The dataset provides all required data to reproduce the experiment including the program running and automatic performance evaluation of `TabbyXL`, using the following options:
+* `CRL2J` option: `TabbyXL` automatically generates Java source code from CRL rules with our CRL interpreter and compile it to Java byte code, and then runs this generated program with JRE ([Java SE Runtime Environment 8](https://www.oracle.com/technetwork/java/javase/downloads/jre8-downloads-2133155.html)).
+* `DROOLS-DSL` option: `TabbyXL` automatically maps CRL rules to DRL ones with the DSL specification, and runs the executing them with [Drools Expert](https://www.drools.org) rule engine.
+* `DROOLS` option: `TabbyXL` runs the executing DRL ruleset  corresponding to our CRL ruleset with [Drools Expert](https://www.drools.org) rule engine.
+* `JESS` option: `TabbyXL` runs the executing CLP ruleset corresponding to our CRL ruleset with [JESS](http://www.jessrules.com) rule engine.
 
 ## Files
 
@@ -45,7 +50,7 @@ The experiment dataset includes the following files
 |`results/crl2j/extracted`   | 200 relational tables automatically extracted from the source           |
 |`results/crl2j/eval.log`    | Log file with results of the performance evaluation                     |
 |`results/crl2j/results.log` | Log file with results of the program running                            |
-|`result/crl2j/rules.dslr`   | CRL ruleset                                                             |
+|`result/crl2j/rules.crl`   | CRL ruleset                                                             |
 |`result/drools-dsl`         | `DROOLS-DSL` option results                                             |
 |`result/drools-dsl/config/crl2.dsl`| DSL specification for CRL-to-DRL mapping                         |
 |`result/drools-dsl/config/drools-dsl.properties`| Configuration file for using `Drools Expert` rule engine|
@@ -53,6 +58,12 @@ The experiment dataset includes the following files
 |`results/drools-dsl/eval.log`    | Log file with results of the performance evaluation                |
 |`results/drools-dsl/results.log` | Log file with results of the program running                       |
 |`result/drools-dsl/rules.dslr`   | CRL ruleset                                                        |
+|`result/drools`         | `DROOLS` option results                                             |
+|`result/drools/config/drools.properties`| Configuration file for using `Drools Expert` rule engine|
+|`results/drools/extracted`   | 200 relational tables automatically extracted from the source      |
+|`results/drools/eval.log`    | Log file with results of the performance evaluation                |
+|`results/drools/results.log` | Log file with results of the program running                       |
+|`result/drools/rules.drl`   | DRL ruleset                                                        |
 |`result/jess`              | `JESS` option results                                                    |
 |`result/jess/config/jess.properties`| Configuration file for using `JESS` rule engine                 |
 |`results/jess/extracted`   | 200 relational tables automatically extracted from the source            |
@@ -61,7 +72,7 @@ The experiment dataset includes the following files
 |`result/jess/rules.clp`    | CLP (CLIPS) ruleset                                                      |
 |`README.md`                | this file                                                                |
 
-## Ground-truth data
+## Ground-Truth Data
 
 The collected ground-truth data covers both the role and structural analysis. Their form is designed for human readability. Moreover, they are independent of the presence of critical cells in tables.
 
@@ -79,30 +90,9 @@ In `LABELS` recordset each record presents a label as a triple `<value, provenan
 |`balance`|`T4`        |`other ict goods [R3]`|
 |`imports`|`S4`        |`other ict goods [R3]`|
 
-# Experiment description
-
-We put all of Troy_200 tables with style features into the single spreadsheet file (`data/TangoDataset.xlsx`). Each of 200 tables is located in a separate sheet. The pair of tags `$START` and `$END` points out to its location inside the sheet. We initially used this file in our previous experiment described in the paper ([Shigarov et al., 2016](#references)).
-
-We implemented two rulesets, first of them in CRL format (`result/crl2j/rules.dslr` or `result/drools-dsl/rules.dslr`) and second one in CLP format (`result/jess/rules.clp`). [See the description of the ruleset](#ruleset).
-
-We transformed automatically all tables of the single spreadsheet into the relational form, using `TabbyXL2, version 1.0.1` (downloadable from [GitHub](https://github.com/cellsrg/tabbyxl2/releases/tag/v1.0.1)) with three different options: 
-* The first option (`CRL2J`) is to use the CRL-to-Java translation. We automatically generate Java source code from CRL rules with our CRL interpreter and compile it to Java byte code, and then run this generated program with JRE. See the folder `results/crl2j`.
-* The second option (`DROOLS-DSL`) uses the [`Drools Expert`](https://www.drools.org) rule engine. We automatically map CRL rules to DRL ones with the DSL specification, and the executing them with `Drools Expert` rule engine. See the folder `results/drools-dsl`.
-* The third option (`JESS`) is based on the [`JESS`](http://www.jessrules.com) rule engine. We develop a ruleset in CLP (CLIPS) format in corresponding to our CRL ruleset, and then execute the `CLP` ruleset with `JESS` rule engine. See the folder `results/jess`.
-
-The folder `results/crl2j/extracted` | `results/drools-dsl/extracted` | `results/jess/extracted` contains the relational tables extracted automatically by `CRL2J` | `DROOLS-DSL` | `JESS` option respectively. Similarly to the ground-truth data, each extracted table (in folder `results/../extracted`) is accompanied with two recordsets: `ENTRIES` and `LABELS`. This provides the matching the results against the ground-truth data to evaluate the performance automatically.
-
-We also stored the log files with the results of the program running of `TabbyXL2` (`results/../results.log`).
-
-We evaluated the performance of `TabbyXL2` for all options, using standard metrics: `recall`, `precision`, and `F-measure`. We adapted them as follows. When R is a set of instances in the result table and S is a set of instances in the corresponding source table, then: `recall` = R&cap;S/S and `precision` = R&cap;S/R. An instance refers to an entry, label, entry-label pair, or label-label pair. These metrics were separately calculated for each type of instances (entries, labels, entry-label pairs, and label-label pairs). 
-
-The results of the performance evaluation of all options are stored into the log files (`results/../eval.log`).
-
-The performance evaluation confirms the applicability of the implemented rulesets to process a bunch of different arbitrary tables of the same genre (government statistical websites). The experiment demonstrates that `TabbyXL2` can be used for developing programs for the transformation of spreadsheet data into the relational form.
-
 ## Ruleset
 
-We used this ruleset to transform the tables of the dataset into the relational form. It consists of 16 following rules:
+We designed the ruleset to transform the tables of the dataset into the relational form. It consists of 16 following rules:
 * `Rule-1` replaces each cell value matching `\#` or `s` on `0`.
 * `Rule-2` replaces each cell value such as `F`, `x`, `NA`, horizontal ellipsis, or dash on `null`. 
 * `Rule-3` replaces dashes or hyphens at the beginning of a negative number on the regular minus symbol.
@@ -118,166 +108,42 @@ We used this ruleset to transform the tables of the dataset into the relational 
 * `Rule-15` associates an entry with a terminal label when they are originated from cells located in the same column.
 * `Rule-16` connects an entry and all labels when their cells are in the same row.
 
-The ruleset was implemented in two formats CRL (`result/crl2j/rules.dslr` or `result/drools-dsl/rules.dslr`) and CLP (`result/jess/rules.clp`).
+# Experiment Description
 
-# Ruleset Implementations
+We put all of Troy_200 tables with style features into the single spreadsheet file (`data/TangoDataset.xlsx`). Each of 200 tables is located in a separate sheet. The pair of tags `$START` and `$END` points out to its location inside the sheet. 
 
-## Pure CRL
+The [ruleset](#ruleset) was implemented in 4 formats:
+* CRL (see `result/crl2j/rules.crl`) 
+* DSLR (CRL as DSL-dialect for Drools) (see `result/drools-dsl/rules.dslr`)
+* DRL (see `result/drools/rules.drl`)
+* CLP (`result/jess/rules.clp`).
 
-```
-import ru.icc.td.tabbyxl.model.*
-import ru.icc.td.tabbyxl.model.style.*
+We transformed automatically all tables of the single spreadsheet into the relational form, using `TabbyXL` with the listed options: 
+* `CRL2J` _option_: we automatically generated Java program from CRL ruleset, using use CRL-to-Java translation, and ran it with JRE ([Java SE Runtime Environment 8](https://www.oracle.com/technetwork/java/javase/downloads/jre8-downloads-2133155.html)). See the folder `results/crl2j`.
+* `DROOLS-DSL` _option_: we executed the ruleset presented in CRL-dialect and automatically mapped to DRL with [`Drools Expert`](https://www.drools.org) rule engine and our DSL-specification of CRL-dialect. See the folder `results/drools-dsl`.
+* `DROOLS` _option_: we executed our ruleset in DRL format with [`Drools Expert`](https://www.drools.org) rule engine. See the folder `results/drools`.
+* `JESS` _option_: we executed the ruleset in CLP (CLIPS) format with [`JESS`](http://www.jessrules.com) rule engine. See the folder `results/jess`.
 
-rule #1
-  when
-    cell $c : rt > 1, cl > 1, !blank, text.matches( "#|s" )
-  then
-    set text "0" to $c
-    update $c
-end
+The folder `results/crl2j/extracted` | `results/drools-dsl/extracted` | `results/drools/extracted`| `results/jess/extracted` contains the relational tables extracted automatically by `CRL2J` | `DROOLS-DSL` | `DROOLS` |`JESS` option respectively. Similarly to the ground-truth data, each extracted table (in folder `results/../extracted`) is accompanied with two recordsets: `ENTRIES` and `LABELS`. This provides the matching the results against the ground-truth data to evaluate the performance automatically.
 
-rule #2
-  when
-    cell $c : rt > 1, cl > 1, !blank, text.matches( "F|\\.|\\.{2}+|\\.{3}+|\\u2026|\\u2014|x|-|NA" )
-  then
-    set text null to $c
-    update $c
-end
+We also stored the log files with the results of the program running of `TabbyXL` (`results/../results.log`).
 
-rule #3
-  when
-    cell $c : rt > 1, cl > 1, !blank, text.matches( "(\\u2012|\\u2013|\\u2014|\\u2015|\\u002D|\\u2212|\\uFF0D)(\\d+(\\s|\\.|,)?\\d*)+(E|%|\\*)?" ), $t :text
-  then
-    set text "-".concat($t.substring(1)) to $c
-    update $c
-end
+We evaluated the performance of `TabbyXL` for all options, using standard metrics: `recall`, `precision`, and `F-measure`. We adapted them as follows. When R is a set of instances in the result table and S is a set of instances in the corresponding source table, then: `recall` = R&cap;S/S and `precision` = R&cap;S/R. An instance refers to an entry, label, entry-label pair, or label-label pair. These metrics were separately calculated for each type of instances (entries, labels, entry-label pairs, and label-label pairs). 
 
-rule #4
-  when
-    cell $c : rt == 1, cl > 1, !blank
-  then
-    set mark "ColumnHeading" to $c
-    new label $c
-    update $c
-end
+The results of the performance evaluation of all options are stored into the log files (`results/../eval.log`).
 
-rule #5
-  when
-    cell $c1 : mark == "ColumnHeading"
-    cell $c2 : mark == null, rt > 1, cl > 1, !blank, rt == $c1.rb + 1, ( $c1.cl <= cl && cr < $c1.cr ) || ( $c1.cl < cl  && cr <= $c1.cr )
-  then
-    set mark "ColumnHeading" to $c2
-    new label $c2
-    set parent $c1.label to $c2.label
-    update $c1
-    update $c2
-end
+The performance evaluation confirms the applicability of the implemented rulesets to process a bunch of different arbitrary tables of the same genre (government statistical websites). The experiment demonstrates that `TabbyXL` can be used for developing programs for the transformation of spreadsheet data into the relational form.
 
-rule #6
-  when
-    cell $c : rt > 1, cl == 1, !blank, mark == null
-  then
-    set mark "RowHeading" to $c
-    new label $c
-    update $c
-end
-
-rule #7
-  when
-    cell $c0 : rt == 1, cl == 1, !blank
-    cell $c1 : rt > 1, cl > 1, !blank, mark == null, !text.matches( "(-|\\+|\\$)?(\\d+(\\s|\\.|,)?\\d*)+(E|%|\\*)?" )
-    cell $c2 : rt > 1, cl > 1, !blank, mark == null, cl <= $c1.cl
-  then
-    set mark "RowHeading" to $c2
-    new label $c2
-    update $c2
-end
-
-rule #8
-  when
-    cell $c : cl > 1, rt > 1, !blank, mark == null
-  then
-    set mark "DataCell" to $c
-    new entry $c
-    update $c
-end
-
-rule #9
-  when
-    cell $c : cl == 1, mark == "RowHeading", (int)text.charAt(0) == 45, $t : text
-  then
-    set indent 2 to $c
-    update $c
-end
-
-rule #10
-  when
-    cell $c1 : cl == 1, mark == "RowHeading"
-    cell $c2 : cl == 1, mark == "RowHeading", rt > $c1.rt, indent == $c1.indent + 2
-    no cells : cl == 1, mark == "RowHeading", indent == $c1.indent, rt > $c1.rt, rt < $c2.rt
-  then
-    set parent $c1.label to $c2.label
-end
-
-rule #11
-  when
-    cell $c1 : cl == 1, mark == "RowHeading", style.font.bold, indent == 0, !text.matches( "(?i)(Total\\s*)|(I alt\\s*)|(All\\s*)" )
-    cell $c2 : cl == 1, mark == "RowHeading", rt > $c1.rt, style.font.normal, indent == 0
-    no cells : cl == 1, mark == "RowHeading", style.font.bold, rt > $c1.rt, rt < $c2.rt, indent == 0
-  then
-    set parent $c1.label to $c2.label
-end
-
-rule #12
-  when
-    cell $c : mark == "ColumnHeading"
-  then
-    set category "ColumnHeading" to $c.label
-end
-
-rule #13
-  when
-    cell $c1 : rt == 1, cl > 1, !blank, $index: cl
-    cell $c2 : mark == "RowHeading", cl == $c1.cl
-  then
-    set category "RowHeading" + $index to $c2.label
-end
-
-rule #14
-  when
-    cell $c1 : rt == 1, cl == 1
-    cell $c2 : mark == "RowHeading", cl == 1
-  then
-    set category "RowHeading1" to $c2.label
-end
-
-rule #15
-  when
-    cell $c1 : mark == "ColumnHeading", label.terminal
-    cell $c2 : mark == "DataCell", cl == $c1.cl
-  then
-    add label $c1.label to $c2.entry
-end
-
-rule #16
-  when
-    cell $c1 : mark == "RowHeading"
-    cell $c2 : mark == "DataCell", rt == $c1.rt
-  then
-    add label $c1.label to $c2.entry
-end
-```
-
-# Steps to reproduce
+# Steps to Reproduce
 
 Download and install [Java SE Development Kit 8](http://www.oracle.com/technetwork/java/javase/downloads) or more.
 
-*Note that `TabbyXL2` uses Java compiler included in JDK to compile Java code automatically generated from CRL rules with `CRL2J` option. This requires to use JDK, not JRE. However, JRE is enough for reproducing this experiment with `DROOLS-DSL` or `JESS` option. In that case, you can use [Java SE Runtime Environment 8](http://www.oracle.com/technetwork/java/javase/downloads) or more.*
+*Note that `TabbyXL` uses Java compiler included in JDK to compile Java code automatically generated from CRL rules with `CRL2J` option. This requires to use JDK, not JRE. However, JRE is enough for reproducing this experiment with `DROOLS-DSL`,  `DROOLS`, or `JESS` option. In that case, you can use [Java SE Runtime Environment 8](http://www.oracle.com/technetwork/java/javase/downloads) or more.*
 
 Download and unpack zip archive that contains the experiment data files into your directory.
-Download and unpack [`TabbyXL2v1.0.1.zip`](https://github.com/cellsrg/tabbyxl2/releases/tag/v1.0.1) into this directory.
+Download and unpack [`TabbyXLv1.0.3.zip`](https://github.com/tabbydoc/tabbyxl/releases/tag/v1.0.3) into this directory.
 
-*Note that you can also build TabbyXL2.jar, the required executable JAR with dependencies, from [the source code](https://github.com/cellsrg/tabbyxl2/tree/v1.0.1).*
+*Note that you can also build TabbyXL.jar (the required executable JAR file with dependencies) from [the source code](https://github.com/tabbydoc/tabbyxl/releases/tag/v1.0.3).*
 
 As a result you will get the following structure of your directory:
 ```
@@ -289,7 +155,7 @@ As a result you will get the following structure of your directory:
 ¦   ¦   +-- extracted/
 ¦   ¦   +-- eval.log
 ¦   ¦   +-- results.log
-¦   ¦   L-- rules.dsrl
+¦   ¦   L-- rules.crl
 ¦   +-- drools-dsl/
 ¦   ¦   +-- config/
 ¦   ¦   ¦   +-- crl2.dsl
@@ -297,7 +163,14 @@ As a result you will get the following structure of your directory:
 ¦   ¦   +-- extracted/
 ¦   ¦   +-- eval.log
 ¦   ¦   +-- results.log
-¦   ¦   L-- rules.dsrl
+¦   ¦   L-- rules.dslr
+¦   +-- drools/
+¦   ¦   +-- config/
+¦   ¦   ¦   L-- drools.properties
+¦   ¦   +-- extracted/
+¦   ¦   +-- eval.log
+¦   ¦   +-- results.log
+¦   ¦   L-- rules.drl
 ¦   L-- jess/
 ¦       +-- config/
 ¦       ¦   +-- lib/
@@ -308,32 +181,37 @@ As a result you will get the following structure of your directory:
 ¦       +-- results.log
 ¦       L-- rules.clp
 +-- README.md
-L-- TabbyXL2.jar
+L-- TabbyXL.jar
 ```
 
-Change to your directory that contains the unpacked data and `TabbyXL2`
+Change to your directory that contains the unpacked data and `TabbyXL`
 ```bash
 cd <path to your directory>
 ```
-Run `TabbyXL2` in your console as explained below.
+Run `TabbyXL` in your console as explained below.
 
 ## With CRL2J
 
 In order to obtain results, run the executable JAR with the following command:
 ```bash
-java -jar TabbyXL.jar -input data/TangoDataset.xlsx -ruleset results/crl2j/rules.dslr -ignoreSuperscript true -useCellText false -debuggingMode false -output results/crl2j/extracted -useShortNames true
+java -jar TabbyXL.jar -input data/TangoDataset.xlsx -ruleset results/crl2j/rules.crl -ignoreSuperscript true -useCellText false -debuggingMode false -output results/crl2j/extracted -useShortNames true
 ```
 
 *Note that, with this option, you should run `java` included in JDK, not JRE. Otherwise, you get the following message:*
+```java
+Exception in thread "main" java.lang.IllegalStateException
+        at ru.icc.td.tabbyxl.crl2j.compiler.CharSequenceCompiler.<init>(CharSequenceCompiler.java:44)
+        at ru.icc.td.tabbyxl.crl2j.RuleCodeGen.compileAllRules(RuleCodeGen.java:38)
+        at ru.icc.td.tabbyxl.TabbyXL.loadCRL2J(TabbyXL.java:638)
+        at ru.icc.td.tabbyxl.TabbyXL.runRulesetWithCRL2J(TabbyXL.java:648)
+        at ru.icc.td.tabbyxl.TabbyXL.main(TabbyXL.java:487)
 ```
-java.lang.IllegalStateException
-        at ru.icc.td.tabbyxl.crl2j.compiler.CharSequenceCompiler.<init>(CharSequenceCompiler.java:28)
-        at ru.icc.td.tabbyxl.crl2j.RuleCodeGen.compileAllRules(RuleCodeGen.java:23)
-        at ru.icc.td.tabbyxl.TabbyXL.loadEngine(TabbyXL.java:738)
-        at ru.icc.td.tabbyxl.TabbyXL.fireWithOurEngine(TabbyXL.java:748)
-        at ru.icc.td.tabbyxl.TabbyXL.main(TabbyXL.java:499)
+
+
+*If you see this message, then, please, check that you run `java` included in JDK. You also can try to use `"%JAVA_HOME%/bin/java"` instead of `java` as follows.*
+```bash
+"%JAVA_HOME%/bin/java" -jar TabbyXL.jar -input data/TangoDataset.xlsx -ruleset results/crl2j/rules.crl -ignoreSuperscript true -useCellText false -debuggingMode false -output results/crl2j/extracted -useShortNames true
 ```
-*If you see this message, then, please, check that you run `java` included in JDK (try to use `"%JAVA_HOME%/bin/java"` instead of `java`).*
 
 See the extracted data in the output directory `results/crl2j/extracted`.
 
@@ -344,14 +222,12 @@ java -cp TabbyXL.jar ru.icc.td.tabbyxl.evaluation.Evaluator results/crl2j/extrac
 
 See the results of the performance evaluation in the console output.
 
-## With Drools-DSL
+## With DROOLS-DSL
 
 In order to obtain results, run the executable JAR with the following command:
 ```bash
 java -jar TabbyXL.jar -input data/TangoDataset.xlsx -ruleset results/drools-dsl/rules.dslr -ignoreSuperscript true -useCellText false -debuggingMode false -output results/drools-dsl/extracted -useShortNames true -ruleEngineConfig results/drools-dsl/config/drools-dsl.properties
 ```
-
-See the extracted data in the output directory `results/drools-dsl/extracted`.
 
 *Note that the configuration file `results/drools-dsl/config/drools-dsl.properties` contains the reference to the DSL-specification `results/drools-dsl/config/crl2.dsl` in `DSL` attribute as shown below:*
 ```
@@ -371,7 +247,21 @@ java -cp TabbyXL.jar ru.icc.td.tabbyxl.evaluation.Evaluator results/drools-dsl/e
 
 See the results of the performance evaluation in the console output.
 
-## With Drools
+## With DROOLS
+
+In order to obtain results, run the executable JAR with the following command:
+```bash
+java -jar TabbyXL.jar -input data/TangoDataset.xlsx -ruleset results/drools/rules.drl -ignoreSuperscript true -useCellText false -debuggingMode false -output results/drools/extracted -useShortNames true -ruleEngineConfig results/drools/config/drools.properties
+```
+
+See the extracted data in the output directory `results/drools/extracted`.
+
+In order to evaluate the obtained results, run the executable JAR with the following command:
+```bash
+java -cp TabbyXL.jar ru.icc.td.tabbyxl.evaluation.Evaluator results/drools/extracted data/gt
+```
+
+See the results of the performance evaluation in the console output.
 
 ## With JESS
 
@@ -395,9 +285,9 @@ java -cp TabbyXL.jar ru.icc.td.tabbyxl.evaluation.Evaluator results/jess/extract
 
 See the results of the performance evaluation in the console output.
 
-# Performance evaluation
+## Performance Evaluation Results
 
-As a result of the performance evaluation, using any option (`CRL2J`, `DROOLS-DSL`, or `JESS`), you will see the following results at the end of the output:
+As a result of the performance evaluation, using any option (`CRL2J`, `DROOLS-DSL`, `DROOLS`, or `JESS`), you will see the following results at the end of the output:
 
 SUMMARY OF RESULTS:
 
@@ -444,8 +334,6 @@ List of tables processed with errors:
 If you see the same output with all three options then it means that this experiment has been successfully reproduced.
 
 # References
-* Nagy G. TANGO-DocLab web tables from international statistical sites, (Troy_200), 1, ID: Troy_200_1. [link](http://tc11.cvc.uab.es/datasets/Troy_200_1)
-* Embley D., Krishnamoorthy M., Nagy G., & Seth S. (2016). Converting heterogeneous statistical tables on the web to searchable databases. Int. J. on Document Analysis and Recognition, 19(2), 119-138. [link](https://link.springer.com/article/10.1007/s10032-016-0259-1)
-* Shigarov A., Paramonov V., Belykh P., & Bondarev A. (2016) Rule-Based Canonicalization of Arbitrary Tables in Spreadsheets. Proc. 22nd Int. Conf. on Information and Software Technologies, pp. 78-91. [link](http://link.springer.com/chapter/10.1007/978-3-319-46254-7_7)
-* Shigarov A. (2017a) “TabbyXL: Experiment Data”, Mendeley Data, v1. [link](http://dx.doi.org/10.17632/448jdx7gcr.1)
-* Shigarov A., Mikhailov A. (2017b) Rule-Based Spreadsheet Data Transformation from Arbitrary to Relational Tables. Information Systems. Vol. 71, pp. 123-136. [link](https://doi.org/10.1016/j.is.2017.08.004)
+* Nagy G. TANGO-DocLab web tables from international statistical sites, (Troy_200), 1, ID: Troy_200_1. [http://tc11.cvc.uab.es/datasets/Troy_200_1](http://tc11.cvc.uab.es/datasets/Troy_200_1)
+* Embley D., Krishnamoorthy M., Nagy G., & Seth S. (2016). Converting heterogeneous statistical tables on the web to searchable databases. Int. J. on Document Analysis and Recognition, 19(2), 119-138. [https://doi.org/10.1007/s10032-016-0259-1](https://doi.org/10.1007/s10032-016-0259-1)
+* Shigarov A. & Mikhailov A. (2017) Rule-Based Spreadsheet Data Transformation from Arbitrary to Relational Tables. Information Systems. Vol. 71, pp. 123-136. [https://doi.org/10.1016/j.is.2017.08.004](https://doi.org/10.1016/j.is.2017.08.004)
