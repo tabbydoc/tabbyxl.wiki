@@ -4,10 +4,10 @@ Download and install [Java SE Development Kit 8  or more](http://www.oracle.com/
 
 You can also use [OpenJDK 8 or more](https://openjdk.java.net/install).
 
-*Note that `TabbyXL` uses Java compiler included in JDK to compile Java code automatically generated from CRL rules with `CRL2J` option. This requires to use JDK, not JRE. However, JRE is enough to run `TabbyXL` with `Drools-DSL`,  `Drools`, or `Jess` option. In that case, you can use [Java SE Runtime Environment 8 or more](http://www.oracle.com/technetwork/java/javase/downloads).*
+*Note that TabbyXL uses Java compiler included in JDK to compile Java code automatically generated from CRL rules with CRL2J option. This requires to use JDK, not JRE. However, JRE is enough to run TabbyXL with Drools-DSL, Drools, or Jess option. In that case, you can use [Java SE Runtime Environment 8 or more](http://www.oracle.com/technetwork/java/javase/downloads).*
 
-Download and unpack [`TabbyXLv1.0.3.zip`](https://github.com/tabbydoc/tabbyxl/releases/tag/v1.0.3).
-This archive contains TabbyXL.jar, the executable JAR file of `TabbyXL`.
+Download and unpack [TabbyXLv1.0.3.zip](https://github.com/tabbydoc/tabbyxl/releases/tag/v1.0.3).
+This archive contains TabbyXL.jar, the executable JAR file of TabbyXL.
 
 *Note that you can also build TabbyXL.jar (the required executable JAR file with dependencies) from the source code.*
 
@@ -69,4 +69,5 @@ Statistics on the running time:
 
 End timestamp: 2018-12-15 11:29:03.984
 ```
+
 then it works.
