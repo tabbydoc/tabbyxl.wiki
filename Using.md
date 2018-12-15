@@ -81,16 +81,17 @@ RULE_SERVICE_PROVIDER_IMPL = jess.jsr94.RuleServiceProviderImpl
 SOURCE = clp
 ```
 
-In order to obtain results, run the executable JAR with the following command on Windows:
-
-```bash
-java -cp <specify the path to the directory of jess.jar>;TabbyXL.jar <params>
-```
-
-or run the executable JAR with the following command on Linux:
-
-```bash
-java -cp <specify the path to the directory of jess.jar>:TabbyXL.jar  <params>
-```
-
 Specify the path to this configuration file in `-ruleEngineConfig` param to run the rule execution with Jess. 
+
+*Note that you also need to specify the path to `jess.jar` file in `-cp` as follows on Linux:*
+
+```bash
+java -cp <specify the path to jess.jar file>:TabbyXL.jar <params>
+```
+
+*or on Windows:*
+
+```bash
+java -cp <specify the path to jess.jar file>;TabbyXL.jar <params>
+```*
+
