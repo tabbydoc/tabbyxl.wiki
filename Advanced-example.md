@@ -1,4 +1,4 @@
-This example demonstrates the performance evaluation of rulesets for transforming 200 arbitrary tables of the existing dataset into the relational form. It was also published as the [dataset](https://data.mendeley.com/datasets/publish-confirmation/ydcr7mcrtp/4).
+This example demonstrates the performance evaluation of rulesets for transforming 200 arbitrary tables of the existing dataset into the relational form. This is also available at [Mendeley Data]https://data.mendeley.com/datasets/ydcr7mcrtp/4).
 
 # Contents
 * [Data description]()
