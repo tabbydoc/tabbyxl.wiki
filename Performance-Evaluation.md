@@ -17,7 +17,7 @@ This example of the performance evaluation is also available at [Mendeley Data](
     * [With Drools-DSL](#with-drools-dsl)
     * [With Drools](#with-drools)
     * [With JESS](#with-jess)
-* [Results of the Performance Evaluation](results-of-the-performance-evaluation)
+* [Results of the Performance Evaluation](#results-of-the-performance-evaluation)
 * [References](#references)
 
 # Data Description
