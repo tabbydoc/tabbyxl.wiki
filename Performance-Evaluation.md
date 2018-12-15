@@ -17,7 +17,7 @@ This example of the performance evaluation is also available at [Mendeley Data](
     * [With Drools-DSL](#with-drools-dsl)
     * [With Drools](#with-drools)
     * [With JESS](#with-jess)
-* [Performance evaluation](performance-evaluation)
+* [Results of the Performance Evaluation](results-of-the-performance-evaluation)
 * [References](#references)
 
 # Data Description
@@ -285,7 +285,7 @@ java -cp TabbyXL.jar ru.icc.td.tabbyxl.evaluation.Evaluator results/jess/extract
 
 See the results of the performance evaluation in the console output.
 
-## Performance Evaluation Results
+## Results of the Performance Evaluation
 
 As a result of the performance evaluation, using any option (`CRL2J`, `DROOLS-DSL`, `DROOLS`, or `JESS`), you will see the following results at the end of the output:
 
