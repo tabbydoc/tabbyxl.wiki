@@ -1,22 +1,24 @@
-This example demonstrates the performance evaluation of rulesets for transforming 200 arbitrary tables of the existing dataset into the relational form. This is also available at [Mendeley Data](https://data.mendeley.com/datasets/ydcr7mcrtp/4).
+This demonstrates the performance evaluation of table analysis and interpretation rulesets driven by the software platform. 
+As an example, we use a ruleset for transforming 200 arbitrary tables of the existing dataset into the relational form. 
+This example of the performance evaluation is also available at [Mendeley Data](https://data.mendeley.com/datasets/ydcr7mcrtp/4).
 
 # Contents
-* [Data description]()
-    * [Files]()
-    * [Ground-truth data]()
-* [Experiment description]()
-* [Ruleset Implementations](ruleset-implementations)
+* [Data description](#data-description)
+    * [Files](#files)
+    * [Ground-truth data](#ground-truth-data)
+* [Experiment description](#experiment-description)
+* [Ruleset Implementations](#ruleset-implementations)
     * [Pure CRL](#pure-crl)
-    * [CRL-dialect as DSL of Drools]()
-    * [DRL (Drools)]()
-    * [CLP (JESS)]()
-* [Steps to reproduce]()
+    * [CRL-dialect for Drools](#crl-dialect-for-drools)
+    * [DRL](#drl)
+    * [CLP](#clp)
+* [Steps to reproduce](#steps-to-reproduce)
     * [With CRL2J](#with-crl2j)
     * [With Drools-DSL](#with-drools-dsl)
     * [With Drools](#with-drools)
     * [With JESS](#with-jess)
-* [Performance evaluation]()
-* [References]()
+* [Performance evaluation](performance-evaluation)
+* [References](#references)
 
 # Data Description
 
