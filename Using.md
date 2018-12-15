@@ -83,15 +83,15 @@ SOURCE = clp
 
 Specify the path to this configuration file in `-ruleEngineConfig` param to run the rule execution with Jess. 
 
-*Note that you also need to specify the path to `jess.jar` file in `-cp` as follows on Linux:*
+*Note that you also need to specify the path to `jess.jar` file in `-cp` as follows:*
 
+*on Linux*
 ```bash
 java -cp <specify the path to jess.jar file>:TabbyXL.jar <params>
 ```
 
-*or on Windows:*
-
+*on Windows*
 ```bash
 java -cp <specify the path to jess.jar file>;TabbyXL.jar <params>
-```*
+```
 
