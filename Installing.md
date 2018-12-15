@@ -2,7 +2,7 @@
 
 Download and install [Java SE Development Kit 8  or more](http://www.oracle.com/technetwork/java/javase/downloads).
 
-You also can use [OpenJDK 8 or more](https://openjdk.java.net/install).
+You can also use [OpenJDK 8 or more](https://openjdk.java.net/install).
 
 *Note that `TabbyXL` uses Java compiler included in JDK to compile Java code automatically generated from CRL rules with `CRL2J` option. This requires to use JDK, not JRE. However, JRE is enough to run `TabbyXL` with `Drools-DSL`,  `Drools`, or `Jess` option. In that case, you can use [Java SE Runtime Environment 8 or more](http://www.oracle.com/technetwork/java/javase/downloads).*
 
