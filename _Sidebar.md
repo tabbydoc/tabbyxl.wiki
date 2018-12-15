@@ -7,13 +7,11 @@
 - [[CRL Language]]
 - [[CRL Rules]]
 - [[CRL Rule Object Model]]
+- [[Performance Evaluation]]
 - [[References]]
 ### How-to Run
 - [[Installing]]
 - [[Using]]
 - [[Troubleshooting]]
 ### Examples
-- [[Simple example]]
-- [[Advanced example]]
-<!--- - [[Previous dataset]] --->
-<!--- - [[References]] --->
+- [[Example 1]]
