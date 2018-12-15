@@ -1,1 +1,0 @@
-Our previous dataset [Shigarov, 2017a](#references) for the performance evaluation of `TabbyXL` system presented in the paper [Shigarov&Mikhailov, 2017b](#references) is also available at [Mendeley Data](https://data.mendeley.com/datasets/448jdx7gcr/1).
