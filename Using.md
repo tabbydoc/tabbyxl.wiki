@@ -75,7 +75,7 @@ Install [Jess](http://www.jessrules.com) firstly. Download it from [the official
 
 Create the configuration file (jess.properties) with Jess settings as follows:
 
-```
+```java
 RULE_SERVICE_PROVIDER = jess.jsr94
 RULE_SERVICE_PROVIDER_IMPL = jess.jsr94.RuleServiceProviderImpl
 SOURCE = clp
