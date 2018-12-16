@@ -2,8 +2,10 @@
 
 A software platform for rule-based spreadsheet data extraction and transformation.
 
-### Version
+## Version
 1.0.3
+
+## Contents
 
 ### Overview
 - [[About]]
@@ -20,3 +22,8 @@ A software platform for rule-based spreadsheet data extraction and transformatio
 - [[Troubleshooting]]
 ### Examples
 - [[Simple Example]]
+
+## Authors
+Alexey O. Shigarov (shigarov@icc.ru)
+Vasiliy V. Khristyuk
+Andrey A. Mikhailov
