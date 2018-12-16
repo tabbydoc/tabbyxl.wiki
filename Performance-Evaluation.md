@@ -2,7 +2,7 @@ This demonstrates the performance evaluation of table analysis and interpretatio
 As an example, we use a ruleset for transforming 200 arbitrary tables of the existing dataset into the relational form. 
 All files you need to reproduce this example of the performance evaluation are available at [Mendeley Data](https://data.mendeley.com/datasets/ydcr7mcrtp/4).
 
-[Use this link to download files](https://data.mendeley.com/datasets/ydcr7mcrtp/4/files/ca787868-bcb6-41ba-acc8-ccabcac2730f).
+[Use this link to download the files used in this demonstration](https://data.mendeley.com/datasets/ydcr7mcrtp/4/files/ca787868-bcb6-41ba-acc8-ccabcac2730f).
 
 # Contents
 * [Data description](#data-description)
