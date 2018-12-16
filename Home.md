@@ -1,9 +1,9 @@
-Welcome to the tabbyxl wiki! 
+# TabbyXL
 
-A system for rule-based transformation spreadsheet data from arbitrary to relational tables. 
+A software platform for rule-based transformation spreadsheet data from arbitrary to relational tables.
 
-
-## [[Home|Home]]
+### Version
+1.0.3
 
 ### Overview
 - [[About]]
