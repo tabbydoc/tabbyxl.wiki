@@ -1,13 +1,21 @@
 This simple example demonstrates the main functionality of the software platform
 
+# Contents
+
+[Source and target tables](#source-and-target-tables)
+[Reference ruleset](#reference-ruleset)
+[Pure CRL implementation](#pure-crl-implementation)
+[CRL-dialect for Drools implementation](#crl-dialect-for-Drools-implementation)
+[Steps to reproduce the example](#steps-to-reproduce-the-example)
+
 # Source and target tables
 
-The picture below illustrates two arbitrary tables (_a_) and (_b_) with the same layout features and their canonicalized versions (_c_) and (_d_).
+The picture below illustrates two arbitrary tables (_a_) and (_c_) with the same layout features and their canonicalized versions (_b_) and (_d_).
 
 <p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/simple_example.png" alt="Simple Example" width="400"/></p>
 
 These tables satisfy the following assumptions: `1`,...,`n` are entries; `a1`,...,`am` are column labels of the category `A`; `b1`,...,`bk` are row labels of the category `B`.
-The illustrative task consists in converting source tables like (_a_) and (_b_) to target tables like (_c_) and (_d_).
+The illustrative task consists in converting source tables like (_a_) and (_c_) to target tables like (_b_) and (_d_).
 
 # Reference ruleset
 A reference ruleset designed for this task contains only 7 rules that are executed in the following order:
@@ -18,7 +26,7 @@ Two possible implementations of this ruleset are presented below:
 * [Pure CRL](#pure-crl) for running with [CRL2J](run-with-crl2j)
 * [CRL-dialect as DSL of Drools](#crl-dialect-as-dsl-of-drools) for running with [Drools](run-with-drools-dsl)
 
-## Pure CRL
+## Pure CRL implementation
 ```
 import ru.icc.td.tabbyxl.model.*
 import ru.icc.td.tabbyxl.model.style.*
@@ -77,7 +85,7 @@ end
 
 ***
 
-## CRL-dialect as DSL of Drools
+## CRL-dialect for Drools implementation
 ```
 import ru.icc.td.tabbyxl.model.*
 import ru.icc.td.tabbyxl.model.style.*
@@ -136,3 +144,7 @@ rule #7 no-loop true
     set category "B" to $l
 end
 ```
+
+## Steps to reproduce the example
+
+Text
