@@ -138,16 +138,17 @@ The performance evaluation confirms the applicability of the implemented ruleset
 
 # Steps to Reproduce
 
-Download and install [Java SE Development Kit 8](http://www.oracle.com/technetwork/java/javase/downloads) or more.
+1. Download and install [Java SE Development Kit 8](http://www.oracle.com/technetwork/java/javase/downloads) or more.
 
 *Note that `TabbyXL` uses Java compiler included in JDK to compile Java code automatically generated from CRL rules with `CRL2J` option. This requires to use JDK, not JRE. However, JRE is enough for reproducing this experiment with `DROOLS-DSL`,  `DROOLS`, or `JESS` option. In that case, you can use [Java SE Runtime Environment 8](http://www.oracle.com/technetwork/java/javase/downloads) or more.*
 
-Download and unpack zip archive that contains the experiment data files into your directory.
-Download and unpack [`TabbyXLv1.0.3.zip`](https://github.com/tabbydoc/tabbyxl/releases/tag/v1.0.3) into this directory.
+2. Download and unpack [zip archive]((https://data.mendeley.com/datasets/ydcr7mcrtp/4/files/ca787868-bcb6-41ba-acc8-ccabcac2730f)) that contains the experiment data files into your directory.
+
+3. Download and unpack [`TabbyXLv1.0.3.zip`](https://github.com/tabbydoc/tabbyxl/releases/tag/v1.0.3) into this directory.
 
 *Note that you can also build TabbyXL.jar (the required executable JAR file with dependencies) from [the source code](https://github.com/tabbydoc/tabbyxl/releases/tag/v1.0.3).*
 
-As a result you will get the following structure of your directory:
+4. As a result you will get the following structure of your directory:
 ```
 +-- data/
 ¦   +-- TangoDataset.xlsx
@@ -186,11 +187,12 @@ As a result you will get the following structure of your directory:
 L-- TabbyXL.jar
 ```
 
-Change to your directory that contains the unpacked data and `TabbyXL`
+5. Change to your directory that contains the unpacked data and `TabbyXL`
 ```bash
 cd <path to your directory>
 ```
-Run `TabbyXL` in your console as explained below.
+
+6. Run `TabbyXL` in your console as explained below.
 
 ## With CRL2J
 
