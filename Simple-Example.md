@@ -4,8 +4,8 @@ This simple example demonstrates the main functionality of the software platform
 
 - [Source and target tables](#source-and-target-tables)
 - [Reference ruleset](#reference-ruleset)
-- [Pure CRL implementation](#pure-crl-implementation)
-- [CRL-dialect for Drools implementation](#crl-dialect-for-Drools-implementation)
+- [CRL implementation](#crl-implementation)
+- [CRL-dialect implementation](#crl-dialect-implementation)
 - [Steps to reproduce the example](#steps-to-reproduce-the-example)
 
 # Source and target tables
@@ -26,7 +26,7 @@ Two possible implementations of this ruleset are presented below:
 * [Pure CRL](#pure-crl) for running with [CRL2J](run-with-crl2j)
 * [CRL-dialect as DSL of Drools](#crl-dialect-as-dsl-of-drools) for running with [Drools](run-with-drools-dsl)
 
-## Pure CRL implementation
+## CRL implementation
 ```
 import ru.icc.td.tabbyxl.model.*
 import ru.icc.td.tabbyxl.model.style.*
@@ -85,7 +85,7 @@ end
 
 ***
 
-## CRL-dialect for Drools implementation
+## CRL-dialect implementation
 ```
 import ru.icc.td.tabbyxl.model.*
 import ru.icc.td.tabbyxl.model.style.*
@@ -206,7 +206,7 @@ Exception in thread "main" java.lang.IllegalStateException
 
 See the extracted data in the output directory `results/crl2j/extracted`.
 
-## With DROOLS-DSL
+## With Drools-DSL
 
 In order to obtain results, run the executable JAR with the following command:
 ```bash
