@@ -2,11 +2,11 @@ This simple example demonstrates the main functionality of the software platform
 
 # Contents
 
-[Source and target tables](#source-and-target-tables)
-[Reference ruleset](#reference-ruleset)
-[Pure CRL implementation](#pure-crl-implementation)
-[CRL-dialect for Drools implementation](#crl-dialect-for-Drools-implementation)
-[Steps to reproduce the example](#steps-to-reproduce-the-example)
+- [Source and target tables](#source-and-target-tables)
+- [Reference ruleset](#reference-ruleset)
+- [Pure CRL implementation](#pure-crl-implementation)
+- [CRL-dialect for Drools implementation](#crl-dialect-for-Drools-implementation)
+- [Steps to reproduce the example](#steps-to-reproduce-the-example)
 
 # Source and target tables
 
