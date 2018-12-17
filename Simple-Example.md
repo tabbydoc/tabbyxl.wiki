@@ -147,17 +147,17 @@ end
 
 ## Steps to reproduce the example
 
-1. Download and install [Java SE Development Kit 8](http://www.oracle.com/technetwork/java/javase/downloads) or more.
+**Step 1.** Download and install [Java SE Development Kit 8](http://www.oracle.com/technetwork/java/javase/downloads) or more.
 
 *Note that `TabbyXL` uses Java compiler included in JDK to compile Java code automatically generated from CRL rules with `CRL2J` option. This requires to use JDK, not JRE. However, JRE is enough for reproducing this experiment with `Drools-DSL`,  `Drools`, or `Jess` option. In that case, you can use [Java SE Runtime Environment 8](http://www.oracle.com/technetwork/java/javase/downloads) or more.*
 
-2. Download and unpack zip archive that contains the experiment data files into your directory.
+**Step 2.** Download and unpack zip archive that contains the data files into your directory.
 
-3. Download and unpack [`TabbyXLv1.0.3.zip`](https://github.com/tabbydoc/tabbyxl/releases/tag/v1.0.3) into this directory.
+**Step 3.** Download and unpack [`TabbyXLv1.0.3.zip`](https://github.com/tabbydoc/tabbyxl/releases/tag/v1.0.3) into this directory.
 
 *Note that you can also build TabbyXL.jar (the required executable JAR file with dependencies) from [the source code](https://github.com/tabbydoc/tabbyxl/releases/tag/v1.0.3).*
 
-4. As a result you will get the following structure of your directory:
+**Step 4.** As a result you will get the following structure of your directory:
 ```
 +-- data/
 ¦   +-- TangoDataset.xlsx
@@ -175,15 +175,16 @@ end
 L-- TabbyXL.jar
 ```
 
-5. Change to your directory that contains the unpacked data and `TabbyXL`
+**Step 5.** Change to your directory that contains the unpacked data and `TabbyXL`
 ```bash
 cd <path to your directory>
 ```
-6. Run `TabbyXL` in your console as explained below.
+
+**Step 6.** Run `TabbyXL` in your console as explained below.
 
 ## With CRL2J
 
-In order to obtain results, run the executable JAR with the following command:
+**Step 6.1.** In order to obtain results, run the executable JAR with the following command:
 ```bash
 java -jar TabbyXL.jar -input data/TangoDataset.xlsx -ruleset results/crl2j/rules.crl -ignoreSuperscript true -useCellText false -debuggingMode false -output results/crl2j/extracted -useShortNames true
 ```
@@ -198,7 +199,6 @@ Exception in thread "main" java.lang.IllegalStateException
         at ru.icc.td.tabbyxl.TabbyXL.main(TabbyXL.java:487)
 ```
 
-
 *If you see this message, then, please, check that you run `java` included in JDK. You also can try to use `"%JAVA_HOME%/bin/java"` instead of `java` as follows.*
 ```bash
 "%JAVA_HOME%/bin/java" -jar TabbyXL.jar -input data/TangoDataset.xlsx -ruleset results/crl2j/rules.crl -ignoreSuperscript true -useCellText false -debuggingMode false -output results/crl2j/extracted -useShortNames true
@@ -208,7 +208,7 @@ See the extracted data in the output directory `results/crl2j/extracted`.
 
 ## With Drools-DSL
 
-In order to obtain results, run the executable JAR with the following command:
+**Step 6.2.** In order to obtain results, run the executable JAR with the following command:
 ```bash
 java -jar TabbyXL.jar -input data/TangoDataset.xlsx -ruleset results/drools-dsl/rules.dslr -ignoreSuperscript true -useCellText false -debuggingMode false -output results/drools-dsl/extracted -useShortNames true -ruleEngineConfig results/drools-dsl/config/drools-dsl.properties
 ```
