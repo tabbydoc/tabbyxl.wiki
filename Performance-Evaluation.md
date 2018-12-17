@@ -18,7 +18,7 @@ All files you need to reproduce this example of the performance evaluation are a
     * [With CRL2J](#with-crl2j)
     * [With Drools-DSL](#with-drools-dsl)
     * [With Drools](#with-drools)
-    * [With JESS](#with-jess)
+    * [With Jess](#with-Jess)
 * [Results of the Performance Evaluation](#results-of-the-performance-evaluation)
 * [References](#references)
 
@@ -31,14 +31,14 @@ Our source data are based on the existing dataset of tables called `Troy_200` ([
 The dataset contains the following material:
 * all of `Troy_200` tables with style features put into a single spreadsheet file;
 * the ground-truth data we prepared for the automatic performance evaluation of the role and structural stages of the table analysis;
-* Rulesets in [CRL](https://github.com/tabbydoc/tabbyxl/wiki/CRL-Language) (see [Shigarov, 2017](#references)), [DSLR](https://docs.jboss.org/drools/release/7.7.0.Final/drools-docs/html_single/#_domain_specific_languages), [DRL](https://docs.jboss.org/drools/release/7.7.0.Final/drools-docs/html_single/index.html#_droolslanguagereferencechapter), and [CLP](https://www.jessrules.com/jess/docs/71/basics.html) formats designed for transforming `Troy_200` arbitrary tables into the relational form;
+* Rulesets in [CRL](https://github.com/tabbydoc/tabbyxl/wiki/CRL-Language) (see [Shigarov, 2017](#references)), [DSLR](https://docs.jboss.org/drools/release/7.7.0.Final/drools-docs/html_single/#_domain_specific_languages), [DRL](https://docs.jboss.org/drools/release/7.7.0.Final/drools-docs/html_single/index.html#_droolslanguagereferencechapter), and [CLP](https://www.Jessrules.com/Jess/docs/71/basics.html) formats designed for transforming `Troy_200` arbitrary tables into the relational form;
 * Log files with the results of the program running and with the results of the performance evaluation of `TabbyXL`.
 
 The dataset provides all required data to reproduce the experiment including the program running and automatic performance evaluation of `TabbyXL`, using the following options:
 * `CRL2J` option: `TabbyXL` automatically generates Java source code from CRL rules with our CRL interpreter and compile it to Java byte code, and then runs this generated program with JRE ([Java SE Runtime Environment 8](https://www.oracle.com/technetwork/java/javase/downloads/jre8-downloads-2133155.html)).
-* `DROOLS-DSL` option: `TabbyXL` automatically maps CRL rules to DRL ones with the DSL specification, and runs the executing them with [Drools Expert](https://www.drools.org) rule engine.
-* `DROOLS` option: `TabbyXL` runs the executing DRL ruleset  corresponding to our CRL ruleset with [Drools Expert](https://www.drools.org) rule engine.
-* `JESS` option: `TabbyXL` runs the executing CLP ruleset corresponding to our CRL ruleset with [JESS](http://www.jessrules.com) rule engine.
+* `Drools-DSL` option: `TabbyXL` automatically maps CRL rules to DRL ones with the DSL specification, and runs the executing them with [Drools Expert](https://www.drools.org) rule engine.
+* `Drools` option: `TabbyXL` runs the executing DRL ruleset  corresponding to our CRL ruleset with [Drools Expert](https://www.drools.org) rule engine.
+* `Jess` option: `TabbyXL` runs the executing CLP ruleset corresponding to our CRL ruleset with [Jess](http://www.Jessrules.com) rule engine.
 
 ## Files
 
@@ -53,25 +53,25 @@ The experiment dataset includes the following files
 |`results/crl2j/eval.log`    | Log file with results of the performance evaluation                     |
 |`results/crl2j/results.log` | Log file with results of the program running                            |
 |`result/crl2j/rules.crl`   | CRL ruleset                                                             |
-|`result/drools-dsl`         | `DROOLS-DSL` option results                                             |
+|`result/drools-dsl`         | `Drools-DSL` option results                                             |
 |`result/drools-dsl/config/crl2.dsl`| DSL specification for CRL-to-DRL mapping                         |
 |`result/drools-dsl/config/drools-dsl.properties`| Configuration file for using `Drools Expert` rule engine|
 |`results/drools-dsl/extracted`   | 200 relational tables automatically extracted from the source      |
 |`results/drools-dsl/eval.log`    | Log file with results of the performance evaluation                |
 |`results/drools-dsl/results.log` | Log file with results of the program running                       |
 |`result/drools-dsl/rules.dslr`   | CRL ruleset                                                        |
-|`result/drools`         | `DROOLS` option results                                             |
+|`result/drools`         | `Drools` option results                                             |
 |`result/drools/config/drools.properties`| Configuration file for using `Drools Expert` rule engine|
 |`results/drools/extracted`   | 200 relational tables automatically extracted from the source      |
 |`results/drools/eval.log`    | Log file with results of the performance evaluation                |
 |`results/drools/results.log` | Log file with results of the program running                       |
 |`result/drools/rules.drl`   | DRL ruleset                                                        |
-|`result/jess`              | `JESS` option results                                                    |
-|`result/jess/config/jess.properties`| Configuration file for using `JESS` rule engine                 |
-|`results/jess/extracted`   | 200 relational tables automatically extracted from the source            |
-|`results/jess/eval.log`    | Log file with results of the performance evaluation                      |
-|`results/jess/results.log` | Log file with results of the program running                             |
-|`result/jess/rules.clp`    | CLP (CLIPS) ruleset                                                      |
+|`result/Jess`              | `Jess` option results                                                    |
+|`result/Jess/config/Jess.properties`| Configuration file for using `Jess` rule engine                 |
+|`results/Jess/extracted`   | 200 relational tables automatically extracted from the source            |
+|`results/Jess/eval.log`    | Log file with results of the performance evaluation                      |
+|`results/Jess/results.log` | Log file with results of the program running                             |
+|`result/Jess/rules.clp`    | CLP (CLIPS) ruleset                                                      |
 |`README.md`                | this file                                                                |
 
 ## Ground-Truth Data
@@ -118,15 +118,15 @@ The [ruleset](#ruleset) was implemented in 4 formats:
 * CRL (see `result/crl2j/rules.crl`) 
 * DSLR (CRL as DSL-dialect for Drools) (see `result/drools-dsl/rules.dslr`)
 * DRL (see `result/drools/rules.drl`)
-* CLP (`result/jess/rules.clp`).
+* CLP (`result/Jess/rules.clp`).
 
 We transformed automatically all tables of the single spreadsheet into the relational form, using `TabbyXL` with the listed options: 
 * `CRL2J` _option_: we automatically generated Java program from CRL ruleset, using use CRL-to-Java translation, and ran it with JRE ([Java SE Runtime Environment 8](https://www.oracle.com/technetwork/java/javase/downloads/jre8-downloads-2133155.html)). See the folder `results/crl2j`.
-* `DROOLS-DSL` _option_: we executed the ruleset presented in CRL-dialect and automatically mapped to DRL with [`Drools Expert`](https://www.drools.org) rule engine and our DSL-specification of CRL-dialect. See the folder `results/drools-dsl`.
-* `DROOLS` _option_: we executed our ruleset in DRL format with [`Drools Expert`](https://www.drools.org) rule engine. See the folder `results/drools`.
-* `JESS` _option_: we executed the ruleset in CLP (CLIPS) format with [`JESS`](http://www.jessrules.com) rule engine. See the folder `results/jess`.
+* `Drools-DSL` _option_: we executed the ruleset presented in CRL-dialect and automatically mapped to DRL with [`Drools Expert`](https://www.drools.org) rule engine and our DSL-specification of CRL-dialect. See the folder `results/drools-dsl`.
+* `Drools` _option_: we executed our ruleset in DRL format with [`Drools Expert`](https://www.drools.org) rule engine. See the folder `results/drools`.
+* `Jess` _option_: we executed the ruleset in CLP (CLIPS) format with [`Jess`](http://www.Jessrules.com) rule engine. See the folder `results/Jess`.
 
-The folder `results/crl2j/extracted` | `results/drools-dsl/extracted` | `results/drools/extracted`| `results/jess/extracted` contains the relational tables extracted automatically by `CRL2J` | `DROOLS-DSL` | `DROOLS` |`JESS` option respectively. Similarly to the ground-truth data, each extracted table (in folder `results/../extracted`) is accompanied with two recordsets: `ENTRIES` and `LABELS`. This provides the matching the results against the ground-truth data to evaluate the performance automatically.
+The folder `results/crl2j/extracted` | `results/drools-dsl/extracted` | `results/drools/extracted`| `results/Jess/extracted` contains the relational tables extracted automatically by `CRL2J` | `Drools-DSL` | `Drools` |`Jess` option respectively. Similarly to the ground-truth data, each extracted table (in folder `results/../extracted`) is accompanied with two recordsets: `ENTRIES` and `LABELS`. This provides the matching the results against the ground-truth data to evaluate the performance automatically.
 
 We also stored the log files with the results of the program running of `TabbyXL` (`results/../results.log`).
 
@@ -140,7 +140,7 @@ The performance evaluation confirms the applicability of the implemented ruleset
 
 **Step 1.** Download and install [Java SE Development Kit 8](http://www.oracle.com/technetwork/java/javase/downloads) or more.
 
-*Note that `TabbyXL` uses Java compiler included in JDK to compile Java code automatically generated from CRL rules with `CRL2J` option. This requires to use JDK, not JRE. However, JRE is enough for reproducing this experiment with `DROOLS-DSL`,  `DROOLS`, or `JESS` option. In that case, you can use [Java SE Runtime Environment 8](http://www.oracle.com/technetwork/java/javase/downloads) or more.*
+*Note that `TabbyXL` uses Java compiler included in JDK to compile Java code automatically generated from CRL rules with `CRL2J` option. This requires to use JDK, not JRE. However, JRE is enough for reproducing this experiment with `Drools-DSL`,  `Drools`, or `Jess` option. In that case, you can use [Java SE Runtime Environment 8](http://www.oracle.com/technetwork/java/javase/downloads) or more.*
 
 **Step 2.** Download and unpack [zip archive](https://data.mendeley.com/datasets/ydcr7mcrtp/4/files/ca787868-bcb6-41ba-acc8-ccabcac2730f) that contains the experiment data files into your directory.
 
@@ -174,11 +174,11 @@ The performance evaluation confirms the applicability of the implemented ruleset
 ¦   ¦   +-- eval.log
 ¦   ¦   +-- results.log
 ¦   ¦   L-- rules.drl
-¦   L-- jess/
+¦   L-- Jess/
 ¦       +-- config/
 ¦       ¦   +-- lib/
-¦       ¦   ¦   L-- [jess.jar]
-¦       ¦   L-- jess.properties
+¦       ¦   ¦   L-- [Jess.jar]
+¦       ¦   L-- Jess.properties
 ¦       +-- extracted/
 ¦       +-- eval.log
 ¦       +-- results.log
@@ -225,7 +225,7 @@ java -cp TabbyXL.jar ru.icc.td.tabbyxl.evaluation.Evaluator results/crl2j/extrac
 
 See the results of the performance evaluation in the console output.
 
-## With DROOLS-DSL
+## With Drools-DSL
 
 **Step 6.2.1.** In order to obtain results, run the executable JAR with the following command:
 ```bash
@@ -250,7 +250,7 @@ java -cp TabbyXL.jar ru.icc.td.tabbyxl.evaluation.Evaluator results/drools-dsl/e
 
 See the results of the performance evaluation in the console output.
 
-## With DROOLS
+## With Drools
 
 **Step 6.3.1.** In order to obtain results, run the executable JAR with the following command:
 ```bash
@@ -266,31 +266,31 @@ java -cp TabbyXL.jar ru.icc.td.tabbyxl.evaluation.Evaluator results/drools/extra
 
 See the results of the performance evaluation in the console output.
 
-## With JESS
+## With Jess
 
-**Step 6.4.1.** Install [JESS](http://www.jessrules.com) firstly. Download it from [the official site](http://www.jessrules.com/jess/download.shtml). Unpack the library file `jess.jar` from the downloaded archive (`Jess71p2.zip`) and place it into the directory `results/jess/config/lib`.
+**Step 6.4.1.** Install [Jess](http://www.Jessrules.com) firstly. Download it from [the official site](http://www.Jessrules.com/Jess/download.shtml). Unpack the library file `Jess.jar` from the downloaded archive (`Jess71p2.zip`) and place it into the directory `results/Jess/config/lib`.
 
 **Step 6.4.2.** In order to obtain results, run the executable JAR with the following command on Windows:
 ```bash
-java -cp results/jess/config/lib/jess.jar;TabbyXL.jar ru.icc.td.tabbyxl.TabbyXL -input data/TangoDataset.xlsx -ruleset results/jess/rules.clp -ignoreSuperscript true -useCellText false -debuggingMode false -output results/jess/extracted -useShortNames true -ruleEngineConfig results/jess/config/jess.properties
+java -cp results/Jess/config/lib/Jess.jar;TabbyXL.jar ru.icc.td.tabbyxl.TabbyXL -input data/TangoDataset.xlsx -ruleset results/Jess/rules.clp -ignoreSuperscript true -useCellText false -debuggingMode false -output results/Jess/extracted -useShortNames true -ruleEngineConfig results/Jess/config/Jess.properties
 ```
 Or run the executable JAR with the following command on Linux:
 ```bash
-java -cp results/jess/config/lib/jess.jar:TabbyXL.jar ru.icc.td.tabbyxl.TabbyXL -input data/TangoDataset.xlsx -ruleset results/jess/rules.clp -ignoreSuperscript true -useCellText false -debuggingMode false -output results/jess/extracted -useShortNames true -ruleEngineConfig results/jess/config/jess.properties
+java -cp results/Jess/config/lib/Jess.jar:TabbyXL.jar ru.icc.td.tabbyxl.TabbyXL -input data/TangoDataset.xlsx -ruleset results/Jess/rules.clp -ignoreSuperscript true -useCellText false -debuggingMode false -output results/Jess/extracted -useShortNames true -ruleEngineConfig results/Jess/config/Jess.properties
 ```
 
-See the extracted data in the output directory `results/jess/extracted`.
+See the extracted data in the output directory `results/Jess/extracted`.
 
 **Step 6.4.3.** In order to evaluate the obtained results, run the executable JAR with the following command:
 ```bash
-java -cp TabbyXL.jar ru.icc.td.tabbyxl.evaluation.Evaluator results/jess/extracted data/gt
+java -cp TabbyXL.jar ru.icc.td.tabbyxl.evaluation.Evaluator results/Jess/extracted data/gt
 ```
 
 See the results of the performance evaluation in the console output.
 
 ## Results of the Performance Evaluation
 
-As a result of the performance evaluation, using any option (`CRL2J`, `DROOLS-DSL`, `DROOLS`, or `JESS`), you will see the following results at the end of the output:
+As a result of the performance evaluation, using any option (`CRL2J`, `Drools-DSL`, `Drools`, or `Jess`), you will see the following results at the end of the output:
 
 SUMMARY OF RESULTS:
 
