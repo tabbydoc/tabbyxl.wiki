@@ -23,8 +23,8 @@ A reference ruleset designed for this task contains only 7 rules that are execut
 (5) associating entries with row labels, (6) categorizing column labels, and (7) categorizing row labels.
 
 Two possible implementations of this ruleset are presented below: 
-* [Pure CRL](#pure-crl) for running with [CRL2J](run-with-crl2j)
-* [CRL-dialect as DSL of Drools](#crl-dialect-as-dsl-of-drools) for running with [Drools](run-with-drools-dsl)
+* [CRL implementation](#crl-implementation) for running with [CRL2J](#with-crl2j) option
+* [CRL-dialect implementations](#crl-dialect-implementation) for running with [Drools-DSL](#with-drools-dsl) option
 
 ## CRL implementation
 ```
