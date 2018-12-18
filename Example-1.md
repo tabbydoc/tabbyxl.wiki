@@ -29,11 +29,10 @@ Two possible implementations of this ruleset are presented below:
 ## CRL implementation
 ```
 import ru.icc.td.tabbyxl.model.*
-import ru.icc.td.tabbyxl.model.style.*
 
 rule #1
   when
-    cell $c: $c.text == "NA"
+    cell $c: $c.text.matches("NA")
   then
     set text "" to $c
 end
