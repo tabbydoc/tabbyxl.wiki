@@ -7,8 +7,8 @@ This simple example demonstrates the main functionality of the software platform
 - [CRL Implementation](#crl-implementation)
 - [DRL Implementation](#drl-implementation)
 - [Steps to Reproduce the Example](#steps-to-reproduce-the-example)
-  -[with CRL2J](#with-crl2j)
-  -[with Drools](#with-drools)
+  - [with CRL2J](#with-crl2j)
+  - [with Drools](#with-drools)
 
 # Source and Target Tables
 
