@@ -2,11 +2,13 @@ This simple example demonstrates the main functionality of the software platform
 
 # Contents
 
-- [Source and target tables](#source-and-target-tables)
-- [Reference ruleset](#reference-ruleset)
-- [CRL implementation](#crl-implementation)
-- [DRL implementation](#drl-implementation)
-- [Steps to reproduce the example](#steps-to-reproduce-the-example)
+- [Source and Target Tables](#source-and-target-tables)
+- [Reference Ruleset](#reference-ruleset)
+- [CRL Implementation](#crl-implementation)
+- [DRL Implementation](#drl-implementation)
+- [Steps to Reproduce the Example](#steps-to-reproduce-the-example)
+  -[with CRL2J](#with-crl2j)
+  -[with Drools](#with-drools)
 
 # Source and Target Tables
 
