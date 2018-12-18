@@ -13,15 +13,13 @@ A software platform for rule-based spreadsheet data extraction and transformatio
 - [[Table Object Model]]
 - [[CRL Language]]
 - [[CRL Rules]]
-- [[CRL Rule Object Model]]
 - [[Performance Evaluation]]
 - [[References]]
 ### How-to Run
 - [[Installing]]
 - [[Using]]
-- [[Troubleshooting]]
 ### Examples
-- [[Simple Example]]
+- [[Example 1]]
 
 ## Authors
 * Alexey O. Shigarov (shigarov@gmail.com)
