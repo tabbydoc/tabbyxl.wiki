@@ -2,7 +2,7 @@ This demonstrates the performance evaluation of table analysis and interpretatio
 As an example, we use a ruleset for transforming 200 arbitrary tables of the existing dataset into the relational form. 
 All files you need to reproduce this example of the performance evaluation are available at [Mendeley Data](https://data.mendeley.com/datasets/ydcr7mcrtp/4).
 
-[Use this link to download the files used in this demonstration](https://data.mendeley.com/datasets/ydcr7mcrtp/4/files/ca787868-bcb6-41ba-acc8-ccabcac2730f).
+[Use this link to download the files used in this demonstration](https://data.mendeley.com/datasets/ydcr7mcrtp/5).
 
 # TabbyXL: Dataset for the Performance Evaluation of a Software Platform for Rule-Based Spreadsheet Data Extraction and Transformation
 
@@ -139,7 +139,7 @@ The performance evaluation confirms the applicability of the implemented ruleset
 
 *Note that `TabbyXL` uses Java compiler included in JDK to compile Java code automatically generated from CRL rules with `CRL2J` option. This requires to use JDK, not JRE. However, JRE is enough for reproducing this experiment with `Drools-DSL`,  `Drools`, or `Jess` option. In that case, you can use [Java SE Runtime Environment 8](http://www.oracle.com/technetwork/java/javase/downloads) or more.*
 
-**Step 2.** Download and unpack [zip archive](https://data.mendeley.com/datasets/ydcr7mcrtp/4/files/ca787868-bcb6-41ba-acc8-ccabcac2730f) that contains the experiment data files into your directory. 
+**Step 2.** Download and unpack [zip archive](https://data.mendeley.com/datasets/ydcr7mcrtp/5) that contains the experiment data files into your directory. 
 
 *Skip this step if you read README.md from unpacked the zip archive with the dataset.*
 
