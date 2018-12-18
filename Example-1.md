@@ -161,7 +161,7 @@ end
 **Step 4.** As a result you will get the following structure of your directory:
 ```
 +-- data/
-¦   +-- tables.xlsx
+¦   L-- tables.xlsx
 +-- results/
 ¦   +-- crl2j/
 ¦   ¦   +-- extracted/ 
