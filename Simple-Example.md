@@ -160,18 +160,14 @@ end
 **Step 4.** As a result you will get the following structure of your directory:
 ```
 +-- data/
-¦   +-- TangoDataset.xlsx
-¦   L-- gt/
-+-- results/
-¦   +-- crl2j/
-¦   ¦   +-- extracted/
-¦   ¦   L-- rules.crl
-¦   +-- drools-dsl/
-¦   ¦   +-- config/
-¦   ¦   ¦   +-- crl2.dsl
-¦   ¦   ¦   L-- drools-dsl.properties
-¦   ¦   +-- extracted/
-¦   ¦   L-- rules.dslr
+¦   +-- source_tables.xlsx
++-- extracted/
++-- rules.crl
++-- rules.dslr
++-- drools-dsl/
+¦   +-- config/
+¦   ¦   +-- crl2.dsl
+¦   ¦   L-- drools-dsl.properties
 L-- TabbyXL.jar
 ```
 
@@ -185,11 +181,13 @@ cd <path to your directory>
 ## With CRL2J
 
 **Step 6.1.** In order to obtain results, run the executable JAR with the following command:
+
 ```bash
-java -jar TabbyXL.jar -input data/TangoDataset.xlsx -ruleset results/crl2j/rules.crl -ignoreSuperscript true -useCellText false -debuggingMode false -output results/crl2j/extracted -useShortNames true
+java -jar TabbyXL.jar -input data/source_tables.xlsx -ruleset rules.crl -output extracted
 ```
 
 *Note that, with this option, you should run `java` included in JDK, not JRE. Otherwise, you get the following message:*
+
 ```java
 Exception in thread "main" java.lang.IllegalStateException
         at ru.icc.td.tabbyxl.crl2j.compiler.CharSequenceCompiler.<init>(CharSequenceCompiler.java:44)
@@ -200,20 +198,22 @@ Exception in thread "main" java.lang.IllegalStateException
 ```
 
 *If you see this message, then, please, check that you run `java` included in JDK. You also can try to use `"%JAVA_HOME%/bin/java"` instead of `java` as follows.*
+
 ```bash
-"%JAVA_HOME%/bin/java" -jar TabbyXL.jar -input data/TangoDataset.xlsx -ruleset results/crl2j/rules.crl -ignoreSuperscript true -useCellText false -debuggingMode false -output results/crl2j/extracted -useShortNames true
+"%JAVA_HOME%/bin/java" -jar TabbyXL.jar -input data/source_tables.xlsx -ruleset rules.crl -output extracted
 ```
 
-See the extracted data in the output directory `results/crl2j/extracted`.
+See the extracted data in the output directory `extracted`.
 
 ## With Drools-DSL
 
 **Step 6.2.** In order to obtain results, run the executable JAR with the following command:
+
 ```bash
-java -jar TabbyXL.jar -input data/TangoDataset.xlsx -ruleset results/drools-dsl/rules.dslr -ignoreSuperscript true -useCellText false -debuggingMode false -output results/drools-dsl/extracted -useShortNames true -ruleEngineConfig results/drools-dsl/config/drools-dsl.properties
+java -jar TabbyXL.jar -input data/TangoDataset.xlsx -input data/source_tables.xlsx -ruleset rules.dslr -output extracted -ruleEngineConfig results/drools-dsl/config/drools-dsl.properties
 ```
 
-*Note that the configuration file `results/drools-dsl/config/drools-dsl.properties` contains the reference to the DSL-specification `results/drools-dsl/config/crl2.dsl` in `DSL` attribute as shown below:*
+*Note that the configuration file `drools-dsl/config/drools-dsl.properties` contains the reference to the DSL-specification `drools-dsl/config/crl2.dsl` in `DSL` attribute as shown below:*
 ```
 RULE_SERVICE_PROVIDER = http://drools.org/
 RULE_SERVICE_PROVIDER_IMPL = org.drools.jsr94.rules.RuleServiceProviderImpl
@@ -222,4 +222,4 @@ DSL = results/drools-dsl/config/crl2.dsl
 ```
 *If you change the current directory for running the program then you should also put the correct reference to the DSL-specification in `DSL` attribute.*
 
-See the extracted data in the output directory `results/drools-dsl/extracted`.
+See the extracted data in the output directory `extracted`.
