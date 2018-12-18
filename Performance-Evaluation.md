@@ -143,7 +143,8 @@ The performance evaluation confirms the applicability of the implemented ruleset
 
 *Note that you can also build TabbyXL.jar (the required executable JAR file with dependencies) from [the source code](https://github.com/tabbydoc/tabbyxl/releases/tag/v1.0.3).*
 
-**Step 4.** As a result you will get the following structure of your directory:
+**Step 4.** Check your directory. If you see the following structure then it is okay:
+
 ```
 +-- data/
 ¦   +-- TangoDataset.xlsx
@@ -183,6 +184,7 @@ L-- TabbyXL.jar
 ```
 
 **Step 5.** Change to your directory that contains the unpacked data and `TabbyXL`
+
 ```bash
 cd <path to your directory>
 ```
