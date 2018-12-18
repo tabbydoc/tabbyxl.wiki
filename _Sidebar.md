@@ -14,4 +14,4 @@
 - [[Using]]
 - [[Troubleshooting]]
 ### Examples
-- [[Simple Example]]
+- [[Example 1]]
