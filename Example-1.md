@@ -5,10 +5,10 @@ This simple example demonstrates the main functionality of the software platform
 - [Source and target tables](#source-and-target-tables)
 - [Reference ruleset](#reference-ruleset)
 - [CRL implementation](#crl-implementation)
-- [CRL-dialect implementation](#crl-dialect-implementation)
+- [DRL implementation](#drl-implementation)
 - [Steps to reproduce the example](#steps-to-reproduce-the-example)
 
-# Source and target tables
+# Source and Target Tables
 
 The picture below illustrates two arbitrary tables (_a_) and (_c_) with the same layout features and their canonicalized versions (_b_) and (_d_).
 
@@ -17,16 +17,17 @@ The picture below illustrates two arbitrary tables (_a_) and (_c_) with the same
 These tables satisfy the following assumptions: `1`,...,`n` are entries; `a1`,...,`am` are column labels of the category `A`; `b1`,...,`bk` are row labels of the category `B`.
 The illustrative task consists in converting source tables like (_a_) and (_c_) to target tables like (_b_) and (_d_).
 
-# Reference ruleset
+# Reference Ruleset
+
 A reference ruleset designed for this task contains only 7 rules that are executed in the following order:
 (1) data cleansing, (2) entry generation, (3) label generation, (4) associating entries with column labels, 
 (5) associating entries with row labels, (6) categorizing column labels, and (7) categorizing row labels.
 
 Two possible implementations of this ruleset are presented below: 
 * [CRL implementation](#crl-implementation) for running with [CRL2J](#with-crl2j) option
-* [CRL-dialect implementations](#crl-dialect-implementation) for running with [Drools-DSL](#with-drools-dsl) option
+* [DRL implementation](#drl-implementation) for running with [Drools](#with-drools) option
 
-## CRL implementation
+## CRL Implementation
 ```
 import ru.icc.td.tabbyxl.model.*
 
@@ -84,67 +85,66 @@ end
 
 ***
 
-## CRL-dialect implementation
+## DRL Implementation
 ```
 import ru.icc.td.tabbyxl.model.*
-import ru.icc.td.tabbyxl.model.style.*
 
-rule #1 lock-on-active
+rule "#1" salience -1 lock-on-active
   when
-    cell $c: $c.text == "NA"
+     $c: CCell($c.text matches "NA");
   then
-    set text "" to $c
-    update $c
+     $c.setText("");
+    update($c);
 end
 
-rule #2 lock-on-active
+rule "#2" salience -2 lock-on-active
   when
-    cell $c: ($c.cl % 2) == 0, !$c.blank
+     $c: CCell(($c.cl % 2) == 0, !$c.blank);
   then
-    new entry $c
-    update $c
+    insert($c.newEntry());
+    update($c);
 end
 
-rule #3 lock-on-active
+rule "#3" salience -3 lock-on-active
   when
-    cell $c: ($c.cl % 2) == 1
+     $c: CCell(($c.cl % 2) == 1);
   then
-    new label $c
-    update $c
+    insert($c.newLabel());
+    update($c);
 end
 
-rule #4 no-loop true
+rule "#4" salience -4 no-loop true
   when
-    entry $e
-    label $l: $l.cell.cr == $e.cell.cr
+     $e : CEntry();
+     $l: CLabel($l.cell.cr == $e.cell.cr);
   then
-    add label $l to $e
+     $e.addLabel($l);
 end
 
-rule #5 no-loop true
+rule "#5" salience -5 no-loop true
   when
-    entry $e
-    label $l: $l.cell.rt == $e.cell.rt, $l.cell.cl == $e.cell.cl - 1
+     $e : CEntry();
+     $l: CLabel($l.cell.rt == $e.cell.rt, $l.cell.cl == $e.cell.cl - 1);
   then
-    add label $l to $e
+     $e.addLabel($l);
 end
 
-rule #6 no-loop true
+rule "#6" salience -6 no-loop true
   when
-    label $l: $l.cell.rt == 1
+     $l: CLabel($l.cell.rt == 1);
   then
-    set category "A" to $l
+     $l.setCategory("A");
 end
 
-rule #7 no-loop true
+rule "#7" salience -7 no-loop true
   when
-    label $l: $l.cell.rt > 1
+     $l: CLabel($l.cell.rt > 1);
   then
-    set category "B" to $l
+     $l.setCategory("B");
 end
 ```
 
-## Steps to reproduce the example
+## Steps to Reproduce the Example
 
 **Step 1.** Download and install [Java SE Development Kit 8](http://www.oracle.com/technetwork/java/javase/downloads) or more.
 
@@ -177,7 +177,7 @@ cd <path to your directory>
 
 **Step 6.** Run `TabbyXL` in your console as explained below.
 
-## With CRL2J
+## with CRL2J
 
 **Step 6.1.** In order to obtain results, run the executable JAR with the following command:
 
@@ -204,7 +204,7 @@ Exception in thread "main" java.lang.IllegalStateException
 
 See the extracted data in the output directory `extracted`.
 
-## With Drools-DSL
+## with Drools
 
 **Step 6.2.** In order to obtain results, run the executable JAR with the following command:
 
