@@ -2,7 +2,7 @@ This demonstrates the performance evaluation of table analysis and interpretatio
 As an example, we use a ruleset for transforming 200 arbitrary tables of the existing dataset into the relational form. 
 All files you need to reproduce this example of the performance evaluation are available at [Mendeley Data](https://data.mendeley.com/datasets/ydcr7mcrtp/4).
 
-[Use this link to download the files used in this demonstration](https://data.mendeley.com/datasets/ydcr7mcrtp/5).
+[Use this link to download the files used for this demonstration](https://data.mendeley.com/datasets/ydcr7mcrtp/5).
 
 # TabbyXL: Dataset for the Performance Evaluation of a Software Platform for Rule-Based Spreadsheet Data Extraction and Transformation
 
