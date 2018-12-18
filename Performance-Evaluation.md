@@ -10,10 +10,10 @@ All files you need to reproduce this example of the performance evaluation are a
     * [Ground-truth data](#ground-truth-data)
 * [Experiment description](#experiment-description)
 * [Steps to reproduce](#steps-to-reproduce)
-    * [With CRL2J](#with-crl2j)
-    * [With Drools-DSL](#with-drools-dsl)
-    * [With Drools](#with-drools)
-    * [With Jess](#with-Jess)
+    * [with CRL2J](#with-crl2j)
+    * [with Drools-DSL](#with-drools-dsl)
+    * [with Drools](#with-drools)
+    * [with Jess](#with-Jess)
 * [Results of the Performance Evaluation](#results-of-the-performance-evaluation)
 * [References](#references)
 
@@ -189,7 +189,7 @@ cd <path to your directory>
 
 **Step 6.** Run `TabbyXL` in your console as explained below.
 
-## With CRL2J
+## with CRL2J
 
 **Step 6.1.1.** In order to obtain results, run the executable JAR with the following command:
 ```bash
@@ -220,7 +220,7 @@ java -cp TabbyXL.jar ru.icc.td.tabbyxl.evaluation.Evaluator results/crl2j/extrac
 
 See the results of the performance evaluation in the console output.
 
-## With Drools-DSL
+## with Drools-DSL
 
 **Step 6.2.1.** In order to obtain results, run the executable JAR with the following command:
 ```bash
@@ -245,7 +245,7 @@ java -cp TabbyXL.jar ru.icc.td.tabbyxl.evaluation.Evaluator results/drools-dsl/e
 
 See the results of the performance evaluation in the console output.
 
-## With Drools
+## with Drools
 
 **Step 6.3.1.** In order to obtain results, run the executable JAR with the following command:
 ```bash
@@ -261,7 +261,7 @@ java -cp TabbyXL.jar ru.icc.td.tabbyxl.evaluation.Evaluator results/drools/extra
 
 See the results of the performance evaluation in the console output.
 
-## With Jess
+## with Jess
 
 **Step 6.4.1.** Install [Jess](http://www.Jessrules.com) firstly. Download it from [the official site](http://www.Jessrules.com/Jess/download.shtml). Unpack the library file `Jess.jar` from the downloaded archive (`Jess71p2.zip`) and place it into the directory `results/Jess/config/lib`.
 
