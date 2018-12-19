@@ -152,7 +152,7 @@ end
 
 *Note that `TabbyXL` uses Java compiler included in JDK to compile Java code automatically generated from CRL rules with `CRL2J` option. This requires to use JDK, not JRE. However, JRE is enough for reproducing this experiment with `Drools-DSL`,  `Drools`, or `Jess` option. In that case, you can use [Java SE Runtime Environment 8](http://www.oracle.com/technetwork/java/javase/downloads) or more.*
 
-**Step 2.** Download and unpack zip archive that contains the data files into your directory.
+**Step 2.** Download and unpack zip archive that contains the data files of this example into your directory.
 
 **Step 3.** Download and unpack [`TabbyXLv1.0.4.zip`](https://github.com/tabbydoc/tabbyxl/releases/tag/v1.0.4) into this directory.
 
