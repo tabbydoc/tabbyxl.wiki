@@ -3,7 +3,7 @@
 A software platform for rule-based spreadsheet data extraction and transformation.
 
 ## Version
-1.0.3
+1.0.4
 
 ## Contents
 
