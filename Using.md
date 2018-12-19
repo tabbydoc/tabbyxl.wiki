@@ -1,9 +1,9 @@
-# Usage
+## Usage
 
 Use the following command to run TabbyXL:
 
 ```
-java -jar TabbyXL.jar <params>
+java -jar TabbyXL-1.0.4-jar-with-dependencies.jar <params>
 
 Params:
 -input <path>                      specify a path to an input excel workbook (*.xlsx)
@@ -26,7 +26,7 @@ Only two parameters are mandatory
 
 *We recommend you to use JDK 8 or more*
 
-# Run with CRL2J
+### with CRL2J
 
 Do not specify `-ruleEngineConfig` param if you choose to use CRL2J option.
 
@@ -43,7 +43,7 @@ Exception in thread "main" java.lang.IllegalStateException
 
 *If you see this message, then, please, check that you run `java` included in JDK. You also can try to use `%JAVA_HOME%/bin/java` instead of `java`.*
 
-# Run with Drools-DSL
+### with Drools-DSL
 
 Create the configuration file (drools-dsl.properties) with Drools-DSL settings as follows:
 
@@ -58,7 +58,7 @@ Make sure that this path is correct.*
 
 Specify the path to this configuration file in `-ruleEngineConfig` param to run the rule execution with Drools-DSL. 
 
-# Run with Drools
+### with Drools
 
 Create the configuration file (drools.properties) with Drools settings as follows:
 
@@ -69,7 +69,7 @@ SOURCE = drl
 ```
 Specify the path to this configuration file in `-ruleEngineConfig` param to run the rule execution with Drools.
 
-# Run with Jess
+### with Jess
 
 Install [Jess](http://www.jessrules.com) firstly. Download it from [the official site](http://www.jessrules.com/jess/download.shtml). Unpack the library file `jess.jar` from the downloaded archive (`Jess71p2.zip`) and into a directory.
 
@@ -87,11 +87,11 @@ Specify the path to this configuration file in `-ruleEngineConfig` param to run 
 
 *on Linux*
 ```bash
-java -cp <specify the path to jess.jar file>:TabbyXL.jar <params>
+java -cp <specify the path to jess.jar file>:TabbyXL-1.0.4-jar-with-dependencies.jar <params>
 ```
 
 *on Windows*
 ```bash
-java -cp <specify the path to jess.jar file>;TabbyXL.jar <params>
+java -cp <specify the path to jess.jar file>;TabbyXL-1.0.4-jar-with-dependencies.jar <params>
 ```
 
