@@ -154,7 +154,7 @@ end
 
 **Step 2.** Download and unpack zip archive that contains the data files into your directory.
 
-**Step 3.** Download and unpack [`TabbyXLv1.0.3.zip`](https://github.com/tabbydoc/tabbyxl/releases/tag/v1.0.3) into this directory.
+**Step 3.** Download and unpack [`TabbyXLv1.0.4.zip`](https://github.com/tabbydoc/tabbyxl/releases/tag/v1.0.4) into this directory.
 
 *Note that you can also build `TabbyXL-1.0.4-jar-with-dependencies.jar` (the required executable JAR file with dependencies) from [the source code](https://github.com/tabbydoc/tabbyxl/releases/tag/v1.0.4) ([read the instruction on building with Apache Maven](https://github.com/tabbydoc/tabbyxl/blob/master/README.md#building-with-apache-maven).*
 
@@ -186,7 +186,7 @@ cd <path to your directory>
 **Step 6.1.** In order to obtain results, run the executable JAR with the following command:
 
 ```bash
-java -jar TabbyXL.jar -input data/tables.xlsx -ruleset results/crl2j/rules.crl -output results/crl2j/extracted
+java -jar TabbyXL-1.0.4-jar-with-dependencies.jar -input data/tables.xlsx -ruleset results/crl2j/rules.crl -output results/crl2j/extracted
 ```
 
 *Note that, with this option, you should run `java` included in JDK, not JRE. Otherwise, you get the following message:*
@@ -203,7 +203,7 @@ Exception in thread "main" java.lang.IllegalStateException
 *If you see this message, then, please, check that you run `java` included in JDK. You also can try to use `"%JAVA_HOME%/bin/java"` instead of `java` as follows.*
 
 ```bash
-"%JAVA_HOME%/bin/java" -jar TabbyXL.jar -input data/tables.xlsx -ruleset results/crl2j/rules.crl -output results/crl2j/extracted
+"%JAVA_HOME%/bin/java" -jar TabbyXL-1.0.4-jar-with-dependencies.jar -input data/tables.xlsx -ruleset results/crl2j/rules.crl -output results/crl2j/extracted
 ```
 
 See the extracted data in the output directory `results/crl2j/extracted`.
@@ -213,7 +213,7 @@ See the extracted data in the output directory `results/crl2j/extracted`.
 **Step 6.2.** In order to obtain results, run the executable JAR with the following command:
 
 ```bash
-java -jar TabbyXL.jar -input data/tables.xlsx -ruleset results/drools/rules.dslr -output results/drools/extracted -ruleEngineConfig results/drools/config/drools.properties
+java -jar TabbyXL-1.0.4-jar-with-dependencies.jar -input data/tables.xlsx -ruleset results/drools/rules.drl -output results/drools/extracted -ruleEngineConfig results/drools/config/drools.properties
 ```
 
 See the extracted data in the output directory `results/drools/extracted`.
