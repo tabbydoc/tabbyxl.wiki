@@ -145,7 +145,7 @@ The performance evaluation confirms the applicability of the implemented ruleset
 
 **Step 3.** Download and unpack [`TabbyXLv1.0.4.zip`](https://github.com/tabbydoc/tabbyxl/releases/tag/v1.0.4) into this directory.
 
-*Note that you can also build `TabbyXL-1.0.4-jar-with-dependencies.jar` (the required executable JAR file with dependencies) from [the source code](https://github.com/tabbydoc/tabbyxl/releases/tag/v1.0.4) (read the instruction at [https://github.com/tabbydoc/tabbyxl](https://github.com/tabbydoc/tabbyxl)).*
+*Note that you can also build `TabbyXL-1.0.4-jar-with-dependencies.jar` (the required executable JAR file with dependencies) from [the source code](https://github.com/tabbydoc/tabbyxl/releases/tag/v1.0.4) ([read the instruction on building with Apache Maven](https://github.com/tabbydoc/tabbyxl/blob/master/README.md#building-with-apache-maven).*
 
 
 
@@ -355,8 +355,3 @@ If you see the same output with all three options then it means that this experi
 * Nagy G. TANGO-DocLab web tables from international statistical sites, (Troy_200), 1, ID: Troy_200_1. [http://tc11.cvc.uab.es/datasets/Troy_200_1](http://tc11.cvc.uab.es/datasets/Troy_200_1)
 * Embley D., Krishnamoorthy M., Nagy G., & Seth S. (2016). Converting heterogeneous statistical tables on the web to searchable databases. Int. J. on Document Analysis and Recognition, 19(2), 119-138. [https://doi.org/10.1007/s10032-016-0259-1](https://doi.org/10.1007/s10032-016-0259-1)
 * Shigarov A. & Mikhailov A. (2017) Rule-Based Spreadsheet Data Transformation from Arbitrary to Relational Tables. Information Systems. Vol. 71, pp. 123-136. [https://doi.org/10.1016/j.is.2017.08.004](https://doi.org/10.1016/j.is.2017.08.004)
-
-## Authors
-
-* Alexey Shigarov (shigarov@icc.ru)
-* Vasiliy Khristyuk (khristyuk@icc.ru)
