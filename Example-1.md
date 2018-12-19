@@ -4,8 +4,8 @@ This simple example demonstrates the main functionality of the software platform
 
 - [Source and Target Tables](#source-and-target-tables)
 - [Reference Ruleset](#reference-ruleset)
-- [CRL Implementation](#crl-implementation)
-- [DRL Implementation](#drl-implementation)
+  - [CRL Implementation](#crl-implementation)
+  - [DRL Implementation](#drl-implementation)
 - [Steps to Reproduce the Example](#steps-to-reproduce-the-example)
   - [with CRL2J](#with-crl2j)
   - [with Drools](#with-drools)
