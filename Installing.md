@@ -8,7 +8,7 @@ You can also use [OpenJDK 8 or more](https://openjdk.java.net/install).
 
 ## Install from Binaries
 
-Download and unpack [`TabbyXLv1.0.4.zip`](https://github.com/tabbydoc/tabbyxl/releases/tag/v1.0.4) into your directory.
+Download and unpack [`tabbyxl-1.0.4.zip`](https://github.com/tabbydoc/tabbyxl/releases/tag/v1.0.4) into your directory.
 
 ## Install from the Source Code
 
