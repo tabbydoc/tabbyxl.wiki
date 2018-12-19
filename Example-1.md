@@ -156,7 +156,7 @@ end
 
 **Step 3.** Download and unpack [`TabbyXLv1.0.3.zip`](https://github.com/tabbydoc/tabbyxl/releases/tag/v1.0.3) into this directory.
 
-*Note that you can also build TabbyXL.jar (the required executable JAR file with dependencies) from [the source code](https://github.com/tabbydoc/tabbyxl/releases/tag/v1.0.3).*
+*Note that you can also build `TabbyXL-1.0.4-jar-with-dependencies.jar` (the required executable JAR file with dependencies) from [the source code](https://github.com/tabbydoc/tabbyxl/releases/tag/v1.0.4) ([read the instruction on building with Apache Maven](https://github.com/tabbydoc/tabbyxl/blob/master/README.md#building-with-apache-maven).*
 
 **Step 4.** As a result you will get the following structure of your directory:
 ```
@@ -171,7 +171,7 @@ end
 ¦       +-- config/
 ¦       ¦   L-- drools.properties
 ¦       L-- rules.drl
-L-- TabbyXL.jar
+L-- TabbyXL-1.0.4-jar-with-dependencies.jar
 ```
 
 **Step 5.** Change to your directory that contains the unpacked data and `TabbyXL`
