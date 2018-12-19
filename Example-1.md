@@ -17,7 +17,10 @@ The picture below illustrates two arbitrary tables (_a_) and (_c_) with the same
 <p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/example1.png" alt="Example 1" width="600"/></p>
 
 These tables satisfy the following assumptions: `1`,...,`n` are entries; `a1`,...,`am` are column labels of the category `A`; `b1`,...,`bk` are row labels of the category `B`.
+
 The illustrative task consists in converting source tables like (_a_) and (_c_) to target tables like (_b_) and (_d_).
+
+*[Download the example tables](https://github.com/tabbydoc/examples/blob/master/tabbyxl/example1/data/tables.xlsx)*
 
 # Reference Ruleset
 
@@ -85,7 +88,7 @@ rule #7
 end
 ```
 
-***
+*[Download the rules](https://github.com/tabbydoc/examples/blob/master/tabbyxl/example1/results/crl2j/rules.crl)*
 
 ## DRL Implementation
 ```
@@ -145,6 +148,8 @@ rule "#7" salience -7 no-loop true
      $l.setCategory("B");
 end
 ```
+
+*[Download the rules](https://github.com/tabbydoc/examples/blob/master/tabbyxl/example1/results/drools/rules.drl)*
 
 ## Steps to Reproduce the Example
 
