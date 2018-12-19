@@ -1,6 +1,6 @@
 This simple example demonstrates the main functionality of the software platform
 
-# Contents
+## Contents
 
 - [Source and Target Tables](#source-and-target-tables)
 - [Reference Ruleset](#reference-ruleset)
@@ -10,7 +10,7 @@ This simple example demonstrates the main functionality of the software platform
   - [with CRL2J](#with-crl2j)
   - [with Drools](#with-drools)
 
-# Source and Target Tables
+## Source and Target Tables
 
 The picture below illustrates two arbitrary tables (_a_) and (_c_) with the same layout features and their canonicalized versions (_b_) and (_d_).
 
@@ -22,7 +22,7 @@ The illustrative task consists in converting source tables like (_a_) and (_c_) 
 
 *[Download the example tables](https://github.com/tabbydoc/examples/blob/master/tabbyxl/example1/data/tables.xlsx)*
 
-# Reference Ruleset
+## Reference Ruleset
 
 A reference ruleset designed for this task contains only 7 rules that are executed in the following order:
 (1) data cleansing, (2) entry generation, (3) label generation, (4) associating entries with column labels, 
@@ -32,7 +32,7 @@ Two possible implementations of this ruleset are presented below:
 * [CRL implementation](#crl-implementation) for running with [CRL2J](#with-crl2j) option
 * [DRL implementation](#drl-implementation) for running with [Drools](#with-drools) option
 
-## CRL Implementation
+### CRL Implementation
 ```
 import ru.icc.td.tabbyxl.model.*
 
@@ -90,7 +90,7 @@ end
 
 *[Download the rules](https://github.com/tabbydoc/examples/blob/master/tabbyxl/example1/results/crl2j/rules.crl)*
 
-## DRL Implementation
+### DRL Implementation
 ```
 import ru.icc.td.tabbyxl.model.*
 
@@ -186,7 +186,7 @@ cd <path to your directory>
 
 **Step 6.** Run `TabbyXL` in your console as explained below.
 
-## with CRL2J
+### with CRL2J
 
 **Step 6.1.** In order to obtain results, run the executable JAR with the following command:
 
@@ -213,7 +213,7 @@ Exception in thread "main" java.lang.IllegalStateException
 
 See the extracted data in the output directory `results/crl2j/extracted`.
 
-## with Drools
+### with Drools
 
 **Step 6.2.** In order to obtain results, run the executable JAR with the following command:
 
