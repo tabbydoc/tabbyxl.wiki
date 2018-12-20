@@ -25,8 +25,13 @@ The illustrative task consists in converting source tables like (_a_ and _c_) to
 ## Reference Ruleset
 
 A reference ruleset designed for this task contains only 7 rules that are executed in the following order:
-(1) data cleansing, (2) entry generation, (3) label generation, (4) associating entries with column labels, 
-(5) associating entries with row labels, (6) categorizing column labels, and (7) categorizing row labels.
+1. Cleanse data (Remove "NA" values);
+2. Generate entries; 
+3. Generate labels; 
+4. Associate entries with column labels; 
+5. Associate entries with row labels;
+6. Associate column labels with the category `A`;
+7. Associate row labels with the category `B`.
 
 Two possible implementations of this ruleset are presented below: 
 * [CRL implementation](#crl-implementation) for running with [CRL2J](#with-crl2j) option
