@@ -18,7 +18,7 @@ The picture below illustrates three arbitrary tables (_a_, _b_, and _d_) with th
 
 These tables satisfy the following assumptions: `1`,`2`,...,`n` (numbers) are entries; `a`,`b`,...,`l` (latin letters) are labels.
 
-The illustrative task consists in converting source tables like (_a_, _b_, and _d_) to target tables like (_c_ and _e_).
+The illustrative task consists in converting source tables like (_a_, _b_, and _d_) to target tables like (_c_ and _e_) as shown in the picture.
 
 *[Download the example tables](https://github.com/tabbydoc/examples/blob/master/tabbyxl/example2/data/tables.xlsx)*
 
