@@ -16,7 +16,7 @@ The picture below illustrates three arbitrary tables (_a_, _b_, and _d_) with th
 
 <p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/example2.png" alt="Example 2" width="700"/></p>
 
-These tables satisfy the following assumptions: `1`,`2`,...,`n` (numbers) are entries; `a`,`b`,...,`l` (latin letters) are labels. Any two labels originated from cells placed either in one row or in one column belong to one group.
+These tables satisfy the following assumptions: `1`,`2`,...,`n` (numbers) are entries; `a`,`b`,...,`l` (latin letters) are labels. Any two labels originated from cells placed either in one row or in one column belong to one group `Gi`.
 
 The illustrative task consists in converting source tables like (_a_, _b_, and _d_) to target tables like (_c_ and _e_) as shown in the picture.
 
