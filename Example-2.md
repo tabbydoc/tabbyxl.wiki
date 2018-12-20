@@ -12,13 +12,13 @@ This simple example demonstrates the main functionality of the software platform
 
 ## Source and Target Tables
 
-The picture below illustrates two arbitrary tables (_a_) and (_c_) with the same layout features and their canonicalized versions (_b_) and (_d_).
+The picture below illustrates three arbitrary tables (_a_, _b_, and _d_) with the same layout features and their canonicalized versions (_c_ and _e_).
 
 <p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/example2.png" alt="Example 2" width="700"/></p>
 
-These tables satisfy the following assumptions: `1`,...,`n` are entries; `a1`,...,`am` are column labels of the category `A`; `b1`,...,`bk` are row labels of the category `B`.
+These tables satisfy the following assumptions: `1`,`2`,...,`n` (numbers) are entries; `a`,`b`,...,`l` (latin letters) are labels.
 
-The illustrative task consists in converting source tables like (_a_) and (_c_) to target tables like (_b_) and (_d_).
+The illustrative task consists in converting source tables like (_a_, _b_, and _d_) to target tables like (_c_ and _e_).
 
 *[Download the example tables](https://github.com/tabbydoc/examples/blob/master/tabbyxl/example2/data/tables.xlsx)*
 
