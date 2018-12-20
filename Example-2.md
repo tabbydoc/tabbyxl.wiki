@@ -25,8 +25,13 @@ The illustrative task consists in converting source tables like (_a_, _b_, and _
 ## Reference Ruleset
 
 A reference ruleset designed for this task contains only 7 rules that are executed in the following order:
-(1) data cleansing, (2) entry generation, (3) label generation, (4) associating entries with column labels, 
-(5) associating entries with row labels, (6) categorizing column labels, and (7) categorizing row labels.
+1. Generate row labels;
+2. Generate column labels;
+3. Generate entries;
+4. Group row labels;
+5. Group column labels;
+6. Associate entries with row labels;
+7. Associate entries with column labels.
 
 Two possible implementations of this ruleset are presented below: 
 * [CRL implementation](#crl-implementation) for running with [CRL2J](#with-crl2j) option
@@ -39,18 +44,18 @@ import ru.icc.td.tabbyxl.model.*
 rule #1
   when
     cell $corner: cl == 1, rt == 1, blank
-    cell $c: rb <= $corner.rb, cl > $corner.cr, ! blank, ! marked
+    cell $c: cr <= $corner.cr, rt > $corner.rb, ! blank, ! marked
   then
-    set mark "@ColLabel" to $c
+    set mark "@RowLabel" to $c
     new label $c
 end
 
 rule #2
   when
     cell $corner: cl == 1, rt == 1, blank
-    cell $c: cr <= $corner.cr, rt > $corner.rb, ! blank, ! marked
+    cell $c: rb <= $corner.rb, cl > $corner.cr, ! blank, ! marked
   then
-    set mark "@RowLabel" to $c
+    set mark "@ColLabel" to $c
     new label $c
 end
 
@@ -105,9 +110,9 @@ import ru.icc.td.tabbyxl.model.*
 rule "#1" salience -1 lock-on-active
   when
     $corner: CCell(cl == 1, rt == 1, blank);
-    $c: CCell(rb <= $corner.rb, cl > $corner.cr, ! blank, ! marked);
+    $c: CCell(cr <= $corner.cr, rt > $corner.rb, ! blank, ! marked);
   then
-    $c.setMark("@ColLabel");
+    $c.setMark("@RowLabel");
     insert($c.newLabel());
     update($c);
 end
@@ -115,9 +120,9 @@ end
 rule "#2" salience -1 lock-on-active
   when
     $corner: CCell(cl == 1, rt == 1, blank);
-    $c: CCell(cr <= $corner.cr, rt > $corner.rb, ! blank, ! marked);
+    $c: CCell(rb <= $corner.rb, cl > $corner.cr, ! blank, ! marked);
   then
-    $c.setMark("@RowLabel");
+    $c.setMark("@ColLabel");
     insert($c.newLabel());
     update($c);
 end
