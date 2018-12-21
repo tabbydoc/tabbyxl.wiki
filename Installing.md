@@ -1,4 +1,4 @@
-## Requirements
+## System Requirements
 
 Download and install [Java SE Development Kit 8  or more](http://www.oracle.com/technetwork/java/javase/downloads).
 
