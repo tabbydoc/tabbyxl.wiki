@@ -153,7 +153,7 @@ identifier   = <a Java identifier>
 
 ### Int_literal: 
 > DIGIT+
-<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/Int_literal_diagram.svg" alt="Int_literal diagram"/></p>
+<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/int_literal_diagram.svg" alt="Int_literal diagram"/></p>
 
 ### DIGIT: 
 > [0-9]
