@@ -2,9 +2,7 @@ This example demonstrates a use case of our software platform for a practical ap
 The application aimed at developing an interactive statistical atlas of the Irkutsk region. 
 It required data from government statistical reports distributed by Irkutskstat (Irkutsk Regional Committee of the Russian Federal State Statistics Service).
 
-
-
-
+We used the software platform to transform tabular data from government statistical reports into a relational form. As a result, the extracted data were loaded into the database of StatAtlas.
 
 ## Contents
 
