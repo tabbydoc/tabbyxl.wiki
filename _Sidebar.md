@@ -14,5 +14,5 @@
 ### Examples
 - [[Example 1]]
 - [[Example 2]]
-- [[Example 3 (Irkstat)]]
-- [[Example 4 (ЭПБ)]]
+- [[Example 3]]
+- [[Example 4]]
