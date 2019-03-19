@@ -4,7 +4,7 @@ It required data from government statistical reports distributed by [Irkutskstat
 
 We used the software platform to transform tabular data from government statistical reports into the canonical form. The overall workflow included the following steps:
 
-1. Source data were presented as arbitrary tables in semi-structured documents (Word files). All tables were extracted and converted to Excel format, using VBA macro. We also accompanied each table by two tags $START and $END for specifying its boundaries on the worksheet.
+1. Source data were presented as arbitrary tables in semi-structured documents (Word files). All tables were extracted and converted to Excel format, using VBA macro. We also accompanied each table by two tags `$START` and `$END` for specifying its boundaries on the worksheet.
 2. Then we developed a ruleset in CRL format for recovering functional roles and relationships inside each table. All tables were transformed from the arbitrary to the relational form by running the ruleset.
 3. As a result, all transformed tables were converted to CSV format with geocoding names of territories and loaded into the database of StatAtlas.
 
