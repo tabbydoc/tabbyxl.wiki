@@ -10,7 +10,7 @@ We used the software platform to transform tabular data from government statisti
 
 This example presents the ruleset used in the workflow. It also provides a sample of real tabular data extracted from a statistical report published by Irkutskstat for testing the ruleset.
 
-The sample data are a result of converting a statistical report to Excel format. The original report can be requested in Irkuskstat by code 061god. It contains 148 tables describing air protection in Irkutsk region in the 2013 year. Note that we added noise to numeric data of the tables.
+The sample data are a result of converting a statistical report to Excel format. The original report can be requested in Irkuskstat by the code `061god`. It contains 148 tables describing air protection in Irkutsk region in the 2013 year. Note that we added noise to numeric data of the tables.
 
 ## Contents
 
