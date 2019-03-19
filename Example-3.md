@@ -15,8 +15,8 @@ The sample data are a result of converting a statistical report to Excel format.
 ## Contents
 
 - [Source and Target Tables](#source-and-target-tables)
-- [Reference Ruleset](#reference-ruleset)
-- [CRL Implementation](#crl-implementation)
+- [Sample data](#sample-data)
+- [Ruleset](#reference-ruleset)
 - [Steps to Reproduce the Example with CRL2J](#steps-to-reproduce-the-example)
 
 ## Source and Target Tables
@@ -31,7 +31,7 @@ The illustrative task consists in converting source tables like (_a_ and _c_) to
 
 *[Download the example tables](https://github.com/tabbydoc/examples/blob/master/tabbyxl/example1/data/tables.xlsx)*
 
-## Reference Ruleset
+## Ruleset
 
 A reference ruleset designed for this task contains only 7 rules that are executed in the following order:
 1. Cleanse data (Remove "NA" values);
