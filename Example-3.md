@@ -16,11 +16,8 @@ The sample data are a result of converting a statistical report to Excel format.
 
 - [Source and Target Tables](#source-and-target-tables)
 - [Reference Ruleset](#reference-ruleset)
-  - [CRL Implementation](#crl-implementation)
-  - [DRL Implementation](#drl-implementation)
-- [Steps to Reproduce the Example](#steps-to-reproduce-the-example)
-  - [with CRL2J](#with-crl2j)
-  - [with Drools](#with-drools)
+- [CRL Implementation](#crl-implementation)
+- [Steps to Reproduce the Example with CRL2J](#steps-to-reproduce-the-example)
 
 ## Source and Target Tables
 
@@ -45,11 +42,7 @@ A reference ruleset designed for this task contains only 7 rules that are execut
 6. Associate column labels with the category `A`;
 7. Associate row labels with the category `B`.
 
-Two possible implementations of this ruleset are presented below: 
-* [CRL implementation](#crl-implementation) for running with [CRL2J](#with-crl2j) option
-* [DRL implementation](#drl-implementation) for running with [Drools](#with-drools) option
-
-### CRL Implementation
+This ruleset is expressed in CRL as follows: 
 ```
 import ru.icc.td.tabbyxl.model.*
 
