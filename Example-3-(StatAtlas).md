@@ -8,6 +8,12 @@ We used the software platform to transform tabular data from government statisti
 2. Then we developed a ruleset in CRL format for recovering functional roles and relationships inside each table. All tables were transformed from the arbitrary to the relational form by running the ruleset.
 3. As a result, all transformed tables were converted to CSV format with geocoding names of territories and loaded into the database of StatAtlas.
 
+> Note that our software platform was used only in part 2 of the workflow. 
+
+This example presents the ruleset used in the workflow. It also provides a sample of real tabular data extracted from a statistical repot published by Irkutskstat for testing the ruleset.
+
+The sample data are a result of converting a statistical report to Excel format. The original report can be requested in Irkuskstat by code 061god. It contains 148 tables describing air protection in Irkutsk region in 2013 year. Note that we added noise to numeric data of the tables.
+
 ## Contents
 
 - [Source and Target Tables](#source-and-target-tables)
