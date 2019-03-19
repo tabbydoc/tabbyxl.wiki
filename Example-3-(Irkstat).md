@@ -2,7 +2,11 @@ This example demonstrates a use case of our software platform for a practical ap
 The application aimed at developing an interactive statistical atlas of the Irkutsk region. 
 It required data from government statistical reports distributed by [Irkutskstat](http://irkutskstat.gks.ru) (Irkutsk Regional Committee of the Russian Federal State Statistics Service).
 
-We used the software platform to transform tabular data from government statistical reports into a relational form. As a result, the extracted data were loaded into the database of StatAtlas.
+We used the software platform to transform tabular data from government statistical reports into the canonical form. The overall workflow included the following steps:
+
+1. Source data were presented as arbitrary tables in semi-structured documents (Word files). All tables were extracted and converted to Excel format, using VBA macro. We also accompanied each table by two tags $START and $END for specifying its boundaries on the worksheet.
+2. Then we developed a ruleset in CRL format for recovering functional roles and relationships inside each table. All tables were transformed from the arbitrary to the relational form by running the ruleset.
+3. As a result, all transformed tables were converted to CSV format with geocoding names of territories and loaded into the database of StatAtlas.
 
 ## Contents
 
