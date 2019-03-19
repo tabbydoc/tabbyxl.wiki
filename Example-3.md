@@ -1,5 +1,15 @@
 This example demonstrates a use case of our software platform for a practical application. 
 The application aimed at developing an interactive statistical atlas of the Irkutsk region. 
+
+## Contents
+
+- [Overview](#source-and-target-tables)
+- [Sample data](#sample-data)
+- [Ruleset](#reference-ruleset)
+- [Steps to reproduce](#steps-to-reproduce-the-example)
+
+## Overview
+
 It required data from government statistical reports distributed by [Irkutskstat](http://irkutskstat.gks.ru) (Irkutsk Regional Committee of the Russian Federal State Statistics Service).
 
 We used the software platform to transform tabular data from government statistical reports into the canonical form. The overall workflow included the following phases:
@@ -12,14 +22,9 @@ This example presents the ruleset used in the workflow. It also provides a sampl
 
 The sample data are a result of converting a statistical report to Excel format. The original data can be requested from Irkuskstat by the report code `061god`. It contains 148 tables describing air protection in Irkutsk region in the 2013 year. Note that we added noise to numeric data of the tables.
 
-## Contents
+> SCREENSHOT
 
-- [Source and Target Tables](#source-and-target-tables)
-- [Sample data](#sample-data)
-- [Ruleset](#reference-ruleset)
-- [Steps to Reproduce the Example with CRL2J](#steps-to-reproduce-the-example)
-
-## Source and Target Tables
+## Sample data
 
 The picture below illustrates two arbitrary tables (_a_ and _c_) with the same layout features and their canonicalized versions (_b_ and _d_).
 
@@ -111,7 +116,7 @@ end
 
 *[Download the rules](https://github.com/tabbydoc/examples/blob/master/tabbyxl/example1/results/crl2j/rules.crl)*
 
-## Steps to Reproduce the Example
+## Steps to Reproduce
 
 **Step 1.** Download and install [Java SE Development Kit 8](http://www.oracle.com/technetwork/java/javase/downloads) or more.
 
