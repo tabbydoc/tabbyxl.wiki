@@ -26,9 +26,9 @@ This example presents the ruleset used in the workflow. It also provides a sampl
 
 ## Sample data
 
-The sample data are a result of converting a statistical report to Excel format. The original data can be requested from Irkuskstat by the report code `061god`. It contains 148 tables describing air protection in Irkutsk region in the 2013 year. Note that we added noise to numeric data of the tables.
-
 *[Download the sample data](https://github.com/tabbydoc/examples/blob/master/tabbyxl/example3/data/tables.xlsx)*
+
+The sample data are a result of converting a statistical report to Excel format. The original data can be requested from Irkuskstat by the report code `061god`. It contains 148 tables describing air protection in Irkutsk region in the 2013 year. Note that we added noise to numeric data of the tables.
 
 The picture below illustrates an arbitrary table (left) as an example of a layout form being used in IrkutskStat reports. On the picture (right), you can also see a corresponding relational table in the canonical form that is generated as a result of the table transformation.
 
@@ -48,6 +48,8 @@ The tables extracted from IrkutskStat reports  satisfy the following assumptions
 
 ## Ruleset
 
+*[Download the ruleset](https://github.com/tabbydoc/examples/blob/master/tabbyxl/example3/results/crl2j/rules.crl)*
+
 A reference ruleset designed for this task contains only 7 rules that are executed in the following order:
 1. Generate "column" labels from cells located in the head part of a table;
 2. Associate child "column" labels with parent ones;
@@ -56,8 +58,6 @@ A reference ruleset designed for this task contains only 7 rules that are execut
 5. Generate entries; 
 6. Associate entries with "column" labels; 
 7. Associate entries with "row" labels;
-
-*[Download the rules](https://github.com/tabbydoc/examples/blob/master/tabbyxl/example3/results/crl2j/rules.crl)*
 
 This ruleset is expressed in CRL as follows: 
 ```
