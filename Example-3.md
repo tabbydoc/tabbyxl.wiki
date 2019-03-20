@@ -10,7 +10,7 @@ This example demonstrates a use case of our software platform for a practical ap
 ## Overview
 
 The application we considered aimed at developing an interactive statistical atlas of the Irkutsk region. 
-It required data from government statistical reports distributed by [IrkutskStat](http://irkutskstat.gks.ru) (Irkutsk Regional Committee of the Russian Federal State Statistics Service).
+It required data from government statistical reports distributed by [IrkutskStat](http://irkutskstat.gks.ru) (Irkutsk Regional Committee of the Russian Federal State Statistics Service). The application is a part of the research project that was carried out for Irkutsk regional governance in 2018-19 years.
 
 We used the software platform to transform tabular data from government statistical reports into the canonical form. The overall workflow of the application included several phases as shown in the figure below.
 
