@@ -17,7 +17,7 @@ We used the software platform to transform tabular data from government statisti
 2. Then we developed a ruleset in CRL format for recovering functional roles and relationships inside each table. All tables were transformed from the arbitrary to the relational form by running the ruleset. Note that our software platform was used only in phase 2 of the workflow. 
 3. As a result, all transformed tables were aggregated and converted to CSV format with geocoding names of territories and loaded into the database of StatAtlas.
 
-<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/statatlas_wf.svg" alt="StatAtlas WorkFlow" width="300"/></p>
+<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/statatlas_wf.svg" alt="StatAtlas WorkFlow" width="400"/></p>
 
 This example presents the ruleset used in the workflow. It also provides a sample of real tabular data extracted from a statistical report published by IrkutskStat for testing the ruleset.
 
