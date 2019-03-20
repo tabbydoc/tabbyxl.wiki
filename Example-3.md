@@ -26,7 +26,7 @@ The sample data are a result of converting a statistical report to Excel format.
 
 ## Sample data
 
-The picture below illustrates two arbitrary tables (_a_ and _c_) with the same layout features and their canonicalized versions (_b_ and _d_).
+The picture below illustrates an arbitrary table (left) as an example of a layout form being used in IrkutskStat reports. On the picture (right), you can also see a corresponding relational table in the cannonical form that is generated as a result of the table transformation.
 
 <p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/example3.svg" alt="Example 3" width="600"/></p>
 
