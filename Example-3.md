@@ -20,13 +20,15 @@ We used the software platform to transform tabular data from government statisti
 
 This example presents the ruleset used in the workflow. It also provides a sample of real tabular data extracted from a statistical report published by Irkutskstat for testing the ruleset.
 
-The sample data are a result of converting a statistical report to Excel format. The original data can be requested from Irkuskstat by the report code `061god`. It contains 148 tables describing air protection in Irkutsk region in the 2013 year. Note that we added noise to numeric data of the tables.
-
 > SCREENSHOT
 
 ## Sample data
 
-The picture below illustrates an arbitrary table (left) as an example of a layout form being used in IrkutskStat reports. On the picture (right), you can also see a corresponding relational table in the cannonical form that is generated as a result of the table transformation.
+The sample data are a result of converting a statistical report to Excel format. The original data can be requested from Irkuskstat by the report code `061god`. It contains 148 tables describing air protection in Irkutsk region in the 2013 year. Note that we added noise to numeric data of the tables.
+
+*[Download the sample data](https://github.com/tabbydoc/examples/blob/master/tabbyxl/example3/data/tables.xlsx)*
+
+The picture below illustrates an arbitrary table (left) as an example of a layout form being used in IrkutskStat reports. On the picture (right), you can also see a corresponding relational table in the canonical form that is generated as a result of the table transformation.
 
 <p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/example3.svg" alt="Example 3" width="600"/></p>
 
@@ -41,25 +43,6 @@ The tables extracted from IrkutskStat reports  satisfy the following assumptions
 7. Any path of raw labels belongs to the category `Stub`.
 8. Any cell located in the rest part of a table (the body) can contain only one entry (`d1`,`d2`,...,`d56` in the picture above). 
 9. Each entry is addressed by one path of column labels and one path of row labels (e.g. `d9` is addressed by `h2 | h4 | h6` and `s1 | s2 | s3`).
-
-
-
-
-
-Let's `h1`,`h2`,...,`hm` are column labels of the category `Head`
-
- 
-
-
-`d1`,`d2`,...,`dn` are entries; ; 
-
-`s1`,`s2`,...,`sk` are row labels of the category `Stub`.
-
-
-
-The illustrative task consists in converting source tables like (_a_ and _c_) to target tables like (_b_ and _d_) as shown in the picture.
-
-*[Download the sample data](https://github.com/tabbydoc/examples/blob/master/tabbyxl/example3/data/tables.xlsx)*
 
 ## Ruleset
 
