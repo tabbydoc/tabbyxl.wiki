@@ -20,9 +20,9 @@ We used the software platform to transform tabular data from government statisti
 2. Then we developed a ruleset in CRL format for recovering functional roles and relationships inside each table. All tables were transformed from the arbitrary to the relational form by running the ruleset. Note that our software platform was used only in phase 2 of the workflow. 
 3. As a result, all transformed tables were aggregated and converted to CSV format with geocoding names of territories and loaded into the database of StatAtlas.
 
-This example presents the ruleset used in the workflow. It also provides a sample of real tabular data extracted from a statistical report published by IrkutskStat for testing the ruleset.
-
 > SCREENSHOT
+
+This example presents the ruleset used in the workflow. It also provides a sample of real tabular data extracted from a statistical report published by IrkutskStat for testing the ruleset.
 
 ## Sample data
 
@@ -49,13 +49,15 @@ The tables extracted from IrkutskStat reports  satisfy the following assumptions
 ## Ruleset
 
 A reference ruleset designed for this task contains only 7 rules that are executed in the following order:
-1. Cleanse data (Remove "NA" values);
-2. Generate entries; 
-3. Generate labels; 
-4. Associate entries with column labels; 
-5. Associate entries with row labels;
-6. Associate column labels with the category `A`;
-7. Associate row labels with the category `B`.
+1. Generate "column" labels from cells located in the head part of a table;
+2. Associate child "column" labels with parent ones;
+3. Generate "row" labels from cells located in the stub part of a table;
+4. Associate child "row" labels with parent ones;
+5. Generate entries; 
+6. Associate entries with "column" labels; 
+7. Associate entries with "row" labels;
+
+*[Download the rules](https://github.com/tabbydoc/examples/blob/master/tabbyxl/example3/results/crl2j/rules.crl)*
 
 This ruleset is expressed in CRL as follows: 
 ```
@@ -71,7 +73,6 @@ rule #1
     set category "ColumnHeading" to $c.label
 end
 
-
 rule #2
   when
     cell $c1 : mark == "Head"
@@ -79,7 +80,6 @@ rule #2
   then
     set parent $c1.label to $c2.label
 end
-
 
 rule #3
   when
@@ -92,19 +92,19 @@ end
 
 rule #4
   when
-    cell $c : cl > 1, rt > 1, mark == null, !blank
-  then
-    set mark "Data" to $c
-    new entry $c
-end
-
-rule #5
-  when
     cell $c1 : mark == "Stub"
     cell $c2 : mark == "Stub", rt > $c1.rt, indent == $c1.indent + 2
     no cells : mark == "Stub", indent == $c1.indent, rt > $c1.rt, rt < $c2.rt
   then
     set parent $c1.label to $c2.label
+end
+
+rule #5
+  when
+    cell $c : cl > 1, rt > 1, mark == null, !blank
+  then
+    set mark "Data" to $c
+    new entry $c
 end
 
 rule #6
@@ -123,8 +123,6 @@ rule #7
     add label $c1.label to $c2.entry
 end
 ```
-
-*[Download the rules](https://github.com/tabbydoc/examples/blob/master/tabbyxl/example1/results/crl2j/rules.crl)*
 
 ## Steps to Reproduce
 
