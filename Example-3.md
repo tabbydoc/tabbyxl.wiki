@@ -50,14 +50,88 @@ The tables extracted from IrkutskStat reports  satisfy the following assumptions
 
 *[Download the ruleset](https://github.com/tabbydoc/examples/blob/master/tabbyxl/example3/results/crl2j/rules.crl)*
 
-A reference ruleset designed for this task contains only 7 rules that are executed in the following order:
-1. Generate "column" labels from cells located in the head part of a table;
-2. Associate child "column" labels with parent ones;
-3. Generate "row" labels from cells located in the stub part of a table;
-4. Associate child "row" labels with parent ones;
-5. Generate entries; 
-6. Associate entries with "column" labels; 
-7. Associate entries with "row" labels;
+The ruleset we used contains only 7 rules expressed in CRL format as follows:
+
+1. Generate "column" labels from cells located in the head part of a table
+```
+rule #1
+  when
+    cell $corner : cl == 1, rt == 1
+    cell $c : cl > 1, rb <= $corner.rb, !blank
+  then
+    set mark "Head" to $c
+    new label $c
+    set category "ColumnHeading" to $c.label
+end
+```
+
+2. Associate child "column" labels with parent ones
+```
+rule #2
+  when
+    cell $c1 : mark == "Head"
+    cell $c2 : mark == "Head", rt == $c1.rb + 1, ( $c1.cl <= cl && cr < $c1.cr ) || ( $c1.cl < cl  && cr <= $c1.cr )
+  then
+    set parent $c1.label to $c2.label
+end
+```
+
+3. Generate "row" labels from cells located in the stub part of a table
+```
+rule #3
+  when
+    cell $c : rt > 1, cl == 1, !blank
+  then
+    set mark "Stub" to $c
+    new label $c
+    set category "RowHeading" to $c.label
+end
+```
+
+4. Associate child "row" labels with parent ones
+```
+rule #4
+  when
+    cell $c1 : mark == "Stub"
+    cell $c2 : mark == "Stub", rt > $c1.rt, indent == $c1.indent + 2
+    no cells : mark == "Stub", indent == $c1.indent, rt > $c1.rt, rt < $c2.rt
+  then
+    set parent $c1.label to $c2.label
+end
+```
+
+5. Generate entries
+```
+rule #5
+  when
+    cell $c : cl > 1, rt > 1, mark == null, !blank
+  then
+    set mark "Data" to $c
+    new entry $c
+end
+```
+
+6. Associate entries with "column" labels
+```
+rule #6
+  when
+    cell $c1 : mark == "Head", label.terminal
+    cell $c2 : mark == "Data", cl == $c1.cl
+  then
+    add label $c1.label to $c2.entry
+end
+```
+
+7. Associate entries with "row" labels
+```
+rule #7
+  when
+    cell $c1 : mark == "Stub"
+    cell $c2 : mark == "Data", rt == $c1.rt
+  then
+    add label $c1.label to $c2.entry
+end
+```
 
 This ruleset is expressed in CRL as follows: 
 ```
