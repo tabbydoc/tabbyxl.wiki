@@ -30,7 +30,15 @@ The picture below illustrates an arbitrary table (left) as an example of a layou
 
 <p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/example3.svg" alt="Example 3" width="600"/></p>
 
-These tables satisfy the following assumptions: `1`,`2`,...,`n` are entries; `a1`,`a2`,...,`am` are column labels of the category `A`; `b1`,`b2`,...,`bk` are row labels of the category `B`.
+The tables extracted from IrkutskStat reports satisfy the following assumptions: 
+1. There is a merged corner cell located on 1st column and 1st row. The bottom border of this corner cell is also the bottom border of the head part of a table.
+2. Any cell located in the head part can contain only one "column" label (`h1`,`h2`,...,`h11` in the picture above). 
+3. The labels originated from the head part are in a hierarchy of parent-child relationships (e.g. `h2 | h4 | h6` or `h3 | h10` in the picture above). The cell of a parent label covers the cells of the corresponding child labels (e.g. `h2` covers `h4` and `h5`).
+4. The column labels belong to the category `Head`.
+5. Any cell located in the first column under the corner cell can contain only one "row" label (`s1`,`s2`,...,`s9` in the picture above). 
+6. Any cell located 
+
+
 
 The illustrative task consists in converting source tables like (_a_ and _c_) to target tables like (_b_ and _d_) as shown in the picture.
 
