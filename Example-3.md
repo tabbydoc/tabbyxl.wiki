@@ -4,8 +4,8 @@ This example demonstrates a use case of our software platform for a practical ap
 
 - [Overview](#source-and-target-tables)
 - [Sample data](#sample-data)
-- [Ruleset](#reference-ruleset)
-- [Steps to reproduce](#steps-to-reproduce-the-example)
+- [Ruleset](#ruleset)
+- [Steps to reproduce](#steps-to-reproduce)
 
 ## Overview
 
