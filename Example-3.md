@@ -28,7 +28,7 @@ The sample data are a result of converting a statistical report to Excel format.
 
 The picture below illustrates two arbitrary tables (_a_ and _c_) with the same layout features and their canonicalized versions (_b_ and _d_).
 
-<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/example1.png" alt="Example 1" width="600"/></p>
+<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/example3.svg" alt="Example 3" width="600"/></p>
 
 These tables satisfy the following assumptions: `1`,`2`,...,`n` are entries; `a1`,`a2`,...,`am` are column labels of the category `A`; `b1`,`b2`,...,`bk` are row labels of the category `B`.
 
