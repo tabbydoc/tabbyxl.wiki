@@ -42,7 +42,7 @@ The tables extracted from IrkutskStat reports satisfy the following assumptions:
 
 The illustrative task consists in converting source tables like (_a_ and _c_) to target tables like (_b_ and _d_) as shown in the picture.
 
-*[Download the example tables](https://github.com/tabbydoc/examples/blob/master/tabbyxl/example1/data/tables.xlsx)*
+*[Download the sample data](https://github.com/tabbydoc/examples/blob/master/tabbyxl/example3/data/tables.xlsx)*
 
 ## Ruleset
 
