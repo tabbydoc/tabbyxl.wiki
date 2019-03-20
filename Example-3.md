@@ -10,7 +10,7 @@ This example demonstrates a use case of our software platform for a practical ap
 ## Overview
 
 The application we considered aimed at developing an interactive statistical atlas of the Irkutsk region. 
-It required data from government statistical reports distributed by [Irkutskstat](http://irkutskstat.gks.ru) (Irkutsk Regional Committee of the Russian Federal State Statistics Service).
+It required data from government statistical reports distributed by [IrkutskStat](http://irkutskstat.gks.ru) (Irkutsk Regional Committee of the Russian Federal State Statistics Service).
 
 We used the software platform to transform tabular data from government statistical reports into the canonical form. The overall workflow included the following phases:
 
@@ -18,7 +18,7 @@ We used the software platform to transform tabular data from government statisti
 2. Then we developed a ruleset in CRL format for recovering functional roles and relationships inside each table. All tables were transformed from the arbitrary to the relational form by running the ruleset. Note that our software platform was used only in phase 2 of the workflow. 
 3. As a result, all transformed tables were converted to CSV format with geocoding names of territories and loaded into the database of StatAtlas.
 
-This example presents the ruleset used in the workflow. It also provides a sample of real tabular data extracted from a statistical report published by Irkutskstat for testing the ruleset.
+This example presents the ruleset used in the workflow. It also provides a sample of real tabular data extracted from a statistical report published by IrkutskStat for testing the ruleset.
 
 > SCREENSHOT
 
