@@ -14,13 +14,13 @@ It required extracting data from government statistical reports distributed by [
 
 We used the software platform to transform tabular data from government statistical reports into the canonical form. The overall workflow of the application included several phases as shown in the diagram below.
 
-> Diagram of the workflow for extracting, transforming, and loading data from statistical reports to StatAtlas database
 <p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/statatlas_wf.svg" alt="StatAtlas WorkFlow" width="400"/></p>
+> Diagram of the workflow for extracting, transforming, and loading data from statistical reports to StatAtlas database
 
 Source data were presented as arbitrary tables in Word documents. All tables were extracted and converted to Excel format, using VBA macro. We also accompanied each table by two tags `$START` and `$END` for specifying its boundaries on the worksheet. We developed a ruleset in CRL format for recovering functional roles and relationships inside each table. All tables were transformed into relational ones by running the ruleset. Note that our software platform was used only in this phase of the workflow. As a result, all transformed tables were aggregated and converted to CSV format with geocoded names of territories and loaded into the database of StatAtlas. The loaded data can be visualized on maps as shown on the screenshot below.
 
-> Screenshot of StatAtlas with visualization of data on emissions of sulfur dioxide extracted from IrkutskStat statistical reports, using TabbyXL
 <p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/statatlas_screenshot.png" alt="StatAtlas Screenshot" width="600"/></p>
+> Screenshot of StatAtlas with visualization of data on emissions of sulfur dioxide extracted from IrkutskStat statistical reports, using TabbyXL
 
 This example presents the ruleset used in the workflow. It also provides a sample of real tabular data extracted from a statistical report published by IrkutskStat for testing the ruleset.
 
@@ -32,8 +32,8 @@ The sample data are a result of converting a statistical report to Excel format.
 
 The picture below illustrates an arbitrary table (left) as an example of a layout form being used in IrkutskStat reports. On the picture (right), you can also see a corresponding relational table in the canonical form that is generated as a result of the table transformation.
 
-> Figure depicts the layout form (left) of arbitrary tables extracted from reports and the corresponding canonical form (right)
 <p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/example3.svg" alt="Example 3" width="600"/></p>
+> Figure depicts the layout form (left) of arbitrary tables extracted from reports and the corresponding canonical form (right)
 
 The tables extracted from IrkutskStat reports satisfy the following assumptions: 
 The tables extracted from IrkutskStat reports  satisfy the following assumptions: 
