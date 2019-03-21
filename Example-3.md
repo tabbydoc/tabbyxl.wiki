@@ -57,7 +57,7 @@ The assumptions listed above allowed us to develop the ruleset for transforming 
 
 The ruleset we used contains 7 rules expressed in CRL format as follows:
 
-1. Generate "column" labels from cells located in the head part of a table
+1. Generate "column" labels from cells located in the head part of a table.
 ```
 rule #1
   when
@@ -66,11 +66,11 @@ rule #1
   then
     set mark "Head" to $c
     new label $c
-    set category "ColumnHeading" to $c.label
+    set category "Head" to $c.label
 end
 ```
 
-2. Associate child "column" labels with parent ones
+2. Associate child "column" labels with parent ones.
 ```
 rule #2
   when
@@ -81,7 +81,7 @@ rule #2
 end
 ```
 
-3. Generate "row" labels from cells located in the stub part of a table
+3. Generate "row" labels from cells located in the stub part of a table.
 ```
 rule #3
   when
@@ -89,11 +89,11 @@ rule #3
   then
     set mark "Stub" to $c
     new label $c
-    set category "RowHeading" to $c.label
+    set category "Stub" to $c.label
 end
 ```
 
-4. Associate child "row" labels with parent ones
+4. Associate child "row" labels with parent ones.
 ```
 rule #4
   when
@@ -105,7 +105,7 @@ rule #4
 end
 ```
 
-5. Generate entries
+5. Generate entries.
 ```
 rule #5
   when
@@ -116,7 +116,7 @@ rule #5
 end
 ```
 
-6. Associate entries with "column" labels
+6. Associate entries with "column" labels.
 ```
 rule #6
   when
@@ -127,7 +127,7 @@ rule #6
 end
 ```
 
-7. Associate entries with "row" labels
+7. Associate entries with "row" labels.
 ```
 rule #7
   when
