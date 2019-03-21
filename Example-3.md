@@ -32,6 +32,7 @@ The sample data are a result of converting a statistical report to Excel format.
 
 The picture below illustrates an arbitrary table (left) as an example of a layout form being used in IrkutskStat reports. On the picture (right), you can also see a corresponding relational table in the canonical form that is generated as a result of the table transformation.
 
+> Figure depicts the layout form (left) of arbitrary tables extracted from reports and the corresponding canonical form (right)
 <p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/example3.svg" alt="Example 3" width="600"/></p>
 
 The tables extracted from IrkutskStat reports satisfy the following assumptions: 
