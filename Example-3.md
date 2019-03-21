@@ -18,7 +18,7 @@ We used the software platform to transform tabular data from government statisti
 
 Source data were presented as arbitrary tables in Word documents. All tables were extracted and converted to Excel format, using VBA macro. We also accompanied each table by two tags `$START` and `$END` for specifying its boundaries on the worksheet. We developed a ruleset in CRL format for recovering functional roles and relationships inside each table. All tables were transformed into relational ones by running the ruleset. Note that our software platform was used only in this phase of the workflow. As a result, all transformed tables were aggregated and converted to CSV format with geocoded names of territories and loaded into the database of StatAtlas. The loaded data can be visualized on maps as shown on the screenshot below.
 
-> Screenshot of StatAtlas with visualization of data on emissions of sulfur dioxide extracted from statistical reports.
+> Screenshot of StatAtlas with visualization of data on emissions of sulfur dioxide extracted from statistical reports, using TabbyXL
 <p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/statatlas_screenshot.png" alt="StatAtlas Screenshot" width="600"/></p>
 
 This example presents the ruleset used in the workflow. It also provides a sample of real tabular data extracted from a statistical report published by IrkutskStat for testing the ruleset.
