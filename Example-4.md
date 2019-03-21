@@ -11,6 +11,6 @@ This example demonstrates a use case of our software platform for a practical ap
 
 Industrial safety inspection
 
-<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/example4_form1.svg" alt="Example" width="400"/></p>
+<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/example4_form1.svg" alt="Example" width="600"/></p>
 
-<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/example4_form2.svg" alt="Example" width="400"/></p>
+<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/example4_form2.svg" alt="Example" width="300"/></p>
