@@ -47,7 +47,7 @@ The tables extracted from IrkutskStat reports satisfy the following assumptions:
 6. The labels originated from the stub part can be read as paths of parent-child relationships (e.g. `s1|s2|s3` or `s1|s7|s8` in the figure above). A child label is indicated by an indent relatively its parent label (e.g. the text in the cell with the child label `s2` is shifted by two whitespaces relatively the text in the cell with the corresponding parent label `s1`).
 7. Any path of raw labels belongs to the undefined category `STUB`.
 8. Any cell located in _the body part_ of a table (i.e. under the head and right the stub) can contain only one entry (`d1`, `d2`,...,`d56` in the figure above). 
-9. Each entry is addressed by one path of column labels and one path of row labels (e.g. `d9` is addressed by two paths: `h2|h4|h6` and `s1|s2|s3`).
+9. Each entry is addressed by one path of column labels and one path of row labels (e.g. `d9` is addressed by two paths of labels: `h2|h4|h6` and `s1|s2|s3`).
 
 The assumptions listed above allowed us to develop the ruleset for transforming tables to the canonical form.
 
