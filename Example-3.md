@@ -49,6 +49,8 @@ The tables extracted from IrkutskStat reports  satisfy the following assumptions
 8. Any cell located in the rest part of a table (the body) can contain only one entry (`d1`,`d2`,...,`d56` in the picture above). 
 9. Each entry is addressed by one path of column labels and one path of row labels (e.g. `d9` is addressed by `h2 | h4 | h6` and `s1 | s2 | s3`).
 
+The assumptions listed above allowed us to develop the ruleset for transforming tables to the canonical form.
+
 ## Ruleset
 
 *[Download the ruleset](https://github.com/tabbydoc/examples/blob/master/tabbyxl/example3/results/crl2j/rules.crl)*
