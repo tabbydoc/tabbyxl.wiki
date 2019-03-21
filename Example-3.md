@@ -12,13 +12,11 @@ This example demonstrates a use case of our software platform for a practical ap
 The application we considered aimed at developing an interactive statistical atlas of the Irkutsk region (StatAtlas). 
 It required extracting data from government statistical reports distributed by [IrkutskStat](http://irkutskstat.gks.ru) (Irkutsk Regional Committee of the Russian Federal State Statistics Service). This application is a part of the R&D project that was carried out for Irkutsk regional governance in 2018-19 years.
 
-We used the software platform to transform tabular data from government statistical reports into the canonical form. The overall workflow of the application included several phases as shown in the figure below.
+We used the software platform to transform tabular data from government statistical reports into the canonical form. The overall workflow of the application included several phases as shown in the diagram below.
 
 <p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/statatlas_wf.svg" alt="StatAtlas WorkFlow" width="400"/></p>
 
-1. Source data were presented as arbitrary tables in semi-structured documents (Word files). All tables were extracted and converted to Excel format, using VBA macro. We also accompanied each table by two tags `$START` and `$END` for specifying its boundaries on the worksheet.
-2. Then we developed a ruleset in CRL format for recovering functional roles and relationships inside each table. All tables were transformed from the arbitrary to the relational form by running the ruleset. Note that our software platform was used only in phase 2 of the workflow. 
-3. As a result, all transformed tables were aggregated and converted to CSV format with geocoding names of territories and loaded into the database of StatAtlas.
+Source data were presented as arbitrary tables in Word documents. All tables were extracted and converted to Excel format, using VBA macro. We also accompanied each table by two tags `$START` and `$END` for specifying its boundaries on the worksheet. We developed a ruleset in CRL format for recovering functional roles and relationships inside each table. All tables were transformed into relational ones by running the ruleset. Note that our software platform was used only in this phase of the workflow. As a result, all transformed tables were aggregated and converted to CSV format with geocoded names of territories and loaded into the database of StatAtlas. The loaded data can be visualized on maps as shown on the screenshot below.
 
 > SCREENSHOT
 
