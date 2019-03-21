@@ -30,15 +30,14 @@ This example presents the ruleset used in the workflow. It also provides a sampl
 
 *[Download the sample data](https://github.com/tabbydoc/examples/blob/master/tabbyxl/example3/data/tables.xlsx)*
 
-The sample data are a result of converting a statistical report to Excel format. The original data can be requested from Irkuskstat by the report code `061god`. It contains 148 tables describing air protection in Irkutsk region in the 2013 year. Note that we added noise to numeric data of the tables.
+The sample data are a result of converting all tables from a statistical report to Excel format. The original data can be requested from Irkuskstat by the report code `061god`. It contains 148 tables describing air protection in Irkutsk region in the 2013 year. Note that we added some noise to numeric values in the tables included in the sample data.
 
-The picture below illustrates an arbitrary table (left) as an example of a layout form being used in IrkutskStat reports. On the picture (right), you can also see a corresponding relational table in the canonical form that is generated as a result of the table transformation.
+The figure below illustrates an arbitrary table (left) as an example of a layout form being used in IrkutskStat reports. In the figure (right), you can also see a corresponding relational table in the canonical form that is generated as a result of the table transformation.
 
 <p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/example3.svg" alt="Example 3" width="600"/></p>
 
 > Figure depicts the layout form (left) of arbitrary tables extracted from reports and the corresponding canonical form (right)
 
-The tables extracted from IrkutskStat reports satisfy the following assumptions: 
 The tables extracted from IrkutskStat reports  satisfy the following assumptions: 
 1. There is a merged corner cell located on 1st column and 1st row. The bottom border of this corner cell is also the bottom border of _the head part_ of a table.
 2. Any cell located in the head part can contain only one "column" label (`h1`,`h2`,...,`h11` in the picture above). 
