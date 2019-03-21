@@ -21,6 +21,8 @@ A software platform for rule-based spreadsheet data extraction and transformatio
 ### Examples
 - [[Example 1]]
 - [[Example 2]]
+- [[Example 3]]
+- [[Example 4]]
 
 ## Authors
 * Alexey O. Shigarov (shigarov@gmail.com)
