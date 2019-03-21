@@ -50,7 +50,7 @@ The tables extracted from IrkutskStat reports  satisfy the following assumptions
 
 *[Download the ruleset](https://github.com/tabbydoc/examples/blob/master/tabbyxl/example3/results/crl2j/rules.crl)*
 
-The ruleset we used contains only 7 rules expressed in CRL format as follows:
+The ruleset we used contains 7 rules expressed in CRL format as follows:
 
 1. Generate "column" labels from cells located in the head part of a table
 ```
