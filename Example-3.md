@@ -14,6 +14,7 @@ It required extracting data from government statistical reports distributed by [
 
 We used the software platform to transform tabular data from government statistical reports into the canonical form. The overall workflow of the application included several phases as shown in the diagram below.
 
+> Diagram of the workflow for extracting, transforming, and loading data from statistical reports to StatAtlas database
 <p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/statatlas_wf.svg" alt="StatAtlas WorkFlow" width="400"/></p>
 
 Source data were presented as arbitrary tables in Word documents. All tables were extracted and converted to Excel format, using VBA macro. We also accompanied each table by two tags `$START` and `$END` for specifying its boundaries on the worksheet. We developed a ruleset in CRL format for recovering functional roles and relationships inside each table. All tables were transformed into relational ones by running the ruleset. Note that our software platform was used only in this phase of the workflow. As a result, all transformed tables were aggregated and converted to CSV format with geocoded names of territories and loaded into the database of StatAtlas. The loaded data can be visualized on maps as shown on the screenshot below.
