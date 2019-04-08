@@ -11,17 +11,17 @@ This example demonstrates a use case of our software platform for a practical ap
 
 Industrial safety inspection
 
-<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/example4_uml.svg" alt="Example" width="400"/></p>
+<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/example4_uml.svg" alt="Example" width="350"/></p>
 
 > A fragment of a conceptual model that was automatically built by using tabular data extracted from reports for the industrial safety inspection.
 
 ## Sample data
 
-<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/example4_form1.svg" alt="Example" width="500"/></p>
+<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/example4_form1.svg" alt="Example" width="400"/></p>
 
 > Form 1
 
-<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/example4_form2.svg" alt="Example" width="300"/></p>
+<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/example4_form2.svg" alt="Example" width="250"/></p>
 
 > Form 2
 
