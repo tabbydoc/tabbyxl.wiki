@@ -17,7 +17,7 @@ Industrial safety inspection
 
 ## Sample data
 
-<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/example4_form1.svg" alt="Example" width="400"/></p>
+<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/example4_form1.svg" alt="Example" width="450"/></p>
 
 > Form 1
 
