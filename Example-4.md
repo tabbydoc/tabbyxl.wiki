@@ -168,16 +168,6 @@ java -jar TabbyXL-1.0.4-jar-with-dependencies.jar -input form2/data/tables.xlsx 
 ```
 
 *Note that, with this option, you should run `java` included in JDK, not JRE.
-Please, check that you run `java` included in JDK. You also can try to use `"%JAVA_HOME%/bin/java"` instead of `java` as follows:*
-
-*for the Form 1*
-```bash
-"%JAVA_HOME%/bin/java" -jar TabbyXL-1.0.4-jar-with-dependencies.jar -input form1/data/tables.xlsx -ruleset form1/results/crl2j/rules.crl -output form1/results/crl2j/extracted -useShortNames true
-```
-
-*for the Form 2*
-```bash
-"%JAVA_HOME%/bin/java" -jar TabbyXL-1.0.4-jar-with-dependencies.jar -input form2/data/tables.xlsx -ruleset form2/results/crl2j/rules.crl -output form2/results/crl2j/extracted -useShortNames true
-```
+Please, check that you run `java` included in JDK. You also can try to use `"%JAVA_HOME%/bin/java"` instead of `java` as follows.*
 
 See the extracted data in the output directories `form1/results/crl2j/extracted` and `form2/results/crl2j/extracted`.
