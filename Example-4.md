@@ -47,6 +47,8 @@ The tables extracted from ISI reports satisfy the following assumptions:
 
 *[Download the sample data](https://github.com/tabbydoc/examples/blob/master/tabbyxl/example4/form2/data/tables.xlsx)*
 
+The figure below illustrates an arbitrary table (left) as an example of Form 2 being used in ISI reports. In the figure (right), you can also see a corresponding relational table in the canonical form that is generated as a result of the table transformation.
+
 <p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/example4_form2.svg" alt="Example" width="250"/></p>
 
 > Figure depicts the second layout form type of arbitrary tables (Form 2) extracted from ISI reports (left) and the corresponding canonical form (right)
