@@ -11,7 +11,7 @@ This example demonstrates a use case of our software platform for a practical ap
 
 The application we considered aimed at developing software for generating conceptual models (e.g. class diagrams) from arbitrary tables presented in Industrial Safety Inspection (ISI) reports. Such reports are originally presented as PDF documents. Their content corresponds to some government standards but their layout is specified by corporative standards. We used our platform to implemented software for extracting data from tables of ISI reports produced by one company. The overall workflow of the application included several phases as shown in the diagram below.
 
-The extracted data (relational tables) enables us to generate class diagrams on technical diagnostics, analysis (including interpretation) of diagnostics results, calculation of durability and residual resource, etc. See an example of a generated conceptual model in the figure below.
+The extracted data (relational tables) enables us to generate class diagrams on technical diagnostics, analysis (including interpretation) of diagnostics results, calculation of durability and residual resource, etc. See an example of a generated class diagram in the figure below.
 
 <p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/example4_uml.svg" alt="Example" width="350"/></p>
 
