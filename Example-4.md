@@ -13,13 +13,13 @@ The application we considered aimed at developing software for generating concep
 
 <p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/isi_wf.svg" alt="ISI WorkFlow" width="400"/></p>
 
-> Diagram of the workflow for extracting, transforming, and loading data from ISI reports to ISI knowledge base.
+> Diagram of the workflow for extracting, transforming, and loading data from ISI reports to ISI knowledge base
 
 The extracted data (relational tables) enables us to generate class diagrams on technical diagnostics, analysis (including interpretation) of diagnostics results, calculation of durability and residual resource, etc. See an example of a generated class diagram in the figure below.
 
 <p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/example4_uml.svg" alt="Example" width="350"/></p>
 
-> A fragment of a conceptual model that was automatically built by using tabular data extracted from reports for the industrial safety inspection.
+> A fragment of a conceptual model that was automatically built by using tabular data extracted from reports for the industrial safety inspection
 
 ## Sample data
 
