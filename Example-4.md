@@ -20,7 +20,6 @@ Industrial safety inspection (ISI)
 The sample data are a result of extracting tables from an ISI report originally presented in PDF format. 
 This report contains 23 tables describing bla-bla-bla. 
 Note that we added some noise to data in these tables.
-
 All tables can be separated into two types by their layout forms.
 
 ### for the Form 1
