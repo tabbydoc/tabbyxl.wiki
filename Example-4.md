@@ -17,7 +17,7 @@ Industrial safety inspection
 
 ## Sample data
 
-### Form 1
+### for the Form 1
 
 *[Download the sample data](https://github.com/tabbydoc/examples/blob/master/tabbyxl/example4/form1/data/tables.xlsx)*
 
@@ -25,7 +25,7 @@ Industrial safety inspection
 
 > Form 1
 
-### Form 2
+### for the Form 2
 
 *[Download the sample data](https://github.com/tabbydoc/examples/blob/master/tabbyxl/example4/form2/data/tables.xlsx)*
 
@@ -35,7 +35,7 @@ Industrial safety inspection
 
 ## Ruleset
 
-### For the Form 1
+### for the Form 1
 ```
 import ru.icc.td.tabbyxl.model.*
 
@@ -100,7 +100,7 @@ rule #7
 end
 ```
 
-### For the Form 2
+### for the Form 2
 ```
 import ru.icc.td.tabbyxl.model.*
 
