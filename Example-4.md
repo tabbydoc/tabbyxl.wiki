@@ -40,8 +40,8 @@ The tables extracted from ISI reports satisfy the following assumptions:
 5. Any cell located in the stub part of a table can contain only one "row" label (e.g. `s1`,`s2`,...,`s5` in the figure above).
 6. The labels originated from the stub part can be read as paths of parent-child relationships (e.g. `s3|s4` or `s3|s5` in the figure above). The cell of a child label is nested by rows in the cell of the corresponding parent label (e.g. `h4` is the child of `h2`). Moreover, only two consecutive columns constitute the stub part.
 7. Any path of raw labels belongs to the named category defined by a value of the corner cell (e.g. `S` in the figure above).
-8. Any cell located in _the body part_ of a table (i.e. under the head and right the stub) can contain only one entry (`d1`, `d2`,...,`d56` in the figure above). 
-9. Each entry is addressed by one path of column labels and one path of row labels (e.g. `d9` is addressed by two paths of labels: `h2|h4|h6` and `s1|s2|s3`).
+8. Any cell located in _the body part_ of a table (i.e. under the head and right the stub) can contain only one entry (`d1`, `d2`,...,`d17` in the figure above). A merged cell can be considered as a set of tiles split by rows (e.g. `d16` in the figure above). Each tile can be considered as a separate cell with a duplicate of entry presented in the corresponding merged cell.
+9. Each entry is addressed by one path of column labels and one path of row labels (e.g. `d17` is addressed by two paths of labels: `h8|h9` and `s3|s5`).
 
 ### Form 2
 
