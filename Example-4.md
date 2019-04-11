@@ -34,10 +34,10 @@ The figure below illustrates an arbitrary table (left) as an example of Form 1 b
 
 The tables extracted from ISI reports satisfy the following assumptions:
 1. There is a corner cell located on the 1st column and 1st row. The bottom border of this corner cell is also the bottom border of _the head part_ of a table. Its right border is also the right border of _the stub part_ of the table.
-2. Any cell located in the head part can contain only one "column" label (e.g. `h1`,`h2`,...,`h11` in the figure above). 
+2. Any cell located in the head part can contain only one "column" label (e.g. `h1`,`h2`,...,`h9` in the figure above). 
 3. The labels originated from the head part can be read as paths of parent-child relationships (e.g. `h2|h4|h6` or `h3|h10` in the figure above). The cell of a child label is nested in the cell of the corresponding parent label (e.g. `h4` is the child of `h2` but `h4` is the parent of `h6`).
 4. Any path of column labels belongs to the undefined category `HEAD`.
-5. Any cell located in the first column under the corner cell (_the stub part_ of a table) can contain only one "row" label (`s1`,`s2`,...,`s9` in the figure above).
+5. Any cell located in the stub part of a table can contain only one "row" label (s1,s2,...,s5 in the figure above).
 6. The labels originated from the stub part can be read as paths of parent-child relationships (e.g. `s1|s2|s3` or `s1|s7|s8` in the figure above). A child label is indicated by an indent relatively its parent label (e.g. the text in the cell with the child label `s2` is shifted by two whitespaces relatively the text in the cell with the corresponding parent label `s1`).
 7. Any path of raw labels belongs to the undefined category `STUB`.
 8. Any cell located in _the body part_ of a table (i.e. under the head and right the stub) can contain only one entry (`d1`, `d2`,...,`d56` in the figure above). 
