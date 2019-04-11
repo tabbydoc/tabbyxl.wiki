@@ -35,6 +35,8 @@ Industrial safety inspection
 
 ## Ruleset
 
+We developed two rulesets for both forms.
+
 ### for the Form 1
 
 *[Download the ruleset](https://github.com/tabbydoc/examples/blob/master/tabbyxl/example4/form1/results/crl2j/rules.crl)*
