@@ -30,7 +30,7 @@ The figure below illustrates an arbitrary table (left) as an example of Form 1 b
 
 <p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/example4_form1.svg" alt="Example" width="500"/></p>
 
-> Figure depicts the first type of layout forms of arbitrary tables (Form 1) extracted from ISI reports (left) and the corresponding canonical form (right)
+> Figure depicts the first layout form type of arbitrary tables (Form 1) extracted from ISI reports (left) and the corresponding canonical form (right)
 
 The tables extracted from IrkutskStat reports satisfy the following assumptions:
 1. There is a corner cell located on the 1st column and 1st row. The bottom border of this corner cell is also the bottom border of _the head part_ of a table.
@@ -49,7 +49,7 @@ The tables extracted from IrkutskStat reports satisfy the following assumptions:
 
 <p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/example4_form2.svg" alt="Example" width="250"/></p>
 
-> Figure depicts the second type of layout forms of arbitrary tables (Form 2) extracted from ISI reports (left) and the corresponding canonical form (right)
+> Figure depicts the second layout form type of arbitrary tables (Form 2) extracted from ISI reports (left) and the corresponding canonical form (right)
 
 ## Ruleset
 
