@@ -36,9 +36,12 @@ Industrial safety inspection
 ## Ruleset
 
 ### for the Form 1
-```
-import ru.icc.td.tabbyxl.model.*
+*[Download the ruleset](https://github.com/tabbydoc/examples/blob/master/tabbyxl/example4/form1/results/crl2j/rules.crl)*
 
+The ruleset we used contains 7 rules expressed in CRL format as follows:
+
+1. Generate and categorize "column" labels from cells located in the head part of a table.
+```
 rule #1
     when
         cell corner: rt == 1, cl == 1
@@ -47,7 +50,10 @@ rule #1
         new label c
         set category "Head" to c.label
 end
+```
 
+2. Associate child "column" labels with parent ones.
+```
 rule #2
     when
         label l1
@@ -55,7 +61,10 @@ rule #2
     then
         set parent l1 to l2
 end
+```
 
+3. Generate "row" labels from cells located in the stub part of a table.
+```
 rule #3
     when
         cell corner: rt == 1, cl == 1
@@ -64,14 +73,34 @@ rule #3
         new label c
         set category corner.text to c.label
 end
+```
 
-rule #4
-    when
-        label l1: cell.cl == 1
-        label l2: cell.cl == 2, l1.cell.rt <= cell.rt, cell.rb <= l1.cell.rb
-    then
-        set parent l1 to l2
-end
+4. Associate child "row" labels with parent ones.
+```
+```
+
+5. Generate entries.
+```
+```
+
+6. Associate entries with "column" labels.
+```
+```
+
+7. Associate entries with "row" labels.
+```
+```
+
+```
+import ru.icc.td.tabbyxl.model.*
+
+
+
+
+
+
+
+
 
 rule #5
     when
