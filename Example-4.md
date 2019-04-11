@@ -17,18 +17,17 @@ Industrial safety inspection (ISI)
 
 ## Sample data
 
-*[Download the sample data](https://github.com/tabbydoc/examples/blob/master/tabbyxl/example3/data/tables.xlsx)*
+The sample data are a result of extracting tables from an ISI report originally presented in PDF format. 
+This report contains 23 tables describing bla-bla-bla. 
+Note that we added some noise to data in these tables.
 
-The sample data are a result of extracting tables from an ISI report. 
-The original data can be requested from Irkuskstat by the report code `061god`. It contains 148 tables describing air protection in Irkutsk region in the 2013 year. Note that we added some noise to numeric values in the tables included in the sample data.
-
-All tables can be separated into two types by layout forms.
+All tables can be separated into two types by their layout forms.
 
 ### for the Form 1
 
 *[Download the sample data](https://github.com/tabbydoc/examples/blob/master/tabbyxl/example4/form1/data/tables.xlsx)*
 
-The figure below illustrates an arbitrary table (left) as an example of a layout form being used in ISI reports. In the figure (right), you can also see a corresponding relational table in the canonical form that is generated as a result of the table transformation.
+The figure below illustrates an arbitrary table (left) as an example of Form 1 being used in ISI reports. In the figure (right), you can also see a corresponding relational table in the canonical form that is generated as a result of the table transformation.
 
 <p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/example4_form1.svg" alt="Example" width="500"/></p>
 
