@@ -53,6 +53,8 @@ The figure below illustrates an arbitrary table (left) as an example of Form 2 b
 
 > Figure depicts the second layout form type of arbitrary tables (Form 2) extracted from ISI reports (left) and the corresponding canonical form (right)
 
+This form is a simple list of pairs, where keys (labels) are placed in the left column and their values (entries) are placed in the right column.
+
 ## Ruleset
 
 The assumptions listed above allowed us to develop two rulesets for transforming tables for both arbitrary forms to the canonical form.
