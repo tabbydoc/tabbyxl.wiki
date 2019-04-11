@@ -155,10 +155,16 @@ cd <path to your directory>
 
 ### with CRL2J
 
-**Step 6.1.** In order to obtain results, run the executable JAR with the following command:
+**Step 6.1.** In order to obtain results, run the executable JAR with the following commands:
 
+**for Form 1**
 ```bash
-java -jar TabbyXL-1.0.4-jar-with-dependencies.jar -input data/tables.xlsx -ruleset results/crl2j/rules.crl -output results/crl2j/extracted
+java -jar TabbyXL-1.0.4-jar-with-dependencies.jar -input form1/data/tables.xlsx -ruleset form1/results/crl2j/rules.crl -output form1/results/crl2j/extracted
+```
+
+**for the Form 2**
+```bash
+java -jar TabbyXL-1.0.4-jar-with-dependencies.jar -input form2/data/tables.xlsx -ruleset form2/results/crl2j/rules.crl -output form2/results/crl2j/extracted
 ```
 
 *Note that, with this option, you should run `java` included in JDK, not JRE. Otherwise, you get the following message:*
