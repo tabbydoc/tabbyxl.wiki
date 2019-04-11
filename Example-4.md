@@ -19,7 +19,7 @@ Industrial safety inspection
 
 ### Form 1
 
-https://github.com/tabbydoc/examples/blob/master/tabbyxl/example4/form1/data/tables.xlsx
+*[Download the sample data](https://github.com/tabbydoc/examples/blob/master/tabbyxl/example4/form1/data/tables.xlsx)*
 
 <p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/example4_form1.svg" alt="Example" width="500"/></p>
 
@@ -27,7 +27,7 @@ https://github.com/tabbydoc/examples/blob/master/tabbyxl/example4/form1/data/tab
 
 ### Form 2
 
-https://github.com/tabbydoc/examples/blob/master/tabbyxl/example4/form2/data/tables.xlsx
+*[Download the sample data](https://github.com/tabbydoc/examples/blob/master/tabbyxl/example4/form2/data/tables.xlsx)*
 
 <p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/example4_form2.svg" alt="Example" width="250"/></p>
 
