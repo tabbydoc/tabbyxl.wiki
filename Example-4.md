@@ -22,7 +22,7 @@ This report contains 23 tables describing bla-bla-bla.
 Note that we added some noise to data in these tables.
 All tables can be separated into two types by their layout forms.
 
-### for the Form 1
+### Form 1
 
 *[Download the sample data](https://github.com/tabbydoc/examples/blob/master/tabbyxl/example4/form1/data/tables.xlsx)*
 
@@ -43,7 +43,7 @@ The tables extracted from IrkutskStat reports satisfy the following assumptions:
 8. Any cell located in _the body part_ of a table (i.e. under the head and right the stub) can contain only one entry (`d1`, `d2`,...,`d56` in the figure above). 
 9. Each entry is addressed by one path of column labels and one path of row labels (e.g. `d9` is addressed by two paths of labels: `h2|h4|h6` and `s1|s2|s3`).
 
-### for the Form 2
+### Form 2
 
 *[Download the sample data](https://github.com/tabbydoc/examples/blob/master/tabbyxl/example4/form2/data/tables.xlsx)*
 
@@ -55,7 +55,7 @@ The tables extracted from IrkutskStat reports satisfy the following assumptions:
 
 The assumptions listed above allowed us to develop two rulesets for transforming tables for both arbitrary forms to the canonical form.
 
-### for the Form 1
+### for Form 1
 
 *[Download the ruleset](https://github.com/tabbydoc/examples/blob/master/tabbyxl/example4/form1/results/crl2j/rules.crl)*
 
@@ -142,7 +142,7 @@ rule #7
 end
 ```
 
-### for the Form 2
+### for Form 2
 
 *[Download the ruleset](https://github.com/tabbydoc/examples/blob/master/tabbyxl/example4/form2/results/crl2j/rules.crl)*
 
