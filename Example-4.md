@@ -157,7 +157,7 @@ cd <path to your directory>
 
 **Step 6.1.** In order to obtain results, run the executable JAR with the following commands:
 
-**for Form 1**
+**for the Form 1**
 ```bash
 java -jar TabbyXL-1.0.4-jar-with-dependencies.jar -input form1/data/tables.xlsx -ruleset form1/results/crl2j/rules.crl -output form1/results/crl2j/extracted
 ```
