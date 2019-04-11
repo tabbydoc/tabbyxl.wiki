@@ -159,29 +159,25 @@ cd <path to your directory>
 
 **for the Form 1**
 ```bash
-java -jar TabbyXL-1.0.4-jar-with-dependencies.jar -input form1/data/tables.xlsx -ruleset form1/results/crl2j/rules.crl -output form1/results/crl2j/extracted
+java -jar TabbyXL-1.0.4-jar-with-dependencies.jar -input form1/data/tables.xlsx -ruleset form1/results/crl2j/rules.crl -output form1/results/crl2j/extracted -useShortNames true
 ```
 
 **for the Form 2**
 ```bash
-java -jar TabbyXL-1.0.4-jar-with-dependencies.jar -input form2/data/tables.xlsx -ruleset form2/results/crl2j/rules.crl -output form2/results/crl2j/extracted
+java -jar TabbyXL-1.0.4-jar-with-dependencies.jar -input form2/data/tables.xlsx -ruleset form2/results/crl2j/rules.crl -output form2/results/crl2j/extracted -useShortNames true
 ```
 
-*Note that, with this option, you should run `java` included in JDK, not JRE. Otherwise, you get the following message:*
+*Note that, with this option, you should run `java` included in JDK, not JRE.
+Please, check that you run `java` included in JDK. You also can try to use `"%JAVA_HOME%/bin/java"` instead of `java` as follows:*
 
-```java
-Exception in thread "main" java.lang.IllegalStateException
-        at ru.icc.td.tabbyxl.crl2j.compiler.CharSequenceCompiler.<init>(CharSequenceCompiler.java:44)
-        at ru.icc.td.tabbyxl.crl2j.RuleCodeGen.compileAllRules(RuleCodeGen.java:38)
-        at ru.icc.td.tabbyxl.TabbyXL.loadCRL2J(TabbyXL.java:638)
-        at ru.icc.td.tabbyxl.TabbyXL.runRulesetWithCRL2J(TabbyXL.java:648)
-        at ru.icc.td.tabbyxl.TabbyXL.main(TabbyXL.java:487)
-```
-
-*If you see this message, then, please, check that you run `java` included in JDK. You also can try to use `"%JAVA_HOME%/bin/java"` instead of `java` as follows.*
-
+*for the Form 1*
 ```bash
-"%JAVA_HOME%/bin/java" -jar TabbyXL-1.0.4-jar-with-dependencies.jar -input data/tables.xlsx -ruleset results/crl2j/rules.crl -output results/crl2j/extracted
+"%JAVA_HOME%/bin/java" -jar TabbyXL-1.0.4-jar-with-dependencies.jar -input form1/data/tables.xlsx -ruleset form1/results/crl2j/rules.crl -output form1/results/crl2j/extracted -useShortNames true
 ```
 
-See the extracted data in the output directory `results/crl2j/extracted`.
+*for the Form 2*
+```bash
+"%JAVA_HOME%/bin/java" -jar TabbyXL-1.0.4-jar-with-dependencies.jar -input form2/data/tables.xlsx -ruleset form2/results/crl2j/rules.crl -output form2/results/crl2j/extracted -useShortNames true
+```
+
+See the extracted data in the output directories `form1/results/crl2j/extracted` and `form2/results/crl2j/extracted`.
