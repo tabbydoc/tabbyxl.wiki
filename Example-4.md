@@ -36,6 +36,7 @@ Industrial safety inspection
 ## Ruleset
 
 ### for the Form 1
+
 *[Download the ruleset](https://github.com/tabbydoc/examples/blob/master/tabbyxl/example4/form1/results/crl2j/rules.crl)*
 
 The ruleset we used contains 7 rules expressed in CRL format as follows:
@@ -77,31 +78,17 @@ end
 
 4. Associate child "row" labels with parent ones.
 ```
+rule #4
+    when
+        label l1: cell.cl == 1
+        label l2: cell.cl == 2, l1.cell.rt <= cell.rt, cell.rb <= l1.cell.rb
+    then
+        set parent l1 to l2
+end
 ```
 
-5. Generate entries.
+5. Split merged cells located in the body part into tiles
 ```
-```
-
-6. Associate entries with "column" labels.
-```
-```
-
-7. Associate entries with "row" labels.
-```
-```
-
-```
-import ru.icc.td.tabbyxl.model.*
-
-
-
-
-
-
-
-
-
 rule #5
     when
         cell corner: rt == 1, cl == 1
@@ -109,7 +96,10 @@ rule #5
     then
         split c
 end
+```
 
+6. Generate entries from cells located in the body part.
+```
 rule #6
     when
         cell corner: rt == 1, cl == 1
@@ -117,7 +107,10 @@ rule #6
     then
         new entry c
 end
+```
 
+7. Associate entries with "column" and "row" labels.
+```
 rule #7
     when
         entry e
@@ -130,9 +123,13 @@ end
 ```
 
 ### for the Form 2
-```
-import ru.icc.td.tabbyxl.model.*
 
+*[Download the ruleset](https://github.com/tabbydoc/examples/blob/master/tabbyxl/example4/form2/results/crl2j/rules.crl)*
+
+The ruleset we used contains only 1 rule expressed in CRL format.
+It generates labels from cells located in the left column and entries from cells located in the right column,
+as well as associates entries with labels originated from the same rows.
+```
 rule #1
     when
         cell left: cl == 1
