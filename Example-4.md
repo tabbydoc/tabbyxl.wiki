@@ -9,7 +9,7 @@ This example demonstrates a use case of our software platform for a practical ap
 
 ## Overview
 
-Industrial safety inspection
+Industrial safety inspection (ISI)
 
 <p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/example4_uml.svg" alt="Example" width="350"/></p>
 
@@ -17,13 +17,33 @@ Industrial safety inspection
 
 ## Sample data
 
+*[Download the sample data](https://github.com/tabbydoc/examples/blob/master/tabbyxl/example3/data/tables.xlsx)*
+
+The sample data are a result of extracting tables from an ISI report. 
+The original data can be requested from Irkuskstat by the report code `061god`. It contains 148 tables describing air protection in Irkutsk region in the 2013 year. Note that we added some noise to numeric values in the tables included in the sample data.
+
+All tables can be separated into two types by layout forms.
+
 ### for the Form 1
 
 *[Download the sample data](https://github.com/tabbydoc/examples/blob/master/tabbyxl/example4/form1/data/tables.xlsx)*
 
+The figure below illustrates an arbitrary table (left) as an example of a layout form being used in ISI reports. In the figure (right), you can also see a corresponding relational table in the canonical form that is generated as a result of the table transformation.
+
 <p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/example4_form1.svg" alt="Example" width="500"/></p>
 
-> Form 1
+> Figure depicts the first type of layout forms of arbitrary tables (Form 1) extracted from ISI reports (left) and the corresponding canonical form (right)
+
+The tables extracted from IrkutskStat reports satisfy the following assumptions:
+1. There is a corner cell located on the 1st column and 1st row. The bottom border of this corner cell is also the bottom border of _the head part_ of a table.
+2. Any cell located in the head part can contain only one "column" label (e.g. `h1`,`h2`,...,`h11` in the figure above). 
+3. The labels originated from the head part can be read as paths of parent-child relationships (e.g. `h2|h4|h6` or `h3|h10` in the figure above). The cell of a child label is nested in the cell of the corresponding parent label (e.g. `h4` is the child of `h2` but `h4` is the parent of `h6`).
+4. Any path of column labels belongs to the undefined category `HEAD`.
+5. Any cell located in the first column under the corner cell (_the stub part_ of a table) can contain only one "row" label (`s1`,`s2`,...,`s9` in the figure above).
+6. The labels originated from the stub part can be read as paths of parent-child relationships (e.g. `s1|s2|s3` or `s1|s7|s8` in the figure above). A child label is indicated by an indent relatively its parent label (e.g. the text in the cell with the child label `s2` is shifted by two whitespaces relatively the text in the cell with the corresponding parent label `s1`).
+7. Any path of raw labels belongs to the undefined category `STUB`.
+8. Any cell located in _the body part_ of a table (i.e. under the head and right the stub) can contain only one entry (`d1`, `d2`,...,`d56` in the figure above). 
+9. Each entry is addressed by one path of column labels and one path of row labels (e.g. `d9` is addressed by two paths of labels: `h2|h4|h6` and `s1|s2|s3`).
 
 ### for the Form 2
 
@@ -31,11 +51,11 @@ Industrial safety inspection
 
 <p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/example4_form2.svg" alt="Example" width="250"/></p>
 
-> Form 2
+> Figure depicts the second type of layout forms of arbitrary tables (Form 2) extracted from ISI reports (left) and the corresponding canonical form (right)
 
 ## Ruleset
 
-We developed two rulesets for both forms.
+The assumptions listed above allowed us to develop two rulesets for transforming tables for both arbitrary forms to the canonical form.
 
 ### for the Form 1
 
