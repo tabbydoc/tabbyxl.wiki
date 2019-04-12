@@ -13,7 +13,7 @@ The application we considered aimed at developing software for generating concep
 
 We used our platform to implemented software for extracting data from tables of ISI reports produced by the Irkutsk Institute for Chemical and Petrochemical Engineering (IrkutskNIIkhimmash). The overall workflow of the application included several phases as shown in the diagram below.
 
-<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/isi_wf.svg" alt="ISI WorkFlow" width="400"/></p>
+<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/isi_wf.svg" alt="ISI WorkFlow" width="350"/></p>
 
 > Diagram of the workflow for extracting, transforming, and loading data from ISI reports to ISI knowledge base
 
