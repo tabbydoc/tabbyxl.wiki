@@ -4,8 +4,8 @@ This simple example demonstrates the main functionality of the software platform
 
 - [Overview](#overview)
 - [Ruleset](#ruleset)
-  - [CRL](#crl)
-  - [DRL](#drl)
+  - [in CRL](#in-crl)
+  - [in DRL](#in-drl)
 - [Steps to reproduce](#steps-to-reproduce)
   - [with CRL2J](#with-crl2j)
   - [with Drools](#with-drools)
@@ -37,7 +37,7 @@ Two possible implementations of this ruleset are presented below:
 * [CRL](#crl) for running with [CRL2J](#with-crl2j) option
 * [DRL](#drl) for running with [Drools](#with-drools) option
 
-### CRL
+### in CRL
 ```
 import ru.icc.td.tabbyxl.model.*
 
@@ -95,7 +95,7 @@ end
 
 *[Download the rules](https://github.com/tabbydoc/examples/blob/master/tabbyxl/example1/results/crl2j/rules.crl)*
 
-### DRL
+### in DRL
 ```
 import ru.icc.td.tabbyxl.model.*
 
