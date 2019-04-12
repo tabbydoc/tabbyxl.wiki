@@ -1,4 +1,4 @@
-This example demonstrates a use case of our software platform for a practical application. 
+This example demonstrates a use case of our software platform for a practical application to generate ontologies from data of arbitrary tables used in industrial safety inspection.
 
 ## Contents
 
