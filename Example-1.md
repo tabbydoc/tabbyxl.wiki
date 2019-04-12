@@ -2,7 +2,7 @@ This simple example demonstrates the main functionality of the software platform
 
 ## Contents
 
-- [Source and Target Tables](#source-and-target-tables)
+- [Overview](#overview)
 - [Ruleset](#ruleset)
   - [CRL Implementation](#crl-implementation)
   - [DRL Implementation](#drl-implementation)
@@ -10,7 +10,7 @@ This simple example demonstrates the main functionality of the software platform
   - [with CRL2J](#with-crl2j)
   - [with Drools](#with-drools)
 
-## Source and Target Tables
+## Overview
 
 The picture below illustrates two arbitrary tables (_a_ and _c_) with the same layout features and their canonicalized versions (_b_ and _d_).
 
