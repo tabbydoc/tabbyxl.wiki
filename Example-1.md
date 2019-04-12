@@ -6,7 +6,7 @@ This simple example demonstrates the main functionality of the software platform
 - [Ruleset](#ruleset)
   - [CRL](#crl)
   - [DRL](#drl)
-- [Steps to reproduce the example](#steps-to-reproduce-the-example)
+- [Steps to reproduce](#steps-to-reproduce)
   - [with CRL2J](#with-crl2j)
   - [with Drools](#with-drools)
 
@@ -156,7 +156,7 @@ end
 
 *[Download the rules](https://github.com/tabbydoc/examples/blob/master/tabbyxl/example1/results/drools/rules.drl)*
 
-## Steps to reproduce the example
+## Steps to reproduce
 
 **Step 1.** Download and install [Java SE Development Kit 8](http://www.oracle.com/technetwork/java/javase/downloads) or more.
 
