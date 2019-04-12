@@ -34,8 +34,8 @@ A reference ruleset designed for this task contains only 7 rules that are execut
 7. Associate row labels with the category `B`.
 
 Two possible implementations of this ruleset are presented below: 
-* [CRL implementation](#crl-implementation) for running with [CRL2J](#with-crl2j) option
-* [DRL implementation](#drl-implementation) for running with [Drools](#with-drools) option
+* [CRL](#crl) for running with [CRL2J](#with-crl2j) option
+* [DRL](#drl) for running with [Drools](#with-drools) option
 
 ### CRL
 ```
