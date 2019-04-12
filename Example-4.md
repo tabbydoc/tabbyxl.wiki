@@ -9,17 +9,19 @@ This example demonstrates a use case of our software platform for a practical ap
 
 ## Overview
 
-The application we considered aimed at developing software for generating conceptual models (e.g. class diagrams) from arbitrary tables presented in _Industrial Safety Inspection_ (ISI) reports. Such reports are originally presented as PDF documents. Their content corresponds to some government standards but their layout is specified by corporative standards. We used our platform to implemented software for extracting data from tables of ISI reports produced by one company. The overall workflow of the application included several phases as shown in the diagram below.
+The application we considered aimed at developing software for generating conceptual models (e.g. class diagrams) from arbitrary tables presented in _Industrial Safety Inspection_ (ISI) reports. Such reports are originally presented as PDF documents. In Russia, the industrial safety inspection is regulated by the government low (FZ-116). The content and layout of ISI reports are specified by corporative standards. They describe technical diagnostics, analysis (including interpretation) of diagnostics results, calculation of durability and residual resource, etc.
+
+We used our platform to implemented software for extracting data from tables of ISI reports produced by the Irkutsk Institute for Chemical and Petrochemical Engineering (IrkutskNIIkhimmash). The overall workflow of the application included several phases as shown in the diagram below.
 
 <p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/isi_wf.svg" alt="ISI WorkFlow" width="400"/></p>
 
 > Diagram of the workflow for extracting, transforming, and loading data from ISI reports to ISI knowledge base
 
-The extracted data (relational tables) enables us to generate class diagrams on technical diagnostics, analysis (including interpretation) of diagnostics results, calculation of durability and residual resource, etc. See an example of a generated class diagram in the figure below.
+The extracted data (relational tables) enables us to generate fragments of a conceptual model as class diagrams in UML notation. See an example of a generated class diagram in the figure below.
 
 <p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/example4_uml.svg" alt="Example" width="350"/></p>
 
-> A fragment of a conceptual model that was automatically built by using tabular data extracted from reports for the industrial safety inspection
+> A fragment of a conceptual model that was automatically built by using tabular data extracted from a report of the industrial safety inspection
 
 ## Sample data
 
