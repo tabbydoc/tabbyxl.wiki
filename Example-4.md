@@ -21,7 +21,7 @@ The extracted data (relational tables) enables us to generate fragments of a con
 
 <p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/example4_uml.svg" alt="Example" width="350"/></p>
 
-> A fragment of a conceptual model that was automatically built by using tabular data extracted from a report of the industrial safety inspection
+> A fragment of a conceptual model that was automatically built by using tabular data extracted from an ISI report
 
 ## Sample data
 
