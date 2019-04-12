@@ -4,9 +4,9 @@ This simple example demonstrates the main functionality of the software platform
 
 - [Overview](#overview)
 - [Ruleset](#ruleset)
-  - [CRL Implementation](#crl-implementation)
-  - [DRL Implementation](#drl-implementation)
-- [Steps to Reproduce the Example](#steps-to-reproduce-the-example)
+  - [CRL](#crl)
+  - [DRL](#drl)
+- [Steps to reproduce the example](#steps-to-reproduce-the-example)
   - [with CRL2J](#with-crl2j)
   - [with Drools](#with-drools)
 
@@ -34,10 +34,10 @@ A reference ruleset designed for this task contains only 7 rules that are execut
 7. Associate entries with column labels.
 
 Two possible implementations of this ruleset are presented below: 
-* [CRL implementation](#crl-implementation) for running with [CRL2J](#with-crl2j) option
-* [DRL implementation](#drl-implementation) for running with [Drools](#with-drools) option
+* [CRL](#crl) for running with [CRL2J](#with-crl2j) option
+* [DRL](#drl) for running with [Drools](#with-drools) option
 
-### CRL Implementation
+### CRL
 ```
 import ru.icc.td.tabbyxl.model.*
 
@@ -103,7 +103,7 @@ end
 
 *[Download the rules](https://github.com/tabbydoc/examples/blob/master/tabbyxl/example2/results/crl2j/rules.crl)*
 
-### DRL Implementation
+### DRL
 ```
 import ru.icc.td.tabbyxl.model.*
 
