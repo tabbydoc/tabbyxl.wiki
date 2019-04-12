@@ -3,7 +3,7 @@ This simple example demonstrates the main functionality of the software platform
 ## Contents
 
 - [Source and Target Tables](#source-and-target-tables)
-- [Reference Ruleset](#reference-ruleset)
+- [Ruleset](#ruleset)
   - [CRL Implementation](#crl-implementation)
   - [DRL Implementation](#drl-implementation)
 - [Steps to Reproduce the Example](#steps-to-reproduce-the-example)
@@ -22,7 +22,7 @@ The illustrative task consists in converting source tables like (_a_, _b_, and _
 
 *[Download the example tables](https://github.com/tabbydoc/examples/blob/master/tabbyxl/example2/data/tables.xlsx)*
 
-## Reference Ruleset
+## Ruleset
 
 A reference ruleset designed for this task contains only 7 rules that are executed in the following order:
 1. Generate row labels;
