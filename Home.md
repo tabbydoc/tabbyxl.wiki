@@ -18,11 +18,12 @@ A software platform for rule-based spreadsheet data extraction and transformatio
 ### How-to Run
 - [[Installing]]
 - [[Using]]
-### Examples
+### Illustrative Examples
 - [[Example 1]]
 - [[Example 2]]
-- [[Example 3]]
-- [[Example 4]]
+### Case study
+- [[Statistical Atlas]]
+- [[Industrial Safety Inspection]]
 
 ## Authors
 * Alexey O. Shigarov (shigarov@gmail.com)
