@@ -17,11 +17,9 @@ We used our platform to implemented software for extracting data from tables of 
 
 > Diagram of the workflow for extracting, transforming, and loading data from ISI reports to ISI knowledge base
 
-The extracted data (relational tables) enables us to generate fragments of a conceptual model as class diagrams in UML notation. See an example of a generated class diagram in the figure below.
+The extracted data (relational tables) enables us to generate fragments of a conceptual model as class diagrams in UML notation. See an example of a generated class diagram in the figure below. Note that the original class diagram was presented in Russian as well as ISI reports. We translated it in English only for this demonstration.
 
 <p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/example4_uml.svg" alt="Example" width="350"/></p>
-
-Note that the original class diagram was presented in Russian as well as ISI reports. We translated it in English only for this demonstration in the figure above.
 
 > A fragment of a conceptual model that was automatically built by using tabular data extracted from an ISI report
 
