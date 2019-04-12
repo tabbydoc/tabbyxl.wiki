@@ -1,4 +1,4 @@
-This example demonstrates a use case of our software platform for a practical application on populating a database with data of arbitrary tables used in government statistics. 
+This example demonstrates a use case of our software platform for a practical application on populating a database from arbitrary tables used in government statistics. 
 
 ## Contents
 
