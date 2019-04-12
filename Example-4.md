@@ -9,7 +9,7 @@ This example demonstrates a use case of our software platform for a practical ap
 
 ## Overview
 
-The application we considered aimed at developing software for generating conceptual models (e.g. class diagrams) from arbitrary tables presented in _Industrial Safety Inspection_ (ISI) reports. Such reports are originally presented as PDF documents. In Russia, the industrial safety inspection is regulated by the government low (FZ-116). The content and layout of ISI reports are specified by corporative standards. They describe technical diagnostics, analysis (including interpretation) of diagnostics results, calculation of durability and residual resource, etc.
+The application we considered aimed at developing software for generating conceptual models (e.g. class diagrams) from arbitrary tables presented in _Industrial Safety Inspection_ (ISI) reports. Such reports are originally presented as PDF documents. They describe technical diagnostics, analysis (including interpretation) of diagnostics results, calculation of durability and residual resource, etc. In Russia, the industrial safety inspection is regulated by the government low (FZ-116). The content and layout of ISI reports are specified by corporative standards of ISI services.
 
 We used our platform to implemented software for extracting data from tables of ISI reports produced by the Irkutsk Institute for Chemical and Petrochemical Engineering (IrkutskNIIkhimmash). The overall workflow of the application included several phases as shown in the diagram below.
 
