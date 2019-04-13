@@ -23,6 +23,8 @@ The extracted data (relational tables) enables us to generate fragments of a con
 
 > A fragment of a conceptual model that was automatically built by using tabular data extracted from an ISI report
 
+This example presents two rulesets used in the workflow. It also provides a sample of real tabular data extracted from ISI reports for testing the rulesets.
+
 ## Sample data
 
 The sample data are a result of extracting tables from an ISI report originally presented in PDF format. 
