@@ -1,1 +1,1 @@
-in progress
+<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/rule_object_model.svg" alt="CRL Rule Object Model" width="400"/></p>
