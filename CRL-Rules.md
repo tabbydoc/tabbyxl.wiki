@@ -323,7 +323,6 @@ For example, when each level in a label hierarchy augments the indents with two 
 we can recover label-label pairs as follows: 
 ```
 rule #n
-rule
   when
     cell c1: cl == 1
     cell c2: cl == 1, rt > c1.rt, indent == c1.indent + 2
