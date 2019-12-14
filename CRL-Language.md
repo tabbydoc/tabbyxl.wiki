@@ -6,12 +6,12 @@ condition    = query identifier [':' constraint {',' constraint} [',' assignment
 constraint   = <a Java boolean expr>
 assignment   = identifier ':' <a valid Java expr>
 query        = 'cell' | 'entry' | 'label' | 'category' | 'no cells' | 'no entries' | 'no labels' | 'no categories' 
-action       = merge | split | set text | set indent | set mark | new entry | new label | add label | set parent | set category | group <EOL> {action}
+action       = merge | split | set text | set indent | set tag | new entry | new label | add label | set parent | set category | group <EOL> {action}
 merge        = 'merge' identifier 'with' identifier
 split        = 'split' identifier
 set text     = 'set text' <a Java string expr> 'to' identifier
 set indent   = 'set indent' <a Java integer expr> 'to' identifier
-set mark     = 'set mark' <a Java string expr> 'to' identifier
+set tag      = 'set tag' <a Java string expr> 'to' identifier
 new entry    = 'new entry' identifier ['as' <a Java string expr>]
 new label    = 'new label' identifier ['as' <a Java string expr>]
 add label    = 'add label' identifier | (<a Java string expr> 'of' identifier | <a Java string expr>) 'to' identifier
@@ -66,7 +66,7 @@ identifier   = <a Java identifier>
 <p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/assignment_diagram.svg" alt="Assignment diagram"/></p>
 
 ### action: 
-> ( set_mark
+> ( set_tag
            | set_text
            | set_indent
            | set_value
@@ -82,9 +82,9 @@ identifier   = <a Java identifier>
            | update ) EOL
 <p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/action_diagram.svg" alt="Action diagram"/></p>
 
-### set_mark: 
-> 'set mark' java_expression 'to' Identifier
-<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/set_mark_diagram.svg" alt="Set_mark diagram"/></p>
+### set_tag: 
+> 'set tag' java_expression 'to' Identifier
+<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/set_tag_diagram.svg" alt="Set_tag diagram"/></p>
 
 ### set_text: 
 > 'set text' java_expression 'to' Identifier
