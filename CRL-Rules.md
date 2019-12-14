@@ -75,16 +75,16 @@ We address several actions to the issues of cell cleansing, that can be used as 
 ### Cell merging
 
 Two cells can be merged when they share one border.
-The action combines two adjacent cells `$cell1` and `$cell2` into the one merged cell: 
+The action combines two adjacent cells `cell1` and `cell2` into the one merged cell: 
 ```
-merge $cell1 with $cell2
+merge cell1 with cell2
 ```
-As a result, the addressee `$cell2` becomes a merged cell with new coordinates that span both cells. 
+As a result, the addressee `cell2` becomes a merged cell with new coordinates that span both cells. 
 
 ### Cell splitting
-This action allows dividing a merged cell `$cell` that spans _n_-tiles into _n_-cells.
+This action allows dividing a merged cell `cell` that spans _n_-tiles into _n_-cells.
 ```
-split $cell
+split cell
 ```
 Each of the _n_-cells completely copies content and style from the merged cell and coordinates from the corresponding tile. 
 
@@ -101,10 +101,10 @@ We can split them, using the following rule:
 ```
 rule #n
   when
-    cell $cc: cl == 1, rt == 1, blank
-    cell $c: cl > $cc.cr, rt > $cc.rb
+    cell cc: cl == 1, rt == 1, blank
+    cell c: cl > cc.cr, rt > cc.rb
   then
-    split $c
+    split c
 end
 ```
 As a result, the table (_a_) is transformed into the table (_b_).
@@ -112,33 +112,33 @@ As a result, the table (_a_) is transformed into the table (_b_).
 ### Cell content modification
 
 There are two actions modifying cell content.
-The first sets a new value `string_value` to a cell `$cell`:
+The first sets a new value `string_value` to a cell `cell`:
 ```
-set text string_value to $cell
+set text string_value to cell
 ```
 Some string processing (e.g. regular expressions and string matching algorithms) implemented as Java-methods can be involved in the action. 
 
-The second one modifies the indent value `integer_value` of a cell `$cell`:
+The second one modifies the indent value `integer_value` of a cell `cell`:
 ```
-set indent integer_value to $cell
+set indent integer_value to cell
 ```
 
 ## Role analysis
 
 This stage aims to recover entries and labels as functional data items presented in tables. 
-We also enable associating cells with user-defined marks (tags) that can assist in both role and structural analysis.
+We also enable associating cells with user-defined tags that can assist in both role and structural analysis.
 
 ### Cell annotating
 
-The action provides annotating a cell `$cell` with a tag word or phrase `string_value`:
+The action provides annotating a cell `cell` with a tag word or phrase `string_value`:
 ```
-set mark string_value to $cell
+set tag string_value to cell
 ```
 
-The assigned mark can substitute the corresponding constraints in subsequent rules.
+The assigned tag can substitute the corresponding constraints in subsequent rules.
 It allows using more laconic conditions in subsequent rules.
-The typical practice is to set a mark to all cells, which play the same role or are located in the same table functional region. 
-Thereafter, we can use these marks in subsequent rules instead of repeating constraints on cell location in the regions.
+The typical practice is to set a tag to all cells, which play the same role or are located in the same table functional region. 
+Thereafter, we can use these tags in subsequent rules instead of repeating constraints on cell location in the regions.
 
 #### Example 2
 
@@ -146,33 +146,33 @@ Looking at the pivot tables shown in the picture below,
 we can assume that each of them has an empty cell (stub head region) located in the top-left corner.
 It can be considered as a _critical cell_ (Nagy, 2012) which determines three functional regions: body, head, and stub.
 
-The rule based on the assumption adds the tag word (`body`) to each cell `$c` located in the body.
+The rule based on the assumption adds the tag word (`body`) to each cell `c` located in the body.
 ```
 rule #n1
   when
-    cell $cc: cl == 1, rt == 1, blank
-    cell $c: cl > $cc.cr, rt > $cc.rb
+    cell cc: cl == 1, rt == 1, blank
+    cell c: cl > cc.cr, rt > cc.rb
   then
-    set mark "body" to $c
+    set tag "body" to c
 end
 ```
-Similarly, we can write rules for marking the corresponding cells with the words: `head` and `stub`.
+Similarly, we can write rules for tagging the corresponding cells with the words: `head` and `stub`.
 
 ```
 rule #n2
   when
-    cell $cc: cl == 1, rt == 1, blank
-    cell $c: cl > $cc.cr, rb <= $cc.rb
+    cell cc: cl == 1, rt == 1, blank
+    cell c: cl > cc.cr, rb <= cc.rb
   then
-    set mark "head" to $c
+    set tag "head" to c
 end
 
 rule #n3
   when
-    cell $cc: cl == 1, rt == 1, blank
-    cell $c: cr <= $cc.cr, rt > $cc.rb
+    cell cc: cl == 1, rt == 1, blank
+    cell c: cr <= cc.cr, rt > cc.rb
   then
-    set mark "stub" to $c
+    set tag "stub" to c
 end
 ```
 As a result of matching these rules against the cells of the table shown in the picture below, 
@@ -181,27 +181,27 @@ As a result of matching these rules against the cells of the table shown in the 
 
 we recover the following facts:
 ```
- c1=(cl=3, rt=3, cr=3, rb=3, value="1", mark="body"),...,
-c12=(cl=6, rt=5, cr=6, rb=5, value="5", mark="body"),
-c13=(cl=3, rt=1, cr=4, rb=1, value="a", mark="head"),...,
-c18=(cl=6, rt=2, cr=6, rb=2, value="d", mark="head"),
-c19=(cl=1, rt=3, cr=1, rb=4, value="e", mark="stub"),...,
-c23=(cl=2, rt=5, cr=2, rb=5, value="g", mark="stub")
+ c1=(cl=3, rt=3, cr=3, rb=3, value="1", tag="body"),...,
+c12=(cl=6, rt=5, cr=6, rb=5, value="5", tag="body"),
+c13=(cl=3, rt=1, cr=4, rb=1, value="a", tag="head"),...,
+c18=(cl=6, rt=2, cr=6, rb=2, value="d", tag="head"),
+c19=(cl=1, rt=3, cr=1, rb=4, value="e", tag="stub"),...,
+c23=(cl=2, rt=5, cr=2, rb=5, value="g", tag="stub")
 ```
 
 ### Entry and label generating
 
-Two actions presented below generate entries and labels in a cell `$cell`, 
+Two actions presented below generate entries and labels in a cell `cell`, 
 using string expressions `entry_value` and `label_value` usually obtained as a result of string processing its textual content:
 ```
-new entry $cell as entry_value
-new label $cell as label_value
+new entry cell as entry_value
+new label cell as label_value
 ```
 
 The following short form creates an entry and a label from the cell text:
 ```
-new entry $cell
-new label $cell
+new entry cell
+new label cell
 ```
 
 #### Example 3 
@@ -214,10 +214,10 @@ to generate two labels from each cell located in the leftmost column or the topm
 ```
 rule #n
   when
-    cell $c: cl==1 || rt==1, !blank
+    cell c: cl==1 || rt==1, !blank
   then
-    new label $c as token($c, 0)
-    new label $c as token($c, 1)
+    new label c as token(c, 0)
+    new label c as token(c, 1)
 end
 ```
 In this example, we expect that the function `token` is implemented as a Java-method and imported into the rules.
@@ -240,10 +240,10 @@ the following rule creates a label from the key-part and an entry from the value
 ```
 rule #n
   when
-    cell $c: rt > 1
+    cell c: rt > 1
   then
-    new label $c as left($c, '=')
-    new entry $c as right($c, '=')
+    new label c as left(c, '=')
+    new entry c as right(c, '=')
 end
 ```
 
@@ -262,20 +262,20 @@ This stage recovers pairs of two kinds: entry-label and label-label.
 
 ### Entry-label associating
 
-The action below binds an entry `$entry` with a label `$label`: 
+The action below binds an entry `entry` with a label `label`: 
 ```
-add label $label to $entry
+add label label to entry
 ```
 
 There are two additional ways to create an entry-label pair.
-The first associates an entry `$entry` with a label specified by its value (`label_value`) from a category indicated by its name (`category_name`):
+The first associates an entry `entry` with a label specified by its value (`label_value`) from a category indicated by its name (`category_name`):
 ```
-add label label_value of category_name to $entry
+add label label_value of category_name to entry
 ```
 
-The second creates a pair between them similarly but using a defined category `$category`:
+The second creates a pair between them similarly but using a defined category `category`:
 ```
-add label label_value of $category to $entry
+add label label_value of category to entry
 ```
 In both cases, we try to find or create the label in the specified category.
 
@@ -289,9 +289,9 @@ We can recover this relationship, using the style features as follows:
 ```
 rule #n
   when
-    entry $e: cell.style.bgColor == Color.GRAY
+    entry e: cell.style.bgColor == Color.GRAY
   then
-    add label "e" of "footnotes" to $e
+    add label "e" of "footnotes" to e
 end
 ```
 
@@ -308,9 +308,9 @@ d1=(name="footnotes", labels={l1})
 ```
 
 ### Label-label associating
-This action connects two labels `$label1` as a parent and `$label2` as its child:
+This action connects two labels `label1` as a parent and `label2` as its child:
 ```
-set parent $label1 to $label2
+set parent label1 to label2
 ```
 
 #### Example 6
@@ -325,11 +325,11 @@ we can recover label-label pairs as follows:
 rule #n
 rule
   when
-    cell $c1: cl == 1
-    cell $c2: cl == 1, rt > $c1.rt, indent == $c1.indent + 2
-    no cells: cl == 1, rt > $c1.rt, rt < $c2.rt, indent == $c1.indent
+    cell c1: cl == 1
+    cell c2: cl == 1, rt > c1.rt, indent == c1.indent + 2
+    no cells: cl == 1, rt > c1.rt, rt < c2.rt, indent == c1.indent
   then
-    set parent $c1.label to $c2.label
+    set parent c1.label to c2.label
 end
 ```
 
@@ -344,14 +344,14 @@ The stage includes actions for recovering label-category pairs.
 
 ### Label categorizing
  
-The action of label categorizing consists in associating a label `$label` with a category `$category`:
+The action of label categorizing consists in associating a label `label` with a category `category`:
 ```
-set category $category to $label
+set category category to label
 ```
 
 Furthermore, a string expression `category_name` presenting the name of a category can also be used as an argument:
 ```
-set category category_name to $label
+set category category_name to label
 ```
 In the latter case, we try to find or create the category with this name.
 
@@ -370,10 +370,10 @@ The rule below creates a category from the first token (word) contained in the t
 ```
 rule #n
   when
-    cell $cc: cl == 1, rt == 1
-    label $l: cell.rt == 1
+    cell cc: cl == 1, rt == 1
+    label l: cell.rt == 1
   then
-    set category token($cc, 0) to $l
+    set category token(cc, 0) to l
 end
 ```
 
@@ -388,9 +388,9 @@ l3=(value="a3", category=d1), d1=(name="A", labels={l1, l2, l3})
 Arbitrary tables often place all labels of one category in the same row or column.
 Consequently, we can suppose that the labels belong to a category without defining its name.
 In the cases, grouping two or more labels means that they all belong to an undefined category.
-The action places two labels `$label1` and `$label2` in one group:
+The action places two labels `label1` and `label2` in one group:
 ```
-group $label1 with $label2
+group label1 with label2
 ```
 All labels of a group can be associated with only one category. 
 
@@ -405,9 +405,9 @@ The rule below arranges its stub labels (see also [Example 2](#example-2)) into 
 ```
 rule #n
   when
-    label $l1: cell.mark == "stub"
-    label} $l2: cell.mark == "stub", cell.rt == $l1.cell.rt
+    label l1: cell.tag == "stub"
+    label} l2: cell.tag == "stub", cell.rt == l1.cell.rt
   then
-    group $l1 with $l2
+    group l1 with l2
 end
 ```
