@@ -51,7 +51,7 @@ The experiment dataset includes the following files
 |`results/crl2j/results.log` | Log file with results of the program running                            |
 |`result/crl2j/rules.crl`    | CRL ruleset                                                             |
 |`result/drools-dsl`         | `Drools-DSL` option results                                             |
-|`result/drools-dsl/config/crl2.dsl`| DSL specification for CRL-to-DRL mapping                         |
+|`result/drools-dsl/config/crl.dsl`| DSL specification for CRL-to-DRL mapping                         |
 |`result/drools-dsl/config/drools-dsl.properties`| Configuration file for using `Drools Expert` rule engine|
 |`results/drools-dsl/extracted`   | 200 relational tables automatically extracted from the source  |
 |`results/drools-dsl/eval.log`    | Log file with results of the performance evaluation            |
@@ -162,7 +162,7 @@ The performance evaluation confirms the applicability of the implemented ruleset
 ¦   ¦   L-- rules.crl
 ¦   +-- drools-dsl/
 ¦   ¦   +-- config/
-¦   ¦   ¦   +-- crl2.dsl
+¦   ¦   ¦   +-- crl.dsl
 ¦   ¦   ¦   L-- drools-dsl.properties
 ¦   ¦   +-- extracted/
 ¦   ¦   +-- eval.log
@@ -239,13 +239,13 @@ See the results of the performance evaluation in the console output.
 java -jar TabbyXL-1.0.4-jar-with-dependencies.jar -input data/tables.xlsx -ruleset results/drools-dsl/rules.dslr -ignoreSuperscript true -useCellText false -debuggingMode false -output results/drools-dsl/extracted -useShortNames true -ruleEngineConfig results/drools-dsl/config/drools-dsl.properties
 ```
 
-*Note that the configuration file `results/drools-dsl/config/drools-dsl.properties` contains the reference to the DSL-specification `results/drools-dsl/config/crl2.dsl` in `DSL` attribute as shown below:*
+*Note that the configuration file `results/drools-dsl/config/drools-dsl.properties` contains the reference to the DSL-specification `results/drools-dsl/config/crl.dsl` in `DSL` attribute as shown below:*
 
 ```
 RULE_SERVICE_PROVIDER = http://drools.org/
 RULE_SERVICE_PROVIDER_IMPL = org.drools.jsr94.rules.RuleServiceProviderImpl
 SOURCE = dslr
-DSL = results/drools-dsl/config/crl2.dsl
+DSL = results/drools-dsl/config/crl.dsl
 ```
 *If you change the current directory for running the program then you should also put the correct reference to the DSL-specification in `DSL` attribute.*
 
