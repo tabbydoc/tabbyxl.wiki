@@ -51,7 +51,7 @@ Create the configuration file (drools-dsl.properties) with Drools-DSL settings a
 RULE_SERVICE_PROVIDER = http://drools.org/
 RULE_SERVICE_PROVIDER_IMPL = org.drools.jsr94.rules.RuleServiceProviderImpl
 SOURCE = dslr
-DSL = <specify the path to crl2.dsl file>
+DSL = <specify the path to crl.dsl file>
 ```
 *Note that the configuration file contains the path to the DSL-specification of CRL-dialect in `DSL` attribute.
 Make sure that this path is correct.*
