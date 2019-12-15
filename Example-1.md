@@ -39,57 +39,55 @@ Two possible implementations of this ruleset are presented below:
 
 ### in CRL
 ```
-import ru.icc.td.tabbyxl.model.*
-
 rule #1
   when
-    cell $c: $c.text.matches("NA")
+    cell c: c.text.matches("NA")
   then
-    set text "" to $c
+    set text "" to c
 end
 
 rule #2
   when
-    cell $c: ($c.cl % 2) == 0, !$c.blank
+    cell c: (c.cl % 2) == 0, !c.blank
   then
-    new entry $c
+    new entry c
 end
 
 rule #3
   when
-    cell $c: ($c.cl % 2) == 1
+    cell c: (c.cl % 2) == 1
   then
-    new label $c
+    new label c
 end
 
 rule #4
   when
-    entry $e
-    label $l: $l.cell.cr == $e.cell.cr
+    entry e
+    label l: l.cell.cr == e.cell.cr
   then
-    add label $l to $e
+    add label l to e
 end
 
 rule #5
   when
-    entry $e
-    label $l: $l.cell.rt == $e.cell.rt, $l.cell.cl == $e.cell.cl - 1
+    entry e
+    label l: l.cell.rt == e.cell.rt, l.cell.cl == e.cell.cl - 1
   then
-    add label $l to $e
+    add label l to e
 end
 
 rule #6
   when
-    label $l: $l.cell.rt == 1
+    label l: l.cell.rt == 1
   then
-    set category "A" to $l
+    set category "A" to l
 end
 
 rule #7
   when
-    label $l: $l.cell.rt > 1
+    label l: l.cell.rt > 1
   then
-    set category "B" to $l
+    set category "B" to l
 end
 ```
 
@@ -101,56 +99,56 @@ import ru.icc.td.tabbyxl.model.*
 
 rule "#1" salience -1 lock-on-active
   when
-    $c: CCell($c.text matches "NA");
+    c: CCell(c.text matches "NA");
   then
-    $c.setText("");
-    update($c);
+    c.setText("");
+    update(c);
 end
 
 rule "#2" salience -2 lock-on-active
   when
-    $c: CCell(($c.cl % 2) == 0, !$c.blank);
+    c: CCell((c.cl % 2) == 0, !c.blank);
   then
-    insert($c.newEntry());
-    update($c);
+    insert(c.newEntry());
+    update(c);
 end
 
 rule "#3" salience -2 lock-on-active
   when
-    $c: CCell(($c.cl % 2) == 1);
+    c: CCell((c.cl % 2) == 1);
   then
-    insert($c.newLabel());
-    update($c);
+    insert(c.newLabel());
+    update(c);
 end
 
 rule "#4" salience -3 no-loop true
   when
-    $e : CEntry();
-    $l: CLabel($l.cell.cr == $e.cell.cr);
+    e : CEntry();
+    l: CLabel(l.cell.cr == e.cell.cr);
   then
-    $e.addLabel($l);
+    e.addLabel(l);
 end
 
 rule "#5" salience -3 no-loop true
   when
-    $e : CEntry();
-    $l: CLabel($l.cell.rt == $e.cell.rt, $l.cell.cl == $e.cell.cl - 1);
+    e : CEntry();
+    l: CLabel(l.cell.rt == e.cell.rt, l.cell.cl == e.cell.cl - 1);
   then
-    $e.addLabel($l);
+    e.addLabel(l);
 end
 
 rule "#6" salience -4 no-loop true
   when
-    $l: CLabel($l.cell.rt == 1);
+    l: CLabel(l.cell.rt == 1);
   then
-    $l.setCategory("A");
+    l.setCategory("A");
 end
 
 rule "#7" salience -4 no-loop true
   when
-    $l: CLabel($l.cell.rt > 1);
+    l: CLabel(l.cell.rt > 1);
   then
-    $l.setCategory("B");
+    l.setCategory("B");
 end
 ```
 
