@@ -39,65 +39,63 @@ Two possible implementations of this ruleset are presented below:
 
 ### in CRL
 ```
-import ru.icc.td.tabbyxl.model.*
-
 rule #1
   when
-    cell $corner: cl == 1, rt == 1, blank
-    cell $c: cr <= $corner.cr, rt > $corner.rb, ! blank, ! marked
+    cell corner: cl == 1, rt == 1, blank
+    cell c: cr <= corner.cr, rt > corner.rb, ! blank, ! tagged
   then
-    set mark "@RowLabel" to $c
-    new label $c
+    set tag "stub" to c
+    new label c
 end
 
 rule #2
   when
-    cell $corner: cl == 1, rt == 1, blank
-    cell $c: rb <= $corner.rb, cl > $corner.cr, ! blank, ! marked
+    cell corner: cl == 1, rt == 1, blank
+    cell c: rb <= corner.rb, cl > corner.cr, ! blank, ! tagged
   then
-    set mark "@ColLabel" to $c
-    new label $c
+    set tag "head" to c
+    new label c
 end
 
 rule #3
   when
-    cell $corner: cl == 1, rt == 1, blank
-    cell $c: cl > $corner.cr, rt > $corner.rb, ! marked
+    cell corner: cl == 1, rt == 1, blank
+    cell c: cl > corner.cr, rt > corner.rb, ! tagged
   then
-    set mark "@Entry" to $c
-    new entry $c
+    set tag "body" to c
+    new entry c
 end
 
 rule #4
   when
-    cell $c1: mark == "@RowLabel"
-    cell $c2: mark == "@RowLabel", cl == $c1.cl, cr == $c1.cr
+    cell c1: tag == "stub"
+    cell c2: tag == "stub", cl == c1.cl, cr == c1.cr
   then
-    group $c1.label with $c2.label
+    group c1.label with c2.label
 end
 
 rule #5
   when
-    cell $c1: mark == "@ColLabel"
-    cell $c2: mark == "@ColLabel", rt == $c1.rt, rb == $c1.rb
+    cell c1: tag == "head"
+    cell c2: tag == "head", rt == c1.rt, rb == c1.rb
   then
-    group $c1.label with $c2.label
+    group c1.label with c2.label
 end
 
 rule #6
   when
-    cell $c1: mark == "@RowLabel"
-    cell $c2: mark == "@Entry", rt >= $c1.rt, rb <= $c1.rb
+    cell c1: tag == "stub"
+    cell c2: tag == "body", rt >= c1.rt, rb <= c1.rb
   then
-    add label $c1.label to $c2.entry
+    add label c1.label to c2.entry
 end
 
 rule #7
   when
-    cell $c1: mark == "@ColLabel"
-    cell $c2: mark == "@Entry", cl >= $c1.cl, cr <= $c1.cr
+    cell c1: tag == "head"
+    cell c2: tag == "body", cl >= c1.cl, cr <= c1.cr
   then
-    add label $c1.label to $c2.entry
+    add label c1.label to c2.entry
 end
 ```
 
@@ -109,64 +107,64 @@ import ru.icc.td.tabbyxl.model.*
 
 rule "#1" salience -1 lock-on-active
   when
-    $corner: CCell(cl == 1, rt == 1, blank);
-    $c: CCell(cr <= $corner.cr, rt > $corner.rb, ! blank, ! marked);
+    corner: CCell(cl == 1, rt == 1, blank);
+    c: CCell(cr <= corner.cr, rt > corner.rb, ! blank, ! tagged);
   then
-    $c.setMark("@RowLabel");
-    insert($c.newLabel());
-    update($c);
+    c.setTag("stub");
+    insert(c.newLabel());
+    update(c);
 end
 
 rule "#2" salience -1 lock-on-active
   when
-    $corner: CCell(cl == 1, rt == 1, blank);
-    $c: CCell(rb <= $corner.rb, cl > $corner.cr, ! blank, ! marked);
+    corner: CCell(cl == 1, rt == 1, blank);
+    c: CCell(rb <= corner.rb, cl > corner.cr, ! blank, ! tagged);
   then
-    $c.setMark("@ColLabel");
-    insert($c.newLabel());
-    update($c);
+    c.setTag("head");
+    insert(c.newLabel());
+    update(c);
 end
 
 rule "#3" salience -1 lock-on-active
   when
-    $corner: CCell(cl == 1, rt == 1, blank);
-    $c: CCell(cl > $corner.cr, rt > $corner.rb, ! marked);
+    corner: CCell(cl == 1, rt == 1, blank);
+    c: CCell(cl > corner.cr, rt > corner.rb, ! tagged);
   then
-    $c.setMark("@Entry");
-    insert($c.newEntry());
-    update($c);
+    c.setTag("body");
+    insert(c.newEntry());
+    update(c);
 end
 
 rule "#4"  salience -2 no-loop true
   when
-    $c1: CCell(mark == "@RowLabel");
-    $c2: CCell(mark == "@RowLabel", cl == $c1.cl, cr == $c1.cr);
+    c1: CCell(tag == "stub");
+    c2: CCell(tag == "stub", cl == c1.cl, cr == c1.cr);
   then
-    $c2.getLabel().group($c1.getLabel());
+    c2.getLabel().group(c1.getLabel());
 end
 
 rule "#5" salience -2 no-loop true
   when
-    $c1: CCell(mark == "@ColLabel");
-    $c2: CCell(mark == "@ColLabel", rt == $c1.rt, rb == $c1.rb);
+    c1: CCell(tag == "head");
+    c2: CCell(tag == "head", rt == c1.rt, rb == c1.rb);
   then
-     $c2.getLabel().group($c1.getLabel());
+     c2.getLabel().group(c1.getLabel());
 end
 
 rule "#6" salience -3 no-loop true
   when
-    $c1: CCell(mark == "@RowLabel");
-    $c2: CCell(mark == "@Entry", rt >= $c1.rt, rb <= $c1.rb);
+    c1: CCell(tag == "stub");
+    c2: CCell(tag == "body", rt >= c1.rt, rb <= c1.rb);
   then
-    $c2.getEntry().addLabel($c1.getLabel());
+    c2.getEntry().addLabel(c1.getLabel());
 end
 
 rule "#7" salience -3 no-loop true
   when
-    $c1: CCell(mark == "@ColLabel");
-    $c2: CCell(mark == "@Entry", cl >= $c1.cl, cr <= $c1.cr);
+    c1: CCell(tag == "head");
+    c2: CCell(tag == "body", cl >= c1.cl, cr <= c1.cr);
   then
-    $c2.getEntry().addLabel($c1.getLabel());
+    c2.getEntry().addLabel(c1.getLabel());
 end
 ```
 
