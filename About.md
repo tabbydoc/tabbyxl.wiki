@@ -23,3 +23,16 @@ They are accessible through **TOM-Access API**, an application programming inter
 * **Rule Engine** option executes a ruleset in an appropriate format with a JSR-94 compatible rule engine. The rule engine matches asserted facts (available data of the **TOM**-instance) against rules to create new facts (recovered data of the **TOM**-instance) and assert them into the working memory.
 * **CRL2J** option provides CRL, a domain-specific language designed for expressing table analysis and interpretation rules. It uses **CRL-to-Java translator** to automatically generate Java source code from CRL rules and compile it to Java bytecode. The generated Java program recovers missing data of the **TOM**-instance.
 * **Table Canonicalizer** generates a canonicalized version of the processed table from the recovered data of **TOM** logical layer.
+
+## Version
+1.1.0
+
+## Authors
+
+* Alexey O. Shigarov
+* Vasiliy V. Khristyuk
+* Andrey A. Mikhailov
+* Viacheslav V. Paramonov
+
+## License
+Apache License, Version 2.0
