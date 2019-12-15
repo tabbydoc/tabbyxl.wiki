@@ -3,7 +3,7 @@
 Use the following command to run TabbyXL:
 
 ```
-java -jar TabbyXL-1.0.4-jar-with-dependencies.jar <params>
+java -jar TabbyXL-1.1.0-jar-with-dependencies.jar <params>
 
 Params:
 -input <path>                      specify a path to an input excel workbook (*.xlsx)
@@ -87,11 +87,11 @@ Specify the path to this configuration file in `-ruleEngineConfig` param to run 
 
 *on Linux*
 ```bash
-java -cp <specify the path to jess.jar file>:TabbyXL-1.0.4-jar-with-dependencies.jar <params>
+java -cp <specify the path to jess.jar file>:TabbyXL-1.1.0-jar-with-dependencies.jar <params>
 ```
 
 *on Windows*
 ```bash
-java -cp <specify the path to jess.jar file>;TabbyXL-1.0.4-jar-with-dependencies.jar <params>
+java -cp <specify the path to jess.jar file>;TabbyXL-1.1.0-jar-with-dependencies.jar <params>
 ```
 
