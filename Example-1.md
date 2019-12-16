@@ -43,21 +43,21 @@ Two possible implementations of this ruleset are presented below:
 ```
 rule #1
   when
-    cell c: c.text.matches("NA")
+    cell c: text.matches("NA")
   then
     set text "" to c
 end
 
 rule #2
   when
-    cell c: (c.cl % 2) == 0, !blank
+    cell c: (cl % 2) == 0, !blank
   then
     new entry c
 end
 
 rule #3
   when
-    cell c: (c.cl % 2) == 1
+    cell c: (cl % 2) == 1
   then
     new label c
 end
@@ -65,7 +65,7 @@ end
 rule #4
   when
     entry e
-    label l: l.cell.cr == e.cell.cr
+    label l: cell.cr == e.cell.cr
   then
     add label l to e
 end
@@ -73,21 +73,21 @@ end
 rule #5
   when
     entry e
-    label l: l.cell.rt == e.cell.rt, l.cell.cl == e.cell.cl - 1
+    label l: cell.rt == e.cell.rt, cell.cl == e.cell.cl - 1
   then
     add label l to e
 end
 
 rule #6
   when
-    label l: l.cell.rt == 1
+    label l: cell.rt == 1
   then
     set category "A" to l
 end
 
 rule #7
   when
-    label l: l.cell.rt > 1
+    label l: cell.rt > 1
   then
     set category "B" to l
 end
