@@ -1,12 +1,12 @@
 This demonstrates the performance evaluation of table analysis and interpretation rulesets driven by the software platform. 
 As an example, we use a ruleset for transforming 200 arbitrary tables of the existing dataset into the relational form. 
-All files you need to reproduce this example of the performance evaluation are available at [Mendeley Data](https://data.mendeley.com/datasets/ydcr7mcrtp/4).
+All files you need to reproduce this example of the performance evaluation are available at [Mendeley Data](https://data.mendeley.com/datasets/ydcr7mcrtp/6).
 
 [Use this link to download the files used for this demonstration](https://data.mendeley.com/datasets/ydcr7mcrtp/5).
 
 # TabbyXL: Dataset for the Performance Evaluation of a Software Platform for Rule-Based Spreadsheet Data Extraction and Transformation
 
-This dataset is designed to evaluate `TabbyXL, version 1.0.4`, a software platform for the rule-based transformation of spreadsheet data from arbitrary to relational tables, that is freely available at [GitHub](https://github.com/tabbydoc/tabbyxl/releases/tag/v1.0.4). 
+This dataset is designed to evaluate `TabbyXL, version 1.1.0`, a software platform for the rule-based transformation of spreadsheet data from arbitrary to relational tables, that is freely available at [GitHub](https://github.com/tabbydoc/tabbyxl/releases/tag/v1.1.0). 
 
 ## Contents
 * [Data description](#data-description)
@@ -143,9 +143,9 @@ The performance evaluation confirms the applicability of the implemented ruleset
 
 *Skip this step if you read README.md from unpacked the zip archive with the dataset.*
 
-**Step 3.** Download and unpack [`tabbyxl-1.0.4.zip`](https://github.com/tabbydoc/tabbyxl/releases/tag/v1.0.4) into this directory.
+**Step 3.** Download and unpack [`tabbyxl-1.1.0.zip`](https://github.com/tabbydoc/tabbyxl/releases/tag/v1.1.0) into this directory.
 
-*Note that you can also build `TabbyXL-1.0.4-jar-with-dependencies.jar` (the required executable JAR file with dependencies) from [the source code](https://github.com/tabbydoc/tabbyxl/releases/tag/v1.0.4) ([read the instruction on building with Apache Maven](https://github.com/tabbydoc/tabbyxl/blob/master/README.md#building-with-apache-maven)).*
+*Note that you can also build `TabbyXL-1.1.0-jar-with-dependencies.jar` (the required executable JAR file with dependencies) from [the source code](https://github.com/tabbydoc/tabbyxl/releases/tag/v1.1.0) ([read the instruction on building with Apache Maven](https://github.com/tabbydoc/tabbyxl/blob/master/README.md#building-with-apache-maven)).*
 
 
 
@@ -185,7 +185,7 @@ The performance evaluation confirms the applicability of the implemented ruleset
 ¦       +-- results.log
 ¦       L-- rules.clp
 +-- README.md
-L-- TabbyXL-1.0.4-jar-with-dependencies.jar
+L-- TabbyXL-1.1.0-jar-with-dependencies.jar
 ```
 
 **Step 5.** Change to your directory that contains the unpacked data and `TabbyXL`
@@ -200,7 +200,7 @@ cd <path to your directory>
 **Step 6.1.1.** In order to obtain results, run the executable JAR with the following command:
 
 ```bash
-java -jar TabbyXL-1.0.4-jar-with-dependencies.jar -input data/tables.xlsx -ruleset results/crl2j/rules.crl -ignoreSuperscript true -useCellText false -debuggingMode false -output results/crl2j/extracted -useShortNames true
+java -jar TabbyXL-1.1.0-jar-with-dependencies.jar -input data/tables.xlsx -ruleset results/crl2j/rules.crl -ignoreSuperscript true -useCellText false -debuggingMode false -output results/crl2j/extracted -useShortNames true
 ```
 
 *Note that, with this option, you should run `java` included in JDK, not JRE. Otherwise, you get the following message:*
@@ -218,7 +218,7 @@ Exception in thread "main" java.lang.IllegalStateException
 *If you see this message, then, please, check that you run `java` included in JDK. You also can try to use `"%JAVA_HOME%/bin/java"` instead of `java` as follows.*
 
 ```bash
-"%JAVA_HOME%/bin/java" -jar TabbyXL-1.0.4-jar-with-dependencies.jar -input data/tables.xlsx -ruleset results/crl2j/rules.crl -ignoreSuperscript true -useCellText false -debuggingMode false -output results/crl2j/extracted -useShortNames true
+"%JAVA_HOME%/bin/java" -jar TabbyXL-1.1.0-jar-with-dependencies.jar -input data/tables.xlsx -ruleset results/crl2j/rules.crl -ignoreSuperscript true -useCellText false -debuggingMode false -output results/crl2j/extracted -useShortNames true
 ```
 
 See the extracted data in the output directory `results/crl2j/extracted`.
@@ -226,7 +226,7 @@ See the extracted data in the output directory `results/crl2j/extracted`.
 **Step 6.1.2.** In order to evaluate the obtained results, run the executable JAR with the following command:
 
 ```bash
-java -cp TabbyXL-1.0.4-jar-with-dependencies.jar ru.icc.td.tabbyxl.evaluation.Evaluator results/crl2j/extracted data/gt
+java -cp TabbyXL-1.1.0-jar-with-dependencies.jar ru.icc.td.tabbyxl.evaluation.Evaluator results/crl2j/extracted data/gt
 ```
 
 See the results of the performance evaluation in the console output.
@@ -236,7 +236,7 @@ See the results of the performance evaluation in the console output.
 **Step 6.2.1.** In order to obtain results, run the executable JAR with the following command:
 
 ```bash
-java -jar TabbyXL-1.0.4-jar-with-dependencies.jar -input data/tables.xlsx -ruleset results/drools-dsl/rules.dslr -ignoreSuperscript true -useCellText false -debuggingMode false -output results/drools-dsl/extracted -useShortNames true -ruleEngineConfig results/drools-dsl/config/drools-dsl.properties
+java -jar TabbyXL-1.1.0-jar-with-dependencies.jar -input data/tables.xlsx -ruleset results/drools-dsl/rules.dslr -ignoreSuperscript true -useCellText false -debuggingMode false -output results/drools-dsl/extracted -useShortNames true -ruleEngineConfig results/drools-dsl/config/drools-dsl.properties
 ```
 
 *Note that the configuration file `results/drools-dsl/config/drools-dsl.properties` contains the reference to the DSL-specification `results/drools-dsl/config/crl.dsl` in `DSL` attribute as shown below:*
@@ -254,7 +254,7 @@ See the extracted data in the output directory `results/drools-dsl/extracted`.
 **Step 6.2.2.** In order to evaluate the obtained results, run the executable JAR with the following command:
 
 ```bash
-java -cp TabbyXL-1.0.4-jar-with-dependencies.jar ru.icc.td.tabbyxl.evaluation.Evaluator results/drools-dsl/extracted data/gt
+java -cp TabbyXL-1.1.0-jar-with-dependencies.jar ru.icc.td.tabbyxl.evaluation.Evaluator results/drools-dsl/extracted data/gt
 ```
 
 See the results of the performance evaluation in the console output.
@@ -264,7 +264,7 @@ See the results of the performance evaluation in the console output.
 **Step 6.3.1.** In order to obtain results, run the executable JAR with the following command:
 
 ```bash
-java -jar TabbyXL-1.0.4-jar-with-dependencies.jar -input data/tables.xlsx -ruleset results/drools/rules.drl -ignoreSuperscript true -useCellText false -debuggingMode false -output results/drools/extracted -useShortNames true -ruleEngineConfig results/drools/config/drools.properties
+java -jar TabbyXL-1.1.0-jar-with-dependencies.jar -input data/tables.xlsx -ruleset results/drools/rules.drl -ignoreSuperscript true -useCellText false -debuggingMode false -output results/drools/extracted -useShortNames true -ruleEngineConfig results/drools/config/drools.properties
 ```
 
 See the extracted data in the output directory `results/drools/extracted`.
@@ -272,7 +272,7 @@ See the extracted data in the output directory `results/drools/extracted`.
 **Step 6.3.2.** In order to evaluate the obtained results, run the executable JAR with the following command:
 
 ```bash
-java -cp TabbyXL-1.0.4-jar-with-dependencies.jar ru.icc.td.tabbyxl.evaluation.Evaluator results/drools/extracted data/gt
+java -cp TabbyXL-1.1.0-jar-with-dependencies.jar ru.icc.td.tabbyxl.evaluation.Evaluator results/drools/extracted data/gt
 ```
 
 See the results of the performance evaluation in the console output.
@@ -284,13 +284,13 @@ See the results of the performance evaluation in the console output.
 **Step 6.4.2.** In order to obtain results, run the executable JAR with the following command on Windows:
 
 ```bash
-java -cp results/jess/config/lib/jess.jar;TabbyXL-1.0.4-jar-with-dependencies.jar ru.icc.td.tabbyxl.TabbyXL -input data/tables.xlsx -ruleset results/jess/rules.clp -ignoreSuperscript true -useCellText false -debuggingMode false -output results/jess/extracted -useShortNames true -ruleEngineConfig results/jess/config/jess.properties
+java -cp results/jess/config/lib/jess.jar;TabbyXL-1.1.0-jar-with-dependencies.jar ru.icc.td.tabbyxl.TabbyXL -input data/tables.xlsx -ruleset results/jess/rules.clp -ignoreSuperscript true -useCellText false -debuggingMode false -output results/jess/extracted -useShortNames true -ruleEngineConfig results/jess/config/jess.properties
 ```
 
 or run the executable JAR with the following command on Linux:
 
 ```bash
-java -cp results/jess/config/lib/jess.jar:TabbyXL-1.0.4-jar-with-dependencies.jar ru.icc.td.tabbyxl.TabbyXL -input data/tables.xlsx -ruleset results/jess/rules.clp -ignoreSuperscript true -useCellText false -debuggingMode false -output results/jess/extracted -useShortNames true -ruleEngineConfig results/jess/config/jess.properties
+java -cp results/jess/config/lib/jess.jar:TabbyXL-1.1.0-jar-with-dependencies.jar ru.icc.td.tabbyxl.TabbyXL -input data/tables.xlsx -ruleset results/jess/rules.clp -ignoreSuperscript true -useCellText false -debuggingMode false -output results/jess/extracted -useShortNames true -ruleEngineConfig results/jess/config/jess.properties
 ```
 
 See the extracted data in the output directory `results/jess/extracted`.
@@ -298,7 +298,7 @@ See the extracted data in the output directory `results/jess/extracted`.
 **Step 6.4.3.** In order to evaluate the obtained results, run the executable JAR with the following command:
 
 ```bash
-java -cp TabbyXL-1.0.4-jar-with-dependencies.jar ru.icc.td.tabbyxl.evaluation.Evaluator results/jess/extracted data/gt
+java -cp TabbyXL-1.1.0-jar-with-dependencies.jar ru.icc.td.tabbyxl.evaluation.Evaluator results/jess/extracted data/gt
 ```
 
 See the results of the performance evaluation in the console output.
