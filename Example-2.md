@@ -42,7 +42,7 @@ Two possible implementations of this ruleset are presented below:
 rule #1
   when
     cell corner: cl == 1, rt == 1, blank
-    cell c: cr <= corner.cr, rt > corner.rb, ! blank, ! tagged
+    cell c: cr <= corner.cr, rt > corner.rb, !blank, !tagged
   then
     set tag "stub" to c
     new label c
@@ -51,7 +51,7 @@ end
 rule #2
   when
     cell corner: cl == 1, rt == 1, blank
-    cell c: rb <= corner.rb, cl > corner.cr, ! blank, ! tagged
+    cell c: rb <= corner.rb, cl > corner.cr, !blank, !tagged
   then
     set tag "head" to c
     new label c
@@ -60,7 +60,7 @@ end
 rule #3
   when
     cell corner: cl == 1, rt == 1, blank
-    cell c: cl > corner.cr, rt > corner.rb, ! tagged
+    cell c: cl > corner.cr, rt > corner.rb, !tagged
   then
     set tag "body" to c
     new entry c
@@ -108,7 +108,7 @@ import ru.icc.td.tabbyxl.model.*
 rule "#1" salience -1 lock-on-active
   when
     corner: CCell(cl == 1, rt == 1, blank);
-    c: CCell(cr <= corner.cr, rt > corner.rb, ! blank, ! tagged);
+    c: CCell(cr <= corner.cr, rt > corner.rb, !blank, !tagged);
   then
     c.setTag("stub");
     insert(c.newLabel());
@@ -118,7 +118,7 @@ end
 rule "#2" salience -1 lock-on-active
   when
     corner: CCell(cl == 1, rt == 1, blank);
-    c: CCell(rb <= corner.rb, cl > corner.cr, ! blank, ! tagged);
+    c: CCell(rb <= corner.rb, cl > corner.cr, !blank, !tagged);
   then
     c.setTag("head");
     insert(c.newLabel());
@@ -128,7 +128,7 @@ end
 rule "#3" salience -1 lock-on-active
   when
     corner: CCell(cl == 1, rt == 1, blank);
-    c: CCell(cl > corner.cr, rt > corner.rb, ! tagged);
+    c: CCell(cl > corner.cr, rt > corner.rb, !tagged);
   then
     c.setTag("body");
     insert(c.newEntry());
