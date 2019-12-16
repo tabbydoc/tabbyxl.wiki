@@ -2,9 +2,9 @@ CRL is a domain-specific language designed to express table analysis and interpr
 Its simplified grammar in Extended Backus-Naur form (W3C's notation) is demonstrated below.
 ```
 crl          ::= importing* rule*
-importing    ::= 'import static' JavaIdentifier ( '.' JavaIdentifier )* '.*'? ';'? EOL
+importing    ::= 'import static' JavaIdentifier ('.' JavaIdentifier)* '.*'? ';'? EOL
 rule         ::= 'rule #' JavaIntegerLiteral EOL 'when' EOL condition* 'then' EOL action* 'end' EOL?
-condition    ::= 'no'? query JavaIdentifier? ( ':' ( constraint ( ',' constraint )* ( ',' assignment )? | assignment ) )? EOL
+condition    ::= 'no'? query JavaIdentifier? (':' (constraint (',' constraint)* (',' assignment)? | assignment))? EOL
 query        ::= 'cell' | 'cells' | 'label' | 'labels' | 'entry' | 'entries' | 'category' | 'categories'
 constraint   ::= JavaBooleanExpression
 assignment   ::= JavaIdentifier ':' JavaStringExpression
@@ -14,9 +14,9 @@ split        ::= 'split' operand EOL
 set_text     ::= 'set text' operand 'to' operand EOL
 set_indent   ::= 'set indent' operand 'to' operand EOL
 set_tag      ::= 'set tag' operand 'to' operand EOL
-new_entry    ::= 'new entry' operand ( 'as' operand )? EOL
-new_label    ::= 'new label' operand ( 'as' operand )? EOL
-add_label    ::= 'add label' operand ( 'of' operand )? 'to' operand EOL
+new_entry    ::= 'new entry' operand ('as' operand)? EOL
+new_label    ::= 'new label' operand ('as' operand)? EOL
+add_label    ::= 'add label' operand ('of' operand)? 'to' operand EOL
 set_parent   ::= 'set parent' operand 'to' operand EOL
 set_category ::= 'set category' operand 'to' operand EOL
 group        ::= 'group' operand 'with' operand EOL
