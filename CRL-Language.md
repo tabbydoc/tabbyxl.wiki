@@ -1,24 +1,26 @@
 CRL is a domain-specific language designed to express table analysis and interpretation rules (see [CRL rules](crl-rules)).
 Its grammar in Extended Backus-Naur form is demonstrated below.
 ```
-rule         = 'rule' <a Java integer literal> 'when' condition 'then' action 'end' <EOL> {rule} <EOF>
-condition    = query identifier [':' constraint {',' constraint} [',' assignment {',' assignment}]] <EOL> {condition}
-constraint   = <a Java boolean expr>
-assignment   = identifier ':' <a valid Java expr>
-query        = 'cell' | 'entry' | 'label' | 'category' | 'no cells' | 'no entries' | 'no labels' | 'no categories' 
-action       = merge | split | set text | set indent | set tag | new entry | new label | add label | set parent | set category | group <EOL> {action}
-merge        = 'merge' identifier 'with' identifier
-split        = 'split' identifier
-set text     = 'set text' <a Java string expr> 'to' identifier
-set indent   = 'set indent' <a Java integer expr> 'to' identifier
-set tag      = 'set tag' <a Java string expr> 'to' identifier
-new entry    = 'new entry' identifier ['as' <a Java string expr>]
-new label    = 'new label' identifier ['as' <a Java string expr>]
-add label    = 'add label' identifier | (<a Java string expr> 'of' identifier | <a Java string expr>) 'to' identifier
-set parent   = 'set parent' identifier 'to' identifier
-set category = 'set category' identifier | <a Java string expr> 'to' identifier
-group        = 'group' identifier 'with' identifier
-identifier   = <a Java identifier>
+crl          ::= importing* rule*
+importing    ::= 'import static' JavaIdentifier ( '.' JavaIdentifier )* '.*'? ';'? EOL
+rule         ::= 'rule #' JavaIntegerLiteral EOL 'when' EOL condition* 'then' EOL action* 'end' EOL?
+condition    ::= 'no'? query JavaIdentifier? ( ':' ( constraint ( ',' constraint )* ( ',' assignment )? | assignment ) )? EOL
+query        ::= 'cell' | 'cells' | 'label' | 'labels' | 'entry' | 'entries' | 'category' | 'categories'
+constraint   ::= JavaBooleanExpression
+assignment   ::= JavaIdentifier ':' JavaStringExpression
+action       ::= merge | split | set text | set indent | set tag | new entry | new label | add label | set parent | set category | group
+merge        ::= 'merge' operand 'with' operand EOL
+split        ::= 'split' operand EOL
+set_text     ::= 'set text' operand 'to' operand EOL
+set_indent   ::= 'set indent' operand 'to' operand EOL
+set_tag      ::= 'set tag' operand 'to' operand EOL
+new_entry    ::= 'new entry' operand ( 'as' operand )? EOL
+new_label    ::= 'new label' operand ( 'as' operand )? EOL
+add_label    ::= 'add label' operand ( 'of' operand )? 'to' operand EOL
+set_parent   ::= 'set parent' operand 'to' operand EOL
+set_category ::= 'set category' operand 'to' operand EOL
+group        ::= 'group' operand 'with' operand EOL
+operand      ::= JavaExpression
 ```
 
 * [ANTLR Grammar of CRL](../blob/master/src/main/resources/CRL.g)
