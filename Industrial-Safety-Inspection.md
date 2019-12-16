@@ -183,9 +183,9 @@ end
 
 **Step 2.** Download and unpack [zip archive](https://github.com/tabbydoc/examples/blob/master/tabbyxl/example4.zip) that contains the data files of this example into your directory.
 
-**Step 3.** Download and unpack [`tabbyxl-1.0.4.zip`](https://github.com/tabbydoc/tabbyxl/releases/tag/v1.0.4) into this directory.
+**Step 3.** Download and unpack [`tabbyxl-1.1.0.zip`](https://github.com/tabbydoc/tabbyxl/releases/tag/v1.1.0) into this directory.
 
-*Note that you can also build `TabbyXL-1.0.4-jar-with-dependencies.jar` (the required executable JAR file with dependencies) from [the source code](https://github.com/tabbydoc/tabbyxl/releases/tag/v1.0.4) ([read the instruction on building with Apache Maven](https://github.com/tabbydoc/tabbyxl/blob/master/README.md#building-with-apache-maven)).*
+*Note that you can also build `TabbyXL-1.1.0-jar-with-dependencies.jar` (the required executable JAR file with dependencies) from [the source code](https://github.com/tabbydoc/tabbyxl/releases/tag/v1.1.0) ([read the instruction on building with Apache Maven](https://github.com/tabbydoc/tabbyxl/blob/master/README.md#building-with-apache-maven)).*
 
 **Step 4.** As a result, you will get the following structure of your directory:
 ```
@@ -203,7 +203,7 @@ end
 ¦       +-- crl2j/
 ¦           +-- extracted/ 
 ¦           L-- rules.crl
-L-- TabbyXL-1.0.4-jar-with-dependencies.jar
+L-- TabbyXL-1.1.0-jar-with-dependencies.jar
 ```
 
 **Step 5.** Change to your directory that contains the unpacked data and `TabbyXL`
@@ -219,12 +219,12 @@ cd <path to your directory>
 
 **for the Form 1**
 ```bash
-java -jar TabbyXL-1.0.4-jar-with-dependencies.jar -input form1/data/tables.xlsx -ruleset form1/results/crl2j/rules.crl -output form1/results/crl2j/extracted -useShortNames true
+java -jar TabbyXL-1.1.0-jar-with-dependencies.jar -input form1/data/tables.xlsx -ruleset form1/results/crl2j/rules.crl -output form1/results/crl2j/extracted -useShortNames true
 ```
 
 **for the Form 2**
 ```bash
-java -jar TabbyXL-1.0.4-jar-with-dependencies.jar -input form2/data/tables.xlsx -ruleset form2/results/crl2j/rules.crl -output form2/results/crl2j/extracted -useShortNames true
+java -jar TabbyXL-1.1.0-jar-with-dependencies.jar -input form2/data/tables.xlsx -ruleset form2/results/crl2j/rules.crl -output form2/results/crl2j/extracted -useShortNames true
 ```
 
 *Note that, with this option, you should run `java` included in JDK, not JRE.
