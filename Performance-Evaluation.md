@@ -2,8 +2,6 @@ This demonstrates the performance evaluation of table analysis and interpretatio
 As an example, we use a ruleset for transforming 200 arbitrary tables of the existing dataset into the relational form. 
 All files you need to reproduce this example of the performance evaluation are available at Mendeley Data ([Download](https://data.mendeley.com/datasets/ydcr7mcrtp/6)).
 
-> Shigarov, Alexey; Khristyuk, Vasiliy (2019), “TabbyXL: Dataset for the Performance Evaluation of a Software Platform for Rule-Based Spreadsheet Data Extraction and Transformation”, Mendeley Data, v6, http://dx.doi.org/10.17632/ydcr7mcrtp.6
-
 # TabbyXL: Dataset for the Performance Evaluation of a Software Platform for Rule-Based Spreadsheet Data Extraction and Transformation
 
 This dataset is designed to evaluate `TabbyXL, version 1.1.0`, a software platform for the rule-based transformation of spreadsheet data from arbitrary to relational tables, that is freely available at [GitHub](https://github.com/tabbydoc/tabbyxl/releases/tag/v1.1.0). 
@@ -352,6 +350,7 @@ List of tables processed with errors:
 If you see the same output with all three options then it means that this experiment has been successfully reproduced.
 
 ## References
+* Shigarov, Alexey; Khristyuk, Vasiliy (2019), “TabbyXL: Dataset for the Performance Evaluation of a Software Platform for Rule-Based Spreadsheet Data Extraction and Transformation”, Mendeley Data, v6, [doi:10.17632/ydcr7mcrtp.6](http://dx.doi.org/10.17632/ydcr7mcrtp.6)
 * Nagy G. TANGO-DocLab web tables from international statistical sites, (Troy_200), 1, ID: Troy_200_1. [http://tc11.cvc.uab.es/datasets/Troy_200_1](http://tc11.cvc.uab.es/datasets/Troy_200_1)
 * Embley D., Krishnamoorthy M., Nagy G., & Seth S. (2016). Converting heterogeneous statistical tables on the web to searchable databases. Int. J. on Document Analysis and Recognition, 19(2), 119-138. [https://doi.org/10.1007/s10032-016-0259-1](https://doi.org/10.1007/s10032-016-0259-1)
 * Shigarov A. & Mikhailov A. (2017) Rule-Based Spreadsheet Data Transformation from Arbitrary to Relational Tables. Information Systems. Vol. 71, pp. 123-136. [https://doi.org/10.1016/j.is.2017.08.004](https://doi.org/10.1016/j.is.2017.08.004)
