@@ -1,4 +1,7 @@
 CRL is a domain-specific language designed to express table analysis and interpretation rules (see [CRL rules](crl-rules)).
+
+## EBNF
+
 Its simplified grammar in Extended Backus-Naur form (W3C's notation) is demonstrated below.
 ```
 crl          ::= importing* rule*
@@ -23,7 +26,7 @@ group        ::= 'group' operand 'with' operand EOL
 operand      ::= java_expression
 ```
 
-# Syntax diagrams
+## Railroad diagrams
 ### crl
 > crl ::= importing* rule*
 <p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/crl_diagrams/crl.svg" alt="crl ::= importing* rule*"/></p>
