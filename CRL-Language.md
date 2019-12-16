@@ -27,34 +27,23 @@ operand      ::= java_expression
 ## Railroad diagrams
 ### crl
 > crl ::= importing* rule*
-<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/crl_diagrams/crl.svg" alt="crl ::= importing* rule*"/></p>
+<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/crl_diagrams/crl.svg" alt="crl diagram"/></p>
 
 ### importing
 > 'import static' java_identifier ('.' java_identifier)* '.*'? ';'? EOL
-<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/crl_diagrams/importing.svg" alt="importing ::= 'import static' java_identifier ('.' java_identifier)* '.*'? ';'? EOL" /></p>
+<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/crl_diagrams/importing.svg" alt="importing diagram" /></p>
 
-### crl_rule:
-> 'rule #' Int_literal EOL 'when' EOL condition+ 'then' EOL action+ 'end' EOL?
-<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/crl_rule_diagram.svg" alt="CRL_rule diagram"/></p>
+### rule
+> 'rule #' java_integer_literal EOL 'when' EOL condition* 'then' EOL action* 'end' EOL?
+<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/crl_diagrams/rule.svg" alt="rule diagram"/></p>
 
-### condition:
-> for_all | not_exists
-<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/condition_diagram.svg" alt="Condition diagram"/></p>
+### condition
+> 'no'? query java_identifier? (':' (constraint (',' constraint)* (',' assignment)? | assignment))? EOL
+<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/crl_diagrams/condition.svg" alt="condition diagram"/></p>
 
-### for_all
-> query Identifier ( ':' constraint ( ',' constraint )* ( ',' assignment )* )? EOL
-<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/for_all_diagram.svg" alt="For_all diagram"/></p>
-
-### not_exists: 
-> 'no' query ( ':' constraint ( ',' constraint )* )? EOL
-<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/not_exists_diagram.svg" alt="Not_exists diagram"/></p>
-
-### query: 
-> 'cell'
-           | 'entry'
-           | 'label'
-           | 'category'
-<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/query_diagram.svg" alt="Query diagram"/></p>
+### query 
+> 'cell' | 'cells' | 'label' | 'labels' | 'entry' | 'entries' | 'category' | 'categories'
+<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/crl_diagrams/query.svg" alt="query diagram"/></p>
 
 ### constraint: 
 > <java_boolean_expression>
