@@ -26,7 +26,7 @@ operand      ::= java_expression
 
 ## Railroad diagrams
 ### crl
-> crl ::= importing* rule*
+> importing* rule*
 <p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/crl_diagrams/crl.svg" alt="crl diagram"/></p>
 
 ### importing
@@ -45,30 +45,17 @@ operand      ::= java_expression
 > 'cell' | 'cells' | 'label' | 'labels' | 'entry' | 'entries' | 'category' | 'categories'
 <p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/crl_diagrams/query.svg" alt="query diagram"/></p>
 
-### constraint: 
-> <java_boolean_expression>
-<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/constraint_diagram.svg" alt="Constraint diagram"/></p>
+### constraint 
+> java_boolean_expression
+<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/crl_diagrams/constraint.svg" alt="constraint diagram"/></p>
 
-### assignment: 
-> Identifier ':' <java_expression>
-<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/assignment_diagram.svg" alt="Assignment diagram"/></p>
+### assignment 
+> java_identifier ':' java_string_expression
+<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/crl_diagrams/assignment.svg" alt="assignment diagram"/></p>
 
-### action: 
-> ( set_tag
-           | set_text
-           | set_indent
-           | set_value
-           | split
-           | merge
-           | new_label
-           | add_label
-           | set_category
-           | set_parent
-           | new_entry
-           | group
-           | c_print
-           | update ) EOL
-<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/action_diagram.svg" alt="Action diagram"/></p>
+### action 
+> merge | split | set_text | set_indent | set_tag | new_entry | new_label | add_label | set_parent | set_category | group
+<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/crl_diagrams/action.svg" alt="action diagram"/></p>
 
 ### set_tag: 
 > 'set tag' java_expression 'to' Identifier
