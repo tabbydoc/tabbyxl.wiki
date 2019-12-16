@@ -1,5 +1,5 @@
 CRL is a domain-specific language designed to express table analysis and interpretation rules (see [CRL rules](crl-rules)).
-Its grammar in Extended Backus-Naur form is demonstrated below.
+Its simplified grammar in Extended Backus-Naur form (W3C's notation) is demonstrated below.
 ```
 crl          ::= importing* rule*
 importing    ::= 'import static' JavaIdentifier ( '.' JavaIdentifier )* '.*'? ';'? EOL
