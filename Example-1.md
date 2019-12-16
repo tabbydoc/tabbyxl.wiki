@@ -38,6 +38,8 @@ Two possible implementations of this ruleset are presented below:
 * [DRL](#drl) for running with [Drools](#with-drools) option
 
 ### in CRL
+*[Download the ruleset](https://github.com/tabbydoc/examples/blob/master/tabbyxl/example1/results/crl2j/rules.crl)*
+
 ```
 rule #1
   when
@@ -91,9 +93,9 @@ rule #7
 end
 ```
 
-*[Download the rules](https://github.com/tabbydoc/examples/blob/master/tabbyxl/example1/results/crl2j/rules.crl)*
-
 ### in DRL
+*[Download the ruleset](https://github.com/tabbydoc/examples/blob/master/tabbyxl/example1/results/drools/rules.drl)*
+
 ```
 import ru.icc.td.tabbyxl.model.*
 
@@ -151,8 +153,6 @@ rule "#7" salience -4 no-loop true
     l.setCategory("B");
 end
 ```
-
-*[Download the rules](https://github.com/tabbydoc/examples/blob/master/tabbyxl/example1/results/drools/rules.drl)*
 
 ## Steps to reproduce
 
