@@ -2,6 +2,8 @@ This demonstrates the performance evaluation of table analysis and interpretatio
 As an example, we use a ruleset for transforming 200 arbitrary tables of the existing dataset into the relational form. 
 All files you need to reproduce this example of the performance evaluation are available at Mendeley Data ([Download](https://data.mendeley.com/datasets/ydcr7mcrtp/6)).
 
+> Shigarov, Alexey; Khristyuk, Vasiliy (2019), “TabbyXL: Dataset for the Performance Evaluation of a Software Platform for Rule-Based Spreadsheet Data Extraction and Transformation”, Mendeley Data, v6, http://dx.doi.org/10.17632/ydcr7mcrtp.6
+
 # TabbyXL: Dataset for the Performance Evaluation of a Software Platform for Rule-Based Spreadsheet Data Extraction and Transformation
 
 This dataset is designed to evaluate `TabbyXL, version 1.1.0`, a software platform for the rule-based transformation of spreadsheet data from arbitrary to relational tables, that is freely available at [GitHub](https://github.com/tabbydoc/tabbyxl/releases/tag/v1.1.0). 
