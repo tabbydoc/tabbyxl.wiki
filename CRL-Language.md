@@ -23,18 +23,14 @@ group        ::= 'group' operand 'with' operand EOL
 operand      ::= java_expression
 ```
 
-* [ANTLR Grammar of CRL](../blob/master/src/main/resources/CRL.g)
-* [DSL specification of CRL-dialect for Drools](../blob/master/src/main/resources/crl.dsl)
-***
-
 # Syntax diagrams
-### crl: 
-> import_stmt* crl_rule+
-<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/crl_diagram.svg" alt="CRL diagram"/></p>
+### crl
+> crl ::= importing* rule*
+<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/crl_diagrams/crl.svg" alt="crl ::= importing* rule*"/></p>
 
-### import_stmt:
-> 'import' import_item ';' EOL
-<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/import_stmt_diagram.svg" alt="Import_statement diagram" /></p>
+### importing
+> 'import static' java_identifier ('.' java_identifier)* '.*'? ';'? EOL
+<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/crl_diagrams/importing.svg" alt="importing ::= 'import static' java_identifier ('.' java_identifier)* '.*'? ';'? EOL" /></p>
 
 ### crl_rule:
 > 'rule #' Int_literal EOL 'when' EOL condition+ 'then' EOL action+ 'end' EOL?
@@ -92,7 +88,6 @@ operand      ::= java_expression
 > 'set text' java_expression 'to' Identifier
 <p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/set_text_diagram.svg" alt="Set_text diagram"/></p>
 
-
 ### set_indent: 
 > 'set indent' Int_literal 'to' Identifier
 <p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/set_indent_diagram.svg" alt="Set_indent diagram"/></p>
@@ -137,30 +132,6 @@ operand      ::= java_expression
 > 'update' advanced_identifier
 <p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/update_diagram.svg" alt="Update diagram"/></p>
 
-### print: 
-> ( 'print' | 'printf' ) <java_expression>
-<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/c_print_diagram.svg" alt="Print diagram"/></p>
-
-### Identifier: 
-> ( '$' | '_' | LETTER )( '$' | '_' | LETTER | DIGIT )+
-<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/Identifier_diagram.svg" alt="Identifier diagram"/></p>
-
-### advanced_identifier: 
-> Identifier ( '.' query index? )?
-<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/advanced_identifier_diagram.svg" alt="Advanced_identifier diagram"/></p>
-
-### index: 
-> '[' Int_literal ']'
-<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/index_diagram.svg" alt="Index diagram"/></p>
-
-### Int_literal: 
-> DIGIT+
-<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/int_literal_diagram.svg" alt="Int_literal diagram"/></p>
-
-### DIGIT: 
-> [0-9]
-<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/DIGIT_diagram.svg" alt="DIGIT diagram"/></p>
-
-### LETTER: 
-> [A-Za-z]
-<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/LETTER_diagram.svg" alt="LETTER diagram"/></p>
+## Resources
+* [ANTLR Grammar of CRL](../blob/master/src/main/resources/CRL.g)
+* [DSL specification of CRL-dialect for Drools](../blob/master/src/main/resources/crl.dsl)
