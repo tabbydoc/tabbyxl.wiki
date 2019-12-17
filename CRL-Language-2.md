@@ -5,7 +5,7 @@ CRL's simplified grammar in the Extended Backus-Naur form (W3C's notation) is de
 ```
 ruleset      ::= import* rule*
 import       ::= 'import static' identifier ('.*')? EOL
-rule         ::= 'rule #' java_int_literal EOL 'when' EOL condition* 'then' EOL action* 'end' EOL?
+rule         ::= 'rule #' id EOL 'when' EOL condition* 'then' EOL action* 'end' EOL?
 condition    ::= query_type identifier? (':' (constraint (',' constraint)* (',' assignment)? | assignment))? EOL
 query_type   ::= 'cell' | 'entry' | 'label' | 'category' | 'no cells' | 'no entries' | 'no labels' | 'no categories'
 assignment   ::= identifier ':' expression
@@ -25,32 +25,34 @@ group        ::= 'group' identifier 'with' identifier EOL
 
 where
 * `identifier` is a Java simple name (a single identifier) or Java qualified name (a sequence of identifiers separated by '.')
-* `int_literal` is a Java integer literal
+* `id` is a Java integer literal
 * `constraint` is a Java Boolean expression
 * `expression` is a Java expression
 
 ## Ruleset
 <p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/crl_diagrams/ruleset.svg" alt="Railroad diagram"/></p>
-
 ```
 ruleset ::= import* rule*
 ```
 
-The ruleset can contain imports and rules. 
+_Ruleset_ can contain imports and rules. 
 
-### Import
-
-> import ::= 'import static' identifier ('.' identifier)* '.*'? ';'? EOL
+## Import
 <p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/crl_diagrams/import.svg" alt="Railroad diagram" /></p>
+```
+import ::= 'import static' identifier ('.*')? EOL
+```
 
-The import is just Java static import statement. If necessary Java static methods and constants should be imported to be accessible in rules.
+_Import_ is just Java static import statement. If necessary Java static methods and constants should be imported to be accessible in rules.
 
-### Rule
+## Rule
 
-> rule ::= 'rule #' number EOL 'when' EOL condition* 'then' EOL action* 'end' EOL?
 <p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/crl_diagrams/rule.svg" alt="Railroad diagram"/></p>
+```
+rule ::= 'rule #' id EOL 'when' EOL condition* 'then' EOL action* 'end' EOL?
+```
 
-The rule maps explicit features (layout, style, and text of cells) of an arbitrary table into its implicit semantic data items (entries, labels, and categories). Each rule is expressed as a production in the form presented below
+_Rule_ typically maps explicit features (layout, style, and text of cells) of an arbitrary table into its implicit semantic data items (entries, labels, and categories). Each rule is expressed as a production in the form presented below
 ```
 rule #number
   when 
@@ -65,12 +67,14 @@ end
 ```
 
 `#number`, a number that follows the keyword `rule`, determines the order of executing this rule. 
-The left-hand side (`when`) of a rule consists of one or more [_conditions_](#conditions) that enable to query available facts which are cells, entries, labels, and categories of a table.
-Each of the conditions listed in the left-hand side of a rule has to be true to execute its right-hand side (`then`) that contains [_actions_](#actions) to modify the existed or to generate new facts about the table.
+The left-hand side (`when`) of a rule consists of one or more [_conditions_](#Condition) that enable to query available facts which are cells, entries, labels, and categories of a table.
+Each of the conditions listed in the left-hand side of a rule has to be true to execute its right-hand side (`then`) that contains [_actions_](#Action) to modify the existed or to generate new facts about the table.
 
 ### Condition
-> condition ::= query_type identifier? (':' (constraint (',' constraint)* (',' assignment)? | assignment))? EOL
 <p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/crl_diagrams/condition.svg" alt="Railroad diagram"/></p>
+```
+condition ::= query_type identifier? (':' (constraint (',' constraint)* (',' assignment)? | assignment))? EOL
+```
 
 > query_type ::= 'cell' | 'entry' | 'label' | 'category' | 'no cells' | 'no entries' | 'no labels' | 'no categories'
 <p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/crl_diagrams/query_type.svg" alt="Railroad diagram"/></p>
