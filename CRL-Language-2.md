@@ -122,11 +122,11 @@ The first part of these conditions is a keyword for satisfying a type of fact. T
 query_type ::= 'cell' | 'entry' | 'label' | 'category' | 'no cells' | 'no entries' | 'no labels' | 'no categories'
 ```
 
-All queried facts in one condition belong to one of the following types: 
+All queried facts in one condition belong to one of the following types of the [table object model](table-object-model)): 
 * `cell` ([`CCell`](../blob/master/src/main/java/ru/icc/td/tabbyxl/model/CCell.java)), 
 * `entry` ([`CEntry`](../blob/master/src/main/java/ru/icc/td/tabbyxl/model/CEntry.java)), 
 * `label` ([`CLabel`](../blob/master/src/main/java/ru/icc/td/tabbyxl/model/CLabel.java)), 
-* `category` ([`CCategory`](../blob/master/src/main/java/ru/icc/td/tabbyxl/model/CCategory.java)) (see the [table object model](table-object-model)). 
+* `category` ([`CCategory`](../blob/master/src/main/java/ru/icc/td/tabbyxl/model/CCategory.java)). 
 
 ### Assignment 
 
