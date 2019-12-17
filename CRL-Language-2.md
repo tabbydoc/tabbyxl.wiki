@@ -179,7 +179,7 @@ action ::= merge | split | set_text | set_indent |
 ```
 
 _Action_ modifies the existed facts or creates new ones about the table. 
-They can be divided into four groups by their functions: cell cleansing, role analysis, structural analysis, and interpretation.
+They can be divided into four groups by their functions: _cell cleansing_, _role analysis_, _structural analysis_, and _interpretation_.
 
 ## Cell cleansing
 Hand-coded tables often have an inaccurate layout (e.g. improperly split or merged cells) and messy text content (e.g. typos, homoglyphs, extra spaces, or errors in indents).
