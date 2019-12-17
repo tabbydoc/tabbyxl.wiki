@@ -46,7 +46,6 @@ import ::= 'import static' identifier ('.*')? EOL
 _Import_ is just Java static import statement. If necessary Java static methods and constants should be imported to be accessible in rules.
 
 ## Rule
-
 <p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/crl_diagrams/rule.svg" alt="Railroad diagram"/></p>
 ```
 rule ::= 'rule #' id EOL 'when' EOL condition* 'then' EOL action* 'end' EOL?
@@ -73,18 +72,21 @@ Each of the conditions placed in the left-hand side of a rule has to be true to 
 ## Condition
 <p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/crl_diagrams/condition.svg" alt="Railroad diagram"/>
 </p>
+
 ```
 condition  ::= query_type identifier? (':' (constraint (',' constraint)* (',' assignment)? | assignment))? EOL
 ```
 
 ### Query Type
 <p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/crl_diagrams/query_type.svg" alt="Railroad diagram"/></p>
+
 ```
 query_type ::= 'cell' | 'entry' | 'label' | 'category' | 'no cells' | 'no entries' | 'no labels' | 'no categories'
 ```
 
 ### Assignment 
 <p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/crl_diagrams/assignment.svg" alt="Railroad diagram"/></p>
+
 ```
 assignment ::= identifier ':' expression
 ```
