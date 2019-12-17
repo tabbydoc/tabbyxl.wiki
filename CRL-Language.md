@@ -467,7 +467,7 @@ When the label could not be found it is created and associated with the specifie
 
 The table shown in the picture below depicts the use of a cell background color ([`Color.GRAY`](https://docs.oracle.com/javase/7/docs/api/java/awt/Color.html) in the cell `B2`) as a reference to the footnote (`e`).
 
-<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/sample_struct1.svg" alt="Sample Table" width="250px"/></p>
+<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/sample_struct1.svg" alt="Sample Table" width="175px"/></p>
 
 We can recover this relationship, using the style features as follows:
 
@@ -513,7 +513,7 @@ A header located in the stub (leftmost column) often begins with an indent prese
 Usually, the indents denote hierarchical label-label pairs.
 For example, when each level in a label hierarchy augments the indents with two additional dots as shown in the picture below,
 
-<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/sample_struct2.svg" alt="Sample Table" width="125px"/></p>
+<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/sample_struct2.svg" alt="Sample Table" width="175px"/></p>
  
 we can recover label-label pairs as follows: 
 
@@ -564,7 +564,7 @@ In the latter case, an attempt to find or create the category with this name is 
 Some tables contain category names among their headings.
 The stub head of the table shown in the picture below contains two category names: `A` is for the category of the column labels (`a1`, `a2`, and `a3`) and `B` is for the category of the row labels (`b1` and `b2`).
 
-<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/sample_interpret1.svg" alt="Sample Table" width="250px"/></p>
+<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/sample_interpret1.svg" alt="Sample Table" width="175px"/></p>
 
 The names can be used to create corresponding categories and to categorize labels.
 In the case of tables similar to this one, 
