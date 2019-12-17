@@ -24,7 +24,7 @@ group        ::= 'group' identifier 'with' identifier
 ```
 
 where
-* `identifier` is a Java simple identifier (single name) or Java qualified identifier (sequence of names separated by '.')
+* `identifier` is a Java simple name (a single identifier) or Java qualified name (a sequence of identifiers separated by '.')
 * `int_literal` is a Java integer literal
 * `constraint` is a Java Boolean expression
 * `expression` is a Java expression
