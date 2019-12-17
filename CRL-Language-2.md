@@ -1,8 +1,32 @@
 CRL is our domain-specific language (DSL) designed to express simple rules for table analysis and interpretation.
 
+# Contents
+* [EBNF](#ebnf)
+* [Ruleset](#ruleset)
+    * [Import](#import)
+    * [Rule](#rule)
+* [Condition](#condition)
+    * [Query type](#query-type)
+    * [Assignment](#assignment)
+* [Action](#action)
+    * [Cell cleansing](#cell-cleansing)
+        * [Cell merging](#cell-merging)
+        * [Cell splitting](#cell-splitting)
+        * [Cell content modification](#cell-content-modification)
+    * [Role analysis](#role-analysis)
+        * [Cell annotating](#cell-annotating)
+        * [Entry and label generating](#entry-and-label-generating)
+    * [Structural analysis](#structural-analysis)
+        * [Entry-label associating](#entry-label-associating)
+        * [Label-label associating](#label-label-associating)
+    * [Interpretation](#interpretation)
+        * [Label categorizing](#label-categorizing)
+        * [Label grouping](#label-grouping)
+* [Implementation](#implementation)
+
 # EBNF
 
-CRL's simplified grammar in the Extended Backus-Naur form (W3C's notation) is demonstrated below.
+CRL's simplified grammar in the Extended Backus-Naur form (W3C's notation) is demonstrated below:
 
 ```
 ruleset      ::= import* rule*
@@ -29,10 +53,10 @@ group        ::= 'group' identifier 'with' identifier EOL
 ```
 
 where
-* `identifier` is a Java simple name (a single identifier) or Java qualified name (a sequence of identifiers separated by '.')
-* `id` is a Java integer literal
-* `constraint` is a Java Boolean expression
-* `expression` is a Java expression
+* `identifier` is a Java simple name (a single identifier) or Java qualified name (a sequence of identifiers separated by '.'),
+* `id` is a Java integer literal,
+* `constraint` is a Java Boolean expression,
+* `expression` is a Java expression.
 
 # Ruleset
 
@@ -178,6 +202,7 @@ As a result, the addressee `cell2` becomes a merged cell with new coordinates th
 
 ### Cell splitting
 <p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/crl_diagrams/split.svg" alt="Railroad diagram"/></p>
+
 ```
 split ::= 'split' identifier EOL
 ```
@@ -223,6 +248,7 @@ set_text ::= 'set text' expression 'to' identifier EOL
 ```
 
 <p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/crl_diagrams/set_indent.svg" alt="Railroad diagram"/></p>
+
 ```
 set_indent ::= 'set indent' expression 'to' identifier EOL
 ```
@@ -328,18 +354,21 @@ new_entry ::= 'new entry' identifier ('as' expression)? EOL
 ```
 
 <p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/crl_diagrams/new_label.svg" alt="Railroad diagram"/></p>
+
 ```
 new_label ::= 'new label' identifier ('as' expression)? EOL
 ```
 
 Two actions presented below generate entries and labels in a cell `cell`, 
 using string expressions `entry_value` and `label_value` usually obtained as a result of string processing its textual content:
+
 ```
 new entry cell as entry_value
 new label cell as label_value
 ```
 
 The following short form creates an entry and a label from the cell text:
+
 ```
 new entry cell
 new label cell
@@ -352,6 +381,7 @@ The bilingual table that is shown in the picture below duplicates labels in two 
 
 Assuming that the first label (word) in a cell is written in one language and the second in other, we can use the rule below
 to generate two labels from each cell located in the leftmost column or the topmost row:
+
 ```
 rule #n
   when
@@ -361,10 +391,12 @@ rule #n
     new label c as token(c, 1)
 end
 ```
+
 In this example, we expect that the function `token` is implemented as a Java-method and imported into the rules.
 It returns a token (word) specified by an index from the text of a cell.
 
 For the table this rule generates 8 labels:
+
 ```
 l1=(value="α"), l2=(value="a"),..., l7=(value="𝛿"), l8=(value="d")
 ```
@@ -392,6 +424,7 @@ The functions `left` and `right` are implemented as Java-methods.
 In the presented case, they extract substrings before and after the character (`=`) respectively.
 
 For the table this rule generates 9 entries and 9 labels:
+
 ```
 e1=(value="1"),..., e9=(value="9"), 
 l1=(value="a"),..., l9=(value="i")
@@ -410,20 +443,24 @@ add_label ::= 'add label' (identifier | expression ('of' (identifier | expressio
 ```
 
 The action binds an entry `entry` with a label `label`: 
+
 ```
 add label label to entry
 ```
 
 There are two additional ways to create an entry-label pair.
 The first associates an entry `entry` with a label specified by its value (`label_value`) from a category indicated by its name (`category_name`):
+
 ```
 add label label_value of category_name to entry
 ```
 
 The second creates a pair between them similarly but using a defined category `category`:
+
 ```
 add label label_value of category to entry
 ```
+
 In both cases, we try to find or create the label in the specified category.
 
 #### Example 5
@@ -433,6 +470,7 @@ The table shown in the picture below depicts the use of a cell background color 
 <p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/sample_struct1.png" alt="Sample Table" width="200"/></p>
 
 We can recover this relationship, using the style features as follows:
+
 ```
 rule #n
   when
@@ -443,12 +481,14 @@ end
 ```
 
 We assume that the following facts exist before executing the rule:
+
 ```
 c1=(style.bgColor=Color.GRAY, entries={e1}),
 e1=(value="1", cell=c1)
 ```
 
 As a result, we generate the new facts after its execution:
+
 ```
 e1=(value="1", cell=c1, labels={l1}), l1=(value="e", category=d1),
 d1=(name="footnotes", labels={l1})
@@ -463,6 +503,7 @@ set_parent ::= 'set parent' identifier 'to' identifier EOL
 ```
 
 This action connects two labels `label1` as a parent and `label2` as its child:
+
 ```
 set parent label1 to label2
 ```
@@ -475,6 +516,7 @@ For example, when each level in a label hierarchy augments the indents with two 
 <p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/sample_struct2.png" alt="Sample Table" width="200"/></p>
  
 we can recover label-label pairs as follows: 
+
 ```
 rule #n
   when
@@ -487,6 +529,7 @@ end
 ```
 
 As a result, we recover the following label-label pairs:
+
 ```
 (c,c1), (c1,c11), (c1,c12), (c,c2), (c2,c21), (d,d1), (d1,d11) 
 ```
@@ -504,14 +547,17 @@ set_category ::= 'set category' (identifier | expression) 'to' identifier EOL
 ```
 
 The action of label categorizing consists in associating a label `label` with a category `category`:
+
 ```
 set category category to label
 ```
 
 Furthermore, a string expression `category_name` presenting the name of a category can also be used as an argument:
+
 ```
 set category category_name to label
 ```
+
 In the latter case, we try to find or create the category with this name.
 
 #### Example 7
@@ -526,6 +572,7 @@ we can assume that a cell in the top-left corner (stub head) contains two catego
 the first one describes column labels and the second one addresses row labels.
 
 The rule below creates a category from the first token (word) contained in the top-left corner cell and uses it to categorize column labels:
+
 ```
 rule #n
   when
@@ -537,6 +584,7 @@ end
 ```
 
 In the case of the shown table, we generate the following facts:
+
 ```
 l1=(value="a1", category=d1), l2=(value="a2", category=d1), 
 l3=(value="a3", category=d1), d1=(name="A", labels={l1, l2, l3})
@@ -550,14 +598,15 @@ l3=(value="a3", category=d1), d1=(name="A", labels={l1, l2, l3})
 group ::= 'group' identifier 'with' identifier EOL
 ```
 
-
 Arbitrary tables often place all labels of one category in the same row or column.
 Consequently, we can suppose that the labels belong to a category without defining its name.
 In the cases, grouping two or more labels means that they all belong to an undefined category.
 The action places two labels `label1` and `label2` in one group:
+
 ```
 group label1 with label2
 ```
+
 All labels of a group can be associated with only one category. 
 
 #### Example 8
@@ -568,16 +617,17 @@ The stub of the pivot table shown in the picture below consists of two columns.
 
 We can suppose that all stub labels originated from one column belong to the same undefined category.
 The rule below arranges its stub labels (see also [Example 2](#example-2)) into two groups (`{h, i}` and `{j, k, l}`):
+
 ```
 rule #n
   when
     label l1: cell.tag == "stub"
-    label} l2: cell.tag == "stub", cell.rt == l1.cell.rt
+    label l2: cell.tag == "stub", cell.rt == l1.cell.rt
   then
     group l1 with l2
 end
 ```
 
-## Resources
+## Implementation
 * [ANTLR Grammar of CRL](../blob/master/src/main/resources/CRL.g)
 * [DSL specification of CRL-dialect for Drools](../blob/master/src/main/resources/crl.dsl)
