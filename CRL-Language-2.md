@@ -102,8 +102,9 @@ end
 ```
 
 The attribute `id` is an integer number that determines the order of executing this rule. 
-The left-hand side (`when`) of a rule consists of one or more [_conditions_](#condition) that enable to query available facts which are cells, entries, labels, and categories of a table.
-Each of the conditions placed in the left-hand side of a rule has to be true to execute its right-hand side (`then`) that contains [_actions_](#action) for modifying the existed facts or creating new facts about the table.
+The left-hand side (`when`) of a rule consists of one or more [_conditions_](#condition).
+The right-hand side (`then`) that contains [_actions_](#action).
+When all conditions placed in the left-hand side of a rule are true then the right-hand side of the rule is executed.
 
 # Condition
 
@@ -113,6 +114,7 @@ Each of the conditions placed in the left-hand side of a rule has to be true to 
 condition  ::= query_type identifier? (':' (constraint (',' constraint)* (',' assignment)? | assignment))? EOL
 ```
 
+_Condition_ enables querying available facts (cells, entries, labels, and categories) of a table.
 There are two kinds of conditions: `EXIST` and `NOT EXIST`. 
 A condition of the first kind (`EXIST`) requires that there exists at least one fact of a specified type which satisfies a set of constraints as shown below:
 
@@ -123,7 +125,7 @@ label variable: constraints, assignments
 category variable: constraints, assignments
 ```
 
-The condition of the first kind consists of three parts. In its order of occurrence, the first is a keyword that denotes a [_type of queried facts_](#query-type). The second is `variable`, a variable of the specified type. 
+A condition of the first kind consists of three parts. In its order of occurrence, the first is a keyword that denotes a [_type of queried facts_](#query-type). The second is `variable`, a variable of the specified type. 
 The third optional part begins with the colon character. 
 It specifies constraints (Java boolean expressions separated by ',') for restricting the requested facts.
 The comma character separating the constraints is the logical conjunction of them. 
@@ -176,7 +178,7 @@ action ::= merge | split | set_text | set_indent |
            add_label | set_parent | set_category | group
 ```
 
-_Action_ modifies the existed facts or to generate new ones about the table. 
+_Action_ modifies the existed facts or creates new ones about the table. 
 They can be divided into four groups by their functions: cell cleansing, role analysis, structural analysis, and interpretation.
 
 ## Cell cleansing
