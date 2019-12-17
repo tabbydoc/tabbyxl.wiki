@@ -5,7 +5,6 @@
 - [[Data Requirements]]
 - [[Table Object Model]]
 - [[CRL Language]]
-- [[CRL Rules]]
 - [[Performance Evaluation]]
 - [[References]]
 ### How-to Run
