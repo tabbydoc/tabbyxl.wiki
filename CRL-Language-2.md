@@ -70,19 +70,19 @@ The attribute `id` is an integer number that determines the order of executing t
 The left-hand side (`when`) of a rule consists of one or more [_conditions_](#Condition) that enable to query available facts which are cells, entries, labels, and categories of a table.
 Each of the conditions placed in the left-hand side of a rule has to be true to execute its right-hand side (`then`) that contains [_actions_](#Action) to modify the existed or to generate new facts about the table.
 
-### Condition
+## Condition
 <p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/crl_diagrams/condition.svg" alt="Railroad diagram"/>
 </p>
 <p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/crl_diagrams/query_type.svg" alt="Railroad diagram"/></p>
 <p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/crl_diagrams/assignment.svg" alt="Railroad diagram"/></p>
+
 ```
 condition  ::= query_type identifier? (':' (constraint (',' constraint)* (',' assignment)? | assignment))? EOL
 query_type ::= 'cell' | 'entry' | 'label' | 'category' | 'no cells' | 'no entries' | 'no labels' | 'no categories'
 assignment ::= identifier ':' expression
 ```
 
-There are two kinds of conditions. 
-The first requires that there exists at least one fact of a specified data type, which satisfies a set of constraints:
+There are two kinds of conditions. The first requires that there exists at least one fact of a specified data type, which satisfies a set of constraints:
 ```
 cell variable: constraints, assignments
 entry variable: constraints, assignments
