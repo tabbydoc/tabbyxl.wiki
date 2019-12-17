@@ -155,19 +155,19 @@ action ::= merge | split | set_text | set_indent |
 _Action_ modifies the existed facts or to generate new ones about the table. 
 They can be divided into four groups by their functions: 
 
-    * [Cell cleansing](#cell-cleansing)
-        * [Cell merging](#cell-merging)
-        * [Cell splitting](#cell-splitting)
-        * [Cell content modification](#cell-content-modification)
-    * [Role analysis](#role-analysis)
-        * [Cell annotating](#cell-annotating)
-        * [Entry and label generating](#entry-and-label-generating)
-    * [Structural analysis](#structural-analysis)
-        * [Entry-label associating](#entry-label-associating)
-        * [Label-label associating](#label-label-associating)
-    * [Interpretation](#interpretation)
-        * [Label categorizing](#label-categorizing)
-        * [Label grouping](#label-grouping)
+* [Cell cleansing](#cell-cleansing)
+    * [Cell merging](#cell-merging)
+    * [Cell splitting](#cell-splitting)
+    * [Cell content modification](#cell-content-modification)
+* [Role analysis](#role-analysis)
+    * [Cell annotating](#cell-annotating)
+    * [Entry and label generating](#entry-and-label-generating)
+* [Structural analysis](#structural-analysis)
+    * [Entry-label associating](#entry-label-associating)
+    * [Label-label associating](#label-label-associating)
+* [Interpretation](#interpretation)
+    * [Label categorizing](#label-categorizing)
+    * [Label grouping](#label-grouping)
 
 ## Cell cleansing
 Hand-coded tables often have an inaccurate layout (e.g. improperly split or merged cells) and messy text content (e.g. typos, homoglyphs, extra spaces, or errors in indents).
