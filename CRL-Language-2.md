@@ -4,8 +4,8 @@ CRL is our domain-specific language (DSL) designed to express simple rules for t
 CRL's simplified grammar in the Extended Backus-Naur form (W3C's notation) is demonstrated below.
 ```
 ruleset      ::= import* rule*
-import       ::= 'import static' identifier ('.' identifier)* ('.*')? EOL
-rule         ::= 'rule #' int_literal EOL 'when' EOL condition* 'then' EOL action* 'end' EOL?
+import       ::= 'import static' identifier ('.*')? EOL
+rule         ::= 'rule #' java_int_literal EOL 'when' EOL condition* 'then' EOL action* 'end' EOL?
 condition    ::= query_type identifier? (':' (constraint (',' constraint)* (',' assignment)? | assignment))? EOL
 query_type   ::= 'cell' | 'entry' | 'label' | 'category' | 'no cells' | 'no entries' | 'no labels' | 'no categories'
 assignment   ::= identifier ':' expression
@@ -20,7 +20,7 @@ new_label    ::= 'new label' identifier ('as' expression)? EOL
 add_label    ::= 'add label' (identifier | expression ('of' (identifier | expression))?) 'to' identifier EOL
 set_parent   ::= 'set parent' identifier 'to' identifier EOL
 set_category ::= 'set category' (identifier | expression) 'to' identifier EOL
-group        ::= 'group' identifier 'with' identifier
+group        ::= 'group' identifier 'with' identifier EOL
 ```
 
 where
