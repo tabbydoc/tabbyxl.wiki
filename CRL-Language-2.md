@@ -126,7 +126,7 @@ query_type ::= 'cell' | 'entry' | 'label' | 'category' |
                'no cells' | 'no entries' | 'no labels' | 'no categories'
 ```
 
-All queried facts in one condition belong to one of the following types of the [table object model](table-object-model)): 
+All queried facts in one condition belong to one of the following types of the [Table Object Model](table-object-model): 
 * `cell` ([`CCell`](../blob/master/src/main/java/ru/icc/td/tabbyxl/model/CCell.java)), 
 * `entry` ([`CEntry`](../blob/master/src/main/java/ru/icc/td/tabbyxl/model/CEntry.java)), 
 * `label` ([`CLabel`](../blob/master/src/main/java/ru/icc/td/tabbyxl/model/CLabel.java)), 
