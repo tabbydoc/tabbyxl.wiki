@@ -5,13 +5,13 @@ The classes of the package correspond to naming conventions of `JavaBeans` speci
 Data items of the model (cells, entries, labels, and categories) are objects of these classes. 
 They can be asserted as facts into the working memory of any rule engine that is compatible with `JSR-94` specification.
 
-<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/table_concepts.png" alt="Table Concepts" width="500"/></p>
+<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/table_concepts.svg" alt="Table Concepts" width="500"/></p>
 
 The model includes two interrelated layers: _physical_ represented by the collection of cells 
 and _logical_ that consists of three collections of _entries_ (values), _labels_ (keys), and _categories_ (concepts).
 It deliberately resorts to the two-way references between the layers to provide convenient access to their objects in table analysis and interpretation rules. The picture below depicts the relationships between the model data items.
 
-<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/table_object_model.png" alt="Table object model" width="350"/></p>
+<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/table_object_model.svg" alt="Table object model" width="350"/></p>
 
 ## Physical Layer
 
