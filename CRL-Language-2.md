@@ -9,9 +9,12 @@ ruleset      ::= import* rule*
 import       ::= 'import static' identifier ('.*')? EOL
 rule         ::= 'rule #' id EOL 'when' EOL condition* 'then' EOL action* 'end' EOL?
 condition    ::= query_type identifier? (':' (constraint (',' constraint)* (',' assignment)? | assignment))? EOL
-query_type   ::= 'cell' | 'entry' | 'label' | 'category' | 'no cells' | 'no entries' | 'no labels' | 'no categories'
+query_type   ::= 'cell' | 'entry' | 'label' | 'category' | 
+                 'no cells' | 'no entries' | 'no labels' | 'no categories'
 assignment   ::= identifier ':' expression
-action       ::= merge | split | set_text | set_indent | set_tag | new_entry | new_label | add_label | set_parent | set_category | group
+action       ::= merge | split | set_text | set_indent | 
+                 set_tag | new_entry | new_label | 
+                 add_label | set_parent | set_category | group
 merge        ::= 'merge' identifier 'with' identifier EOL
 split        ::= 'split' identifier EOL
 set_text     ::= 'set text' expression 'to' identifier EOL
@@ -119,7 +122,8 @@ The first part of these conditions is a keyword for satisfying a type of fact. T
 <p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/crl_diagrams/query_type.svg" alt="Railroad diagram"/></p>
 
 ```
-query_type ::= 'cell' | 'entry' | 'label' | 'category' | 'no cells' | 'no entries' | 'no labels' | 'no categories'
+query_type ::= 'cell' | 'entry' | 'label' | 'category' | 
+               'no cells' | 'no entries' | 'no labels' | 'no categories'
 ```
 
 All queried facts in one condition belong to one of the following types of the [table object model](table-object-model)): 
