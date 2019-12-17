@@ -14,7 +14,7 @@ This simple example demonstrates the main functionality of the software platform
 
 The picture below illustrates three arbitrary tables (_a_, _b_, and _d_) with the same layout features and their canonicalized versions (_c_ and _e_).
 
-<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/example2.png" alt="Example 2" width="700"/></p>
+<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/example2.svg" alt="Example 2" width="700"/></p>
 
 These tables satisfy the following assumptions: `1`,`2`,...,`n` (numbers) are entries; `a`,`b`,...,`l` (Latin letters) are labels. Any two labels originated from cells placed either in one row or in one column belong to one group `Gi`.
 
