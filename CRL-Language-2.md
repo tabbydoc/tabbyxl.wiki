@@ -183,7 +183,7 @@ They can be divided into four groups by their functions: _cell cleansing_, _role
 
 ## Cell cleansing
 Hand-coded tables often have an inaccurate layout (e.g. improperly split or merged cells) and messy text content (e.g. typos, homoglyphs, extra spaces, or errors in indents).
-We address several actions to the issues of cell cleansing, that can be used as the preprocessing stage.
+The several actions are addressed to the issues of cell cleansing that can be used as the preprocessing stage.
 
 ### Cell merging
 
@@ -272,8 +272,8 @@ set indent integer_value to cell
 
 ## Role analysis
 
-This stage aims to recover entries and labels as functional data items presented in tables. 
-We also enable associating cells with user-defined tags that can assist in both role and structural analysis.
+The actions of this group aims to recover entries and labels as functional data items presented in tables. 
+They also enable associating cells with user-defined tags that can assist in both role and structural analysis.
 
 ### Cell annotating
 
@@ -289,10 +289,7 @@ The action provides annotating a cell `cell` with a tag word or phrase `string_v
 set tag string_value to cell
 ```
 
-The assigned tag can substitute the corresponding constraints in subsequent rules.
-It allows using more laconic conditions in subsequent rules.
-The typical practice is to set a tag to all cells, which play the same role or are located in the same table functional region. 
-Thereafter, we can use these tags in subsequent rules instead of repeating constraints on cell location in the regions.
+The assigned tag can substitute the corresponding constraints in subsequent rules. It allows using more laconic conditions in subsequent rules. The typical practice is to set a tag to all cells, which play the same role or are located in the same table functional region. Thereafter, such tags can be used in subsequent rules instead of repeating constraints on cell location in the regions.
 
 #### Example 2
 
@@ -434,7 +431,7 @@ l1=(value="a"),..., l9=(value="i")
 
 ## Structural analysis
 
-This stage recovers pairs of two kinds: entry-label and label-label.
+The actions of this group recovers pairs of two kinds: entry-label and label-label.
 
 ### Entry-label associating
 
@@ -463,7 +460,8 @@ The second creates a pair between them similarly but using a defined category `c
 add label label_value of category to entry
 ```
 
-In both cases, we try to find or create the label in the specified category.
+In both cases, an attempt to find the label in the specified category is made firstly.
+When the label could not be found it is created and associated with the specified category.
 
 #### Example 5
 
@@ -538,7 +536,7 @@ As a result, we recover the following label-label pairs:
 
 ## Interpretation
 
-The stage includes actions for recovering label-category pairs.
+The actions of this group includes actions for recovering label-category pairs.
 
 ### Label categorizing
  
@@ -560,7 +558,7 @@ Furthermore, a string expression `category_name` presenting the name of a catego
 set category category_name to label
 ```
 
-In the latter case, we try to find or create the category with this name.
+In the latter case, an attempt to find or create the category with this name is made.
 
 #### Example 7
 Some tables contain category names among their headings.
@@ -601,7 +599,7 @@ group ::= 'group' identifier 'with' identifier EOL
 ```
 
 Arbitrary tables often place all labels of one category in the same row or column.
-Consequently, we can suppose that the labels belong to a category without defining its name.
+Consequently, it can be supposed that the labels belong to a category without defining its name.
 In the cases, grouping two or more labels means that they all belong to an undefined category.
 The action places two labels `label1` and `label2` in one group:
 
