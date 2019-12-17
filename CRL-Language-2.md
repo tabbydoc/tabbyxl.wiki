@@ -140,25 +140,32 @@ All queried facts in one condition belong to one of the following types of the [
 assignment ::= identifier ':' expression
 ```
 
-An _assignment_ (`variable: value`) sets a value (Java expression) to a variable.
+_Assignment_ (`variable: value`) sets a value (Java expression) to a variable.
 
-### action
-> merge | split | set_text | set_indent | set_tag | new_entry | new_label | add_label | set_parent | set_category | group
+## Action
+
 <p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/crl_diagrams/action.svg" alt="action diagram"/></p>
 
-### merge
+```
+action ::= merge | split | set_text | set_indent | 
+           set_tag | new_entry | new_label |
+           add_label | set_parent | set_category | group
+```
+
+### Merge
 > 'merge' Identifier 'with' Identifier
 <p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/crl_diagrams/merge.svg" alt="merge diagram"/></p>
 
-### split
+### Split
 > 'split' Identifier
 <p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/crl_diagrams/split.svg" alt="split diagram"/></p>
 
-### set_text
+### Set Text
 > 'set text' java_expression 'to' Identifier
 <p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/crl_diagrams/set_text.svg" alt="set_text diagram"/></p>
 
-### set_indent
+### Set Indent
+
 > 'set indent' Int_literal 'to' Identifier
 <p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/crl_diagrams/set_indent.svg" alt="set_indent diagram"/></p>
 
