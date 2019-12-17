@@ -225,7 +225,7 @@ In these cases, cell splitting allows avoiding the complexity of associating ent
 
 The table shown in the picture below (_a_) contains the merged cells (`1`, `4`, and `5`).
 
-<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/sample_clean1.svg" alt="Sample Table" width="500"/></p>
+<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/sample_clean1.svg" alt="Sample Table"/></p>
 
 We can split them, using the following rule:
 
@@ -331,7 +331,7 @@ end
 
 As a result of matching these rules against the cells of the table shown in the picture below, 
 
-<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/sample_annot1.svg" alt="Sample Table" width="250"/></p>
+<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/sample_annot1.svg" alt="Sample Table"/></p>
 
 we recover the following facts:
 
@@ -376,7 +376,7 @@ new label cell
 #### Example 3 
 The bilingual table that is shown in the picture below duplicates labels in two languages (Greek and Latin symbols).
 
-<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/sample_role1.svg" alt="Sample Table" width="250"/></p>
+<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/sample_role1.svg" alt="Sample Table"/></p>
 
 Assuming that the first label (word) in a cell is written in one language and the second in other, we can use the rule below
 to generate two labels from each cell located in the leftmost column or the topmost row:
@@ -404,7 +404,7 @@ l1=(value="α"), l2=(value="a"),..., l7=(value="𝛿"), l8=(value="d")
 
 For tables similar to the one shown in the picture below, 
 
-<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/sample_role2.svg" alt="Sample Table" width="250"/></p>
+<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/sample_role2.svg" alt="Sample Table"/></p>
 
 where any cell under the topmost row contains a text as `key=value`, 
 the following rule creates a label from the key-part and an entry from the value-part of the text:
@@ -467,7 +467,7 @@ When the label could not be found it is created and associated with the specifie
 
 The table shown in the picture below depicts the use of a cell background color ([`Color.GRAY`](https://docs.oracle.com/javase/7/docs/api/java/awt/Color.html) in the cell `B2`) as a reference to the footnote (`e`).
 
-<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/sample_struct1.svg" alt="Sample Table" width="200"/></p>
+<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/sample_struct1.svg" alt="Sample Table"/></p>
 
 We can recover this relationship, using the style features as follows:
 
@@ -513,7 +513,7 @@ A header located in the stub (leftmost column) often begins with an indent prese
 Usually, the indents denote hierarchical label-label pairs.
 For example, when each level in a label hierarchy augments the indents with two additional dots as shown in the picture below,
 
-<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/sample_struct2.svg" alt="Sample Table" width="200"/></p>
+<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/sample_struct2.svg" alt="Sample Table"/></p>
  
 we can recover label-label pairs as follows: 
 
@@ -564,7 +564,7 @@ In the latter case, an attempt to find or create the category with this name is 
 Some tables contain category names among their headings.
 The stub head of the table shown in the picture below contains two category names: `A` is for the category of the column labels (`a1`, `a2`, and `a3`) and `B` is for the category of the row labels (`b1` and `b2`).
 
-<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/sample_interpret1.svg" alt="Sample Table" width="200"/></p>
+<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/sample_interpret1.svg" alt="Sample Table"/></p>
 
 The names can be used to create corresponding categories and to categorize labels.
 In the case of tables similar to this one, 
@@ -613,7 +613,7 @@ All labels of a group can be associated with only one category.
 
 The stub of the pivot table shown in the picture below consists of two columns.
 
-<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/sample_interpret2.svg" alt="Sample Table" width="200"/></p>
+<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/sample_interpret2.svg" alt="Sample Table"/></p>
 
 We can suppose that all stub labels originated from one column belong to the same undefined category.
 The rule below arranges its stub labels (see also [Example 2](#example-2)) into two groups (`{h, i}` and `{j, k, l}`):
