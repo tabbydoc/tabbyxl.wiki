@@ -12,7 +12,6 @@ A software platform for rule-based spreadsheet data extraction and transformatio
 - [[Data Requirements]]
 - [[Table Object Model]]
 - [[CRL Language]]
-- [[CRL Rules]]
 - [[Performance Evaluation]]
 - [[References]]
 ### How-to Run
@@ -29,3 +28,4 @@ A software platform for rule-based spreadsheet data extraction and transformatio
 * Alexey O. Shigarov (shigarov@gmail.com)
 * Vasiliy V. Khristyuk
 * Andrey A. Mikhailov
+* Viacheslav V. Paramonov
