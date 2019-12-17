@@ -5,7 +5,7 @@ Its simplified grammar in the Extended Backus-Naur form (W3C's notation) is demo
 ```
 ruleset      ::= import* rule*
 import       ::= 'import static' identifier ('.' identifier)* ('.*')? EOL
-rule         ::= 'rule #' java_int_literal EOL 'when' EOL condition* 'then' EOL action* 'end' EOL?
+rule         ::= 'rule #' int_literal EOL 'when' EOL condition* 'then' EOL action* 'end' EOL?
 condition    ::= query_type identifier? (':' (constraint (',' constraint)* (',' assignment)? | assignment))? EOL
 query_type   ::= 'cell' | 'entry' | 'label' | 'category' | 'no cells' | 'no entries' | 'no labels' | 'no categories'
 assignment   ::= identifier ':' expression
@@ -21,11 +21,12 @@ add_label    ::= 'add label' (identifier | (expression ('of' (identifier | expre
 set_parent   ::= 'set parent' identifier 'to' identifier EOL
 set_category ::= 'set category' (identifier | expression) 'to' identifier EOL
 group        ::= 'group' identifier 'with' identifier
-```
 
-_constraint_ is a Java Boolean expression
-_identifier_ is a Java identifier
-_expression_ is a Java expression
+identifier is a Java identifier
+int_literal is a Java integer literal
+constraint is a Java Boolean expression
+expression is a Java expression
+```
 
 ## Ruleset
 
