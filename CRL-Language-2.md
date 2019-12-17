@@ -75,30 +75,20 @@ end
 ```
 
 The attribute `id` is an integer number that determines the order of executing this rule. 
-The left-hand side (`when`) of a rule consists of one or more (_conditions_)[#Condition] that enable to query available facts which are cells, entries, labels, and categories of a table.
-Each of the conditions placed in the left-hand side of a rule has to be true to execute its right-hand side (`then`) that contains (_actions_)[#Action] to modify the existed or to generate new facts about the table.
+The left-hand side (`when`) of a rule consists of one or more [_conditions_](#Condition) that enable to query available facts which are cells, entries, labels, and categories of a table.
+Each of the conditions placed in the left-hand side of a rule has to be true to execute its right-hand side (`then`) that contains [_actions_](#Action) to modify the existed or to generate new facts about the table.
 
 ## Condition
+
 <p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/crl_diagrams/condition.svg" alt="Railroad diagram"/></p>
+
 ```
 condition  ::= query_type identifier? (':' (constraint (',' constraint)* (',' assignment)? | assignment))? EOL
 ```
 
-### Query Type
-<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/crl_diagrams/query_type.svg" alt="Railroad diagram"/></p>
+There are two kinds of conditions: `EXIST` and `NOT EXIST`. 
+A condition of the first kind (`EXIST`) requires that there exists at least one fact of a specified [_type_](#Type) which satisfies a set of constraints as shown below:
 
-```
-query_type ::= 'cell' | 'entry' | 'label' | 'category' | 'no cells' | 'no entries' | 'no labels' | 'no categories'
-```
-
-### Assignment 
-<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/crl_diagrams/assignment.svg" alt="Railroad diagram"/></p>
-
-```
-assignment ::= identifier ':' expression
-```
-
-There are two kinds of conditions. The first requires that there exists at least one fact of a specified data type, which satisfies a set of constraints:
 ```
 cell variable: constraints, assignments
 entry variable: constraints, assignments
@@ -106,27 +96,43 @@ label variable: constraints, assignments
 category variable: constraints, assignments
 ```
 
-The condition consists of three parts. In its order of occurrence, the first is a keyword which denotes one of the following fact types: `cell` ([`CCell`](../blob/master/src/main/java/ru/icc/td/tabbyxl/model/CCell.java)), `entry` ([`CEntry`](../blob/master/src/main/java/ru/icc/td/tabbyxl/model/CEntry.java)), `label` ([`CLabel`](../blob/master/src/main/java/ru/icc/td/tabbyxl/model/CLabel.java)), or `category` ([`CCategory`](../blob/master/src/main/java/ru/icc/td/tabbyxl/model/CCategory.java)) (see the [table object model](table-object-model)). 
-The second is `variable`, a variable of the specified fact type. 
+The condition of the first kind consists of three parts. In its order of occurrence, the first is a keyword which denotes a [_type of queried facts_](#Query Type). The second is `variable`, a variable of the specified type. 
 The third optional part begins with the colon character. 
-It defines constraints for restricting the requested facts and assignments for binding additional variables with values.
-A _constraint_ is a Java boolean expression.
+It specifies constraints (Java boolean expressions separated by ',') for restricting the requested facts.
 The comma character separating the constraints is the logical conjunction of them. 
-An _assignment_ (`variable: value`) sets a value (Java expression) to a variable.
+It also optionally defines an [_assignment_](#Assignment) for binding an additional variable with a value.
 A condition without constraints allows querying all facts of a specified type. 
 
-The second kind of conditions determines that there exist no facts of a specified type, which satisfy a set of constraints:
+A condition of the second kind (`NOT EXIST`) determines that there exist no facts of a specified type, which satisfy a set of constraints:
+
 ```
 no cells: constraints
 no entries: constraints
 no labels: constraints
 no categories: constraints
 ```
-The first part of these conditions is a keyword for satisfying a type of facts. The second part contains constraints on the facts.
 
-### assignment
-> java_identifier ':' java_string_expression
-<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/crl_diagrams/assignment.svg" alt="assignment diagram"/></p>
+The first part of these conditions is a keyword for satisfying a type of fact. The second part contains constraints on the facts.
+
+### Query Type
+
+<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/crl_diagrams/query_type.svg" alt="Railroad diagram"/></p>
+
+```
+query_type ::= 'cell' | 'entry' | 'label' | 'category' | 'no cells' | 'no entries' | 'no labels' | 'no categories'
+```
+
+one of the following query types: `cell` ([`CCell`](../blob/master/src/main/java/ru/icc/td/tabbyxl/model/CCell.java)), `entry` ([`CEntry`](../blob/master/src/main/java/ru/icc/td/tabbyxl/model/CEntry.java)), `label` ([`CLabel`](../blob/master/src/main/java/ru/icc/td/tabbyxl/model/CLabel.java)), or `category` ([`CCategory`](../blob/master/src/main/java/ru/icc/td/tabbyxl/model/CCategory.java)) (see the [table object model](table-object-model)). 
+
+### Assignment 
+
+<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/crl_diagrams/assignment.svg" alt="Railroad diagram"/></p>
+
+```
+assignment ::= identifier ':' expression
+```
+
+An _assignment_ (`variable: value`) sets a value (Java expression) to a variable.
 
 ### action
 > merge | split | set_text | set_indent | set_tag | new_entry | new_label | add_label | set_parent | set_category | group
