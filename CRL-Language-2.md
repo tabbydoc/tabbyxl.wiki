@@ -25,7 +25,7 @@ group        ::= 'group' identifier 'with' identifier
 
 where
 ```
-identifier is a Java identifier
+identifier is a Java qualified identifier
 int_literal is a Java integer literal
 constraint is a Java Boolean expression
 expression is a Java expression
