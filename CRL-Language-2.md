@@ -249,7 +249,7 @@ We also enable associating cells with user-defined tags that can assist in both 
 
 ### Cell annotating
 
-<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/crl_diagrams/set_tag.svg" alt="set_tag diagram"/></p>
+<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/crl_diagrams/set_tag.svg" alt="Railroad diagram"/></p>
 
 ```
 set_tag ::= 'set tag' expression 'to' identifier EOL
@@ -403,7 +403,13 @@ This stage recovers pairs of two kinds: entry-label and label-label.
 
 ### Entry-label associating
 
-The action below binds an entry `entry` with a label `label`: 
+<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/crl_diagrams/add_label.svg" alt="add_label diagram"/></p>
+
+```
+add_label ::= 'add label' (identifier | expression ('of' (identifier | expression))?) 'to' identifier EOL
+```
+
+The action binds an entry `entry` with a label `label`: 
 ```
 add label label to entry
 ```
@@ -449,6 +455,13 @@ d1=(name="footnotes", labels={l1})
 ```
 
 ### Label-label associating
+
+<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/crl_diagrams/set_parent.svg" alt="Railroad diagram"/></p>
+
+```
+set_parent ::= 'set parent' identifier 'to' identifier EOL
+```
+
 This action connects two labels `label1` as a parent and `label2` as its child:
 ```
 set parent label1 to label2
@@ -484,6 +497,12 @@ The stage includes actions for recovering label-category pairs.
 
 ### Label categorizing
  
+<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/crl_diagrams/set_category.svg" alt="set_category diagram"/></p>
+
+```
+set_category ::= 'set category' (identifier | expression) 'to' identifier EOL
+```
+
 The action of label categorizing consists in associating a label `label` with a category `category`:
 ```
 set category category to label
@@ -524,6 +543,13 @@ l3=(value="a3", category=d1), d1=(name="A", labels={l1, l2, l3})
 ```
 
 ### Label grouping
+
+<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/crl_diagrams/group.svg" alt="Railroad diagram"/></p>
+
+```
+group ::= 'group' identifier 'with' identifier EOL
+```
+
 
 Arbitrary tables often place all labels of one category in the same row or column.
 Consequently, we can suppose that the labels belong to a category without defining its name.
