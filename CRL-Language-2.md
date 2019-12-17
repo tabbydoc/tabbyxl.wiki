@@ -1,7 +1,9 @@
 CRL is our domain-specific language (DSL) designed to express simple rules for table analysis and interpretation.
 
 ## EBNF
+
 CRL's simplified grammar in the Extended Backus-Naur form (W3C's notation) is demonstrated below.
+
 ```
 ruleset      ::= import* rule*
 import       ::= 'import static' identifier ('.*')? EOL
@@ -30,7 +32,9 @@ where
 * `expression` is a Java expression
 
 ## Ruleset
+
 <p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/crl_diagrams/ruleset.svg" alt="Railroad diagram"/></p>
+
 ```
 ruleset ::= import* rule*
 ```
@@ -38,7 +42,9 @@ ruleset ::= import* rule*
 _Ruleset_ can contain imports and rules. 
 
 ## Import
+
 <p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/crl_diagrams/import.svg" alt="Railroad diagram" /></p>
+
 ```
 import ::= 'import static' identifier ('.*')? EOL
 ```
@@ -46,12 +52,15 @@ import ::= 'import static' identifier ('.*')? EOL
 _Import_ is just Java static import statement. If necessary Java static methods and constants should be imported to be accessible in rules.
 
 ## Rule
+
 <p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/crl_diagrams/rule.svg" alt="Railroad diagram"/></p>
+
 ```
 rule ::= 'rule #' id EOL 'when' EOL condition* 'then' EOL action* 'end' EOL?
 ```
 
 _Rule_ typically maps explicit features (layout, style, and text of cells) of an arbitrary table into its implicit semantic data items (entries, labels, and categories). Each rule is expressed as a production in the form presented below
+
 ```
 rule #id
   when 
@@ -66,8 +75,8 @@ end
 ```
 
 The attribute `id` is an integer number that determines the order of executing this rule. 
-The left-hand side (`when`) of a rule consists of one or more _conditions_ that enable to query available facts which are cells, entries, labels, and categories of a table.
-Each of the conditions placed in the left-hand side of a rule has to be true to execute its right-hand side (`then`) that contains _actions_ to modify the existed or to generate new facts about the table.
+The left-hand side (`when`) of a rule consists of one or more (_conditions_)[#Condition] that enable to query available facts which are cells, entries, labels, and categories of a table.
+Each of the conditions placed in the left-hand side of a rule has to be true to execute its right-hand side (`then`) that contains (_actions_)[#Action] to modify the existed or to generate new facts about the table.
 
 ## Condition
 <p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/crl_diagrams/condition.svg" alt="Railroad diagram"/></p>
