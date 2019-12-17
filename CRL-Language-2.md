@@ -1,4 +1,4 @@
-CRL is our domain-specific language (DSL) designed to express table analysis and interpretation rules.
+CRL is our domain-specific language (DSL) designed to express simple rules for table analysis and interpretation.
 
 ## EBNF
 CRL's simplified grammar in the Extended Backus-Naur form (W3C's notation) is demonstrated below.
