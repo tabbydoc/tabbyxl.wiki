@@ -225,7 +225,7 @@ In these cases, cell splitting allows avoiding the complexity of associating ent
 
 The table shown in the picture below (_a_) contains the merged cells (`1`, `4`, and `5`).
 
-<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/sample_clean1.svg" alt="Sample Table" width="500px" width="500px"/></p>
+<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/sample_clean1.svg" alt="Sample Table" width="500px"/></p>
 
 We can split them, using the following rule:
 
@@ -331,7 +331,7 @@ end
 
 As a result of matching these rules against the cells of the table shown in the picture below, 
 
-<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/sample_annot1.svg" alt="Sample Table" width="500px" width="500px"/></p>
+<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/sample_annot1.svg" alt="Sample Table" width="250px"/></p>
 
 we recover the following facts:
 
@@ -513,7 +513,7 @@ A header located in the stub (leftmost column) often begins with an indent prese
 Usually, the indents denote hierarchical label-label pairs.
 For example, when each level in a label hierarchy augments the indents with two additional dots as shown in the picture below,
 
-<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/sample_struct2.svg" alt="Sample Table" width="250px"/></p>
+<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/sample_struct2.svg" alt="Sample Table" width="125px"/></p>
  
 we can recover label-label pairs as follows: 
 
