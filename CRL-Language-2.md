@@ -103,7 +103,7 @@ end
 
 The attribute `id` is an integer number that determines the order of executing this rule. 
 The left-hand side (`when`) of a rule consists of one or more [_conditions_](#condition) that enable to query available facts which are cells, entries, labels, and categories of a table.
-Each of the conditions placed in the left-hand side of a rule has to be true to execute its right-hand side (`then`) that contains [_actions_](#action) to modify the existed or to generate new facts about the table.
+Each of the conditions placed in the left-hand side of a rule has to be true to execute its right-hand side (`then`) that contains [_actions_](#action) for modifying the existed facts or creating new facts about the table.
 
 # Condition
 
