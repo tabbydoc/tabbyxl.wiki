@@ -629,5 +629,5 @@ end
 ```
 
 ## Implementation
-* [ANTLR Grammar of CRL](../blob/master/src/main/resources/CRL.g)
+* [CRL's grammar in ANTLR3 format](../blob/master/src/main/resources/CRL.g)
 * [DSL specification of CRL-dialect for Drools](../blob/master/src/main/resources/crl.dsl)
