@@ -21,7 +21,10 @@ add_label    ::= 'add label' (identifier | (expression ('of' (identifier | expre
 set_parent   ::= 'set parent' identifier 'to' identifier EOL
 set_category ::= 'set category' (identifier | expression) 'to' identifier EOL
 group        ::= 'group' identifier 'with' identifier
+```
 
+Where
+```
 identifier is a Java identifier
 int_literal is a Java integer literal
 constraint is a Java Boolean expression
