@@ -31,9 +31,11 @@ where
 
 ## Ruleset
 <p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/crl_diagrams/ruleset.svg" alt="Railroad diagram"/></p>
+
 ```
 ruleset ::= import* rule*
 ```
+
 The ruleset can contain imports and rules. 
 
 ### Import
