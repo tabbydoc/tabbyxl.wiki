@@ -66,13 +66,11 @@ end
 ```
 
 The attribute `id` is an integer number that determines the order of executing this rule. 
-The left-hand side (`when`) of a rule consists of one or more [_conditions_](#Condition) that enable to query available facts which are cells, entries, labels, and categories of a table.
-Each of the conditions placed in the left-hand side of a rule has to be true to execute its right-hand side (`then`) that contains [_actions_](#Action) to modify the existed or to generate new facts about the table.
+The left-hand side (`when`) of a rule consists of one or more _conditions_ that enable to query available facts which are cells, entries, labels, and categories of a table.
+Each of the conditions placed in the left-hand side of a rule has to be true to execute its right-hand side (`then`) that contains _actions_ to modify the existed or to generate new facts about the table.
 
 ## Condition
-<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/crl_diagrams/condition.svg" alt="Railroad diagram"/>
-</p>
-
+<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/crl_diagrams/condition.svg" alt="Railroad diagram"/></p>
 ```
 condition  ::= query_type identifier? (':' (constraint (',' constraint)* (',' assignment)? | assignment))? EOL
 ```
