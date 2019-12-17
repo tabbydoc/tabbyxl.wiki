@@ -1,7 +1,7 @@
 CRL is our domain-specific language (DSL) designed to express table analysis and interpretation rules.
-Its simplified grammar in the Extended Backus-Naur form (W3C's notation) is demonstrated below.
 
 ## EBNF
+CRL's simplified grammar in the Extended Backus-Naur form (W3C's notation) is demonstrated below.
 ```
 ruleset      ::= import* rule*
 import       ::= 'import static' identifier ('.' identifier)* ('.*')? EOL
@@ -23,7 +23,7 @@ set_category ::= 'set category' (identifier | expression) 'to' identifier EOL
 group        ::= 'group' identifier 'with' identifier
 ```
 
-Where
+where
 ```
 identifier is a Java identifier
 int_literal is a Java integer literal
