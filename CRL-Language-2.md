@@ -78,8 +78,8 @@ end
 ```
 
 The attribute `id` is an integer number that determines the order of executing this rule. 
-The left-hand side (`when`) of a rule consists of one or more [_conditions_](#Condition) that enable to query available facts which are cells, entries, labels, and categories of a table.
-Each of the conditions placed in the left-hand side of a rule has to be true to execute its right-hand side (`then`) that contains [_actions_](#Action) to modify the existed or to generate new facts about the table.
+The left-hand side (`when`) of a rule consists of one or more [_conditions_](#condition) that enable to query available facts which are cells, entries, labels, and categories of a table.
+Each of the conditions placed in the left-hand side of a rule has to be true to execute its right-hand side (`then`) that contains [_actions_](#action) to modify the existed or to generate new facts about the table.
 
 # Condition
 
@@ -90,7 +90,7 @@ condition  ::= query_type identifier? (':' (constraint (',' constraint)* (',' as
 ```
 
 There are two kinds of conditions: `EXIST` and `NOT EXIST`. 
-A condition of the first kind (`EXIST`) requires that there exists at least one fact of a specified [_type_](#Type) which satisfies a set of constraints as shown below:
+A condition of the first kind (`EXIST`) requires that there exists at least one fact of a specified type which satisfies a set of constraints as shown below:
 
 ```
 cell variable: constraints, assignments
@@ -99,7 +99,7 @@ label variable: constraints, assignments
 category variable: constraints, assignments
 ```
 
-The condition of the first kind consists of three parts. In its order of occurrence, the first is a keyword which denotes a [_type of queried facts_](#Query Type). The second is `variable`, a variable of the specified type. 
+The condition of the first kind consists of three parts. In its order of occurrence, the first is a keyword that denotes a [_type of queried facts_](#query-type). The second is `variable`, a variable of the specified type. 
 The third optional part begins with the colon character. 
 It specifies constraints (Java boolean expressions separated by ',') for restricting the requested facts.
 The comma character separating the constraints is the logical conjunction of them. 
@@ -117,7 +117,7 @@ no categories: constraints
 
 The first part of these conditions is a keyword for satisfying a type of fact. The second part contains constraints on the facts.
 
-## Query Type
+## Query type
 
 <p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/crl_diagrams/query_type.svg" alt="Railroad diagram"/></p>
 
