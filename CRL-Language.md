@@ -616,7 +616,7 @@ The stub of the pivot table shown in the picture below consists of two columns.
 <p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/sample_interpret2.svg" alt="Sample Table" width="225px"/></p>
 
 We can suppose that all stub labels originated from one column belong to the same undefined category.
-The rule below arranges its stub labels (see also [Example 2](#example-2)) into two groups (`{h, i}` and `{j, k, l}`):
+The rule below arranges its stub labels (see also [Example 2](#example-2)) into two groups `{h, i}` and `{j, k, l}`:
 
 ```
 rule #n
