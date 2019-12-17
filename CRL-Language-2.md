@@ -144,7 +144,7 @@ _Assignment_ (`variable: value`) sets a value (Java expression) to a variable.
 
 # Action
 
-<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/crl_diagrams/action.svg" alt="action diagram"/></p>
+<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/crl_diagrams/action.svg" alt="Railroad diagram"/></p>
 
 ```
 action ::= merge | split | set_text | set_indent | 
@@ -403,7 +403,7 @@ This stage recovers pairs of two kinds: entry-label and label-label.
 
 ### Entry-label associating
 
-<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/crl_diagrams/add_label.svg" alt="add_label diagram"/></p>
+<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/crl_diagrams/add_label.svg" alt="Railroad diagram"/></p>
 
 ```
 add_label ::= 'add label' (identifier | expression ('of' (identifier | expression))?) 'to' identifier EOL
@@ -497,7 +497,7 @@ The stage includes actions for recovering label-category pairs.
 
 ### Label categorizing
  
-<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/crl_diagrams/set_category.svg" alt="set_category diagram"/></p>
+<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/crl_diagrams/set_category.svg" alt="Railroad diagram"/></p>
 
 ```
 set_category ::= 'set category' (identifier | expression) 'to' identifier EOL
