@@ -153,21 +153,7 @@ action ::= merge | split | set_text | set_indent |
 ```
 
 _Action_ modifies the existed facts or to generate new ones about the table. 
-They can be divided into four groups by their functions: 
-
-* [Cell cleansing](#cell-cleansing)
-    * [Cell merging](#cell-merging)
-    * [Cell splitting](#cell-splitting)
-    * [Cell content modification](#cell-content-modification)
-* [Role analysis](#role-analysis)
-    * [Cell annotating](#cell-annotating)
-    * [Entry and label generating](#entry-and-label-generating)
-* [Structural analysis](#structural-analysis)
-    * [Entry-label associating](#entry-label-associating)
-    * [Label-label associating](#label-label-associating)
-* [Interpretation](#interpretation)
-    * [Label categorizing](#label-categorizing)
-    * [Label grouping](#label-grouping)
+They can be divided into four groups by their functions: cell cleansing, role analysis, structural analysis, and interpretation.
 
 ## Cell cleansing
 Hand-coded tables often have an inaccurate layout (e.g. improperly split or merged cells) and messy text content (e.g. typos, homoglyphs, extra spaces, or errors in indents).
@@ -230,14 +216,28 @@ As a result, the table (_a_) is transformed into the table (_b_).
 
 ### Cell content modification
 
+<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/crl_diagrams/set_text.svg" alt="Railroad diagram"/></p>
+
+```
+set_text ::= 'set text' expression 'to' identifier EOL
+```
+
+<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/crl_diagrams/set_indent.svg" alt="Railroad diagram"/></p>
+```
+set_indent ::= 'set indent' expression 'to' identifier EOL
+```
+
 There are two actions modifying cell content.
 The first sets a new value `string_value` to a cell `cell`:
+
 ```
 set text string_value to cell
 ```
+
 Some string processing (e.g. regular expressions and string matching algorithms) implemented as Java-methods can be involved in the action. 
 
 The second one modifies the indent value `integer_value` of a cell `cell`:
+
 ```
 set indent integer_value to cell
 ```
@@ -249,7 +249,14 @@ We also enable associating cells with user-defined tags that can assist in both 
 
 ### Cell annotating
 
+<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/crl_diagrams/set_tag.svg" alt="set_tag diagram"/></p>
+
+```
+set_tag ::= 'set tag' expression 'to' identifier EOL
+```
+
 The action provides annotating a cell `cell` with a tag word or phrase `string_value`:
+
 ```
 set tag string_value to cell
 ```
@@ -266,6 +273,7 @@ we can assume that each of them has an empty cell (stub head region) located in 
 It can be considered as a _critical cell_ (Nagy, 2012) which determines three functional regions: body, head, and stub.
 
 The rule based on the assumption adds the tag word (`body`) to each cell `c` located in the body.
+
 ```
 rule #n1
   when
@@ -275,6 +283,7 @@ rule #n1
     set tag "body" to c
 end
 ```
+
 Similarly, we can write rules for tagging the corresponding cells with the words: `head` and `stub`.
 
 ```
@@ -294,11 +303,13 @@ rule #n3
     set tag "stub" to c
 end
 ```
+
 As a result of matching these rules against the cells of the table shown in the picture below, 
 
 <p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/sample_annot1.png" alt="Sample Table" width="250"/></p>
 
 we recover the following facts:
+
 ```
  c1=(cl=3, rt=3, cr=3, rb=3, value="1", tag="body"),...,
 c12=(cl=6, rt=5, cr=6, rb=5, value="5", tag="body"),
@@ -309,6 +320,17 @@ c23=(cl=2, rt=5, cr=2, rb=5, value="g", tag="stub")
 ```
 
 ### Entry and label generating
+
+<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/crl_diagrams/new_entry.svg" alt="Railroad diagram"/></p>
+
+```
+new_entry ::= 'new entry' identifier ('as' expression)? EOL
+```
+
+<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/crl_diagrams/new_label.svg" alt="Railroad diagram"/></p>
+```
+new_label ::= 'new label' identifier ('as' expression)? EOL
+```
 
 Two actions presented below generate entries and labels in a cell `cell`, 
 using string expressions `entry_value` and `label_value` usually obtained as a result of string processing its textual content:
@@ -529,40 +551,6 @@ rule #n
     group l1 with l2
 end
 ```
-
-
-
-### set_tag
-> 'set tag' java_expression 'to' Identifier
-<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/crl_diagrams/set_tag.svg" alt="set_tag diagram"/></p>
-
-### new_entry
-> 'new entry' Identifier ( 'as' java_expression )?
-<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/crl_diagrams/new_entry.svg" alt="new_entry diagram"/></p>
-
-### new_label
-> 'new label' Identifier ( 'as' java_expression )?
-<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/crl_diagrams/new_label.svg" alt="new_label diagram"/></p>
-
-### add_label
-> 'add label' java_expression ( 'of' java_expression )? 'to' advanced_identifier
-<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/crl_diagrams/add_label.svg" alt="add_label diagram"/></p>
-
-### set_parent
-> 'set parent' advanced_identifier 'to' advanced_identifier
-<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/crl_diagrams/set_parent.svg" alt="set_parent diagram"/></p>
-
-### set_category
-> 'set category' java_expression 'to' advanced_identifier
-<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/crl_diagrams/set_category.svg" alt="set_category diagram"/></p>
-
-### group
-> 'group' advanced_identifier 'with' advanced_identifier
-<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/crl_diagrams/group.svg" alt="group diagram"/></p>
-
-### operand
-> java_expression
-<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/crl_diagrams/operand.svg" alt="operand diagram"/></p>
 
 ## Resources
 * [ANTLR Grammar of CRL](../blob/master/src/main/resources/CRL.g)
