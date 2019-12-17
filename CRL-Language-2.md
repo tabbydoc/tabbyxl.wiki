@@ -73,12 +73,19 @@ Each of the conditions placed in the left-hand side of a rule has to be true to 
 ## Condition
 <p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/crl_diagrams/condition.svg" alt="Railroad diagram"/>
 </p>
-<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/crl_diagrams/query_type.svg" alt="Railroad diagram"/></p>
-<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/crl_diagrams/assignment.svg" alt="Railroad diagram"/></p>
-
 ```
 condition  ::= query_type identifier? (':' (constraint (',' constraint)* (',' assignment)? | assignment))? EOL
+```
+
+### Query Type
+<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/crl_diagrams/query_type.svg" alt="Railroad diagram"/></p>
+```
 query_type ::= 'cell' | 'entry' | 'label' | 'category' | 'no cells' | 'no entries' | 'no labels' | 'no categories'
+```
+
+### Assignment 
+<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/crl_diagrams/assignment.svg" alt="Railroad diagram"/></p>
+```
 assignment ::= identifier ':' expression
 ```
 
