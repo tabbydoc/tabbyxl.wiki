@@ -41,73 +41,69 @@ operand      ::= java_expression
 > 'no'? query java_identifier? (':' (constraint (',' constraint)* (',' assignment)? | assignment))? EOL
 <p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/crl_diagrams/condition.svg" alt="condition diagram"/></p>
 
-### query 
+### query
 > 'cell' | 'cells' | 'label' | 'labels' | 'entry' | 'entries' | 'category' | 'categories'
 <p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/crl_diagrams/query.svg" alt="query diagram"/></p>
 
-### constraint 
+### constraint
 > java_boolean_expression
 <p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/crl_diagrams/constraint.svg" alt="constraint diagram"/></p>
 
-### assignment 
+### assignment
 > java_identifier ':' java_string_expression
 <p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/crl_diagrams/assignment.svg" alt="assignment diagram"/></p>
 
-### action 
+### action
 > merge | split | set_text | set_indent | set_tag | new_entry | new_label | add_label | set_parent | set_category | group
 <p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/crl_diagrams/action.svg" alt="action diagram"/></p>
 
-### set_tag: 
-> 'set tag' java_expression 'to' Identifier
-<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/set_tag_diagram.svg" alt="Set_tag diagram"/></p>
-
-### set_text: 
-> 'set text' java_expression 'to' Identifier
-<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/set_text_diagram.svg" alt="Set_text diagram"/></p>
-
-### set_indent: 
-> 'set indent' Int_literal 'to' Identifier
-<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/set_indent_diagram.svg" alt="Set_indent diagram"/></p>
-
-### split: 
-> 'split' Identifier
-<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/split_diagram.svg" alt="Split diagram"/></p>
-
-### merge: 
+### merge
 > 'merge' Identifier 'with' Identifier
-<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/merge_diagram.svg" alt="Merge diagram"/></p>
+<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/crl_diagrams/merge.svg" alt="merge diagram"/></p>
 
-### new_entry: 
+### split
+> 'split' Identifier
+<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/crl_diagrams/split.svg" alt="split diagram"/></p>
+
+### set_text
+> 'set text' java_expression 'to' Identifier
+<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/crl_diagrams/set_text.svg" alt="set_text diagram"/></p>
+
+### set_indent
+> 'set indent' Int_literal 'to' Identifier
+<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/crl_diagrams/set_indent.svg" alt="set_indent diagram"/></p>
+
+### set_tag
+> 'set tag' java_expression 'to' Identifier
+<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/crl_diagrams/set_tag.svg" alt="set_tag diagram"/></p>
+
+### new_entry
 > 'new entry' Identifier ( 'as' java_expression )?
-<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/new_entry_diagram.svg" alt="New_entry diagram"/></p>
+<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/crl_diagrams/new_entry.svg" alt="new_entry diagram"/></p>
 
-### set_value: 
-> 'set value' java_expression 'to' advanced_identifier
-<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/set_value_diagram.svg" alt="Set_value diagram"/></p>
-
-### set_category: 
-> 'set category' java_expression 'to' advanced_identifier
-<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/set_category_diagram.svg" alt="Set_category diagram"/></p>
-
-### set_parent: 
-> 'set parent' advanced_identifier 'to' advanced_identifier
-<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/set_parent_diagram.svg" alt="Set_parent diagram"/></p>
-
-### group: 
-> 'group' advanced_identifier 'with' advanced_identifier
-<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/group_diagram.svg" alt="Group diagram"/></p>
-
-### add_label: 
-> 'add label' java_expression ( 'of' java_expression )? 'to' advanced_identifier
-<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/add_label_diagram.svg" alt="Add_label diagram"/></p>
-
-### new_label: 
+### new_label
 > 'new label' Identifier ( 'as' java_expression )?
-<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/new_label_diagram.svg" alt="New_label diagram"/></p>
+<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/crl_diagrams/new_label.svg" alt="new_label diagram"/></p>
 
-### update: 
-> 'update' advanced_identifier
-<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/update_diagram.svg" alt="Update diagram"/></p>
+### add_label
+> 'add label' java_expression ( 'of' java_expression )? 'to' advanced_identifier
+<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/crl_diagrams/add_label.svg" alt="add_label diagram"/></p>
+
+### set_parent
+> 'set parent' advanced_identifier 'to' advanced_identifier
+<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/crl_diagrams/set_parent.svg" alt="set_parent diagram"/></p>
+
+### set_category
+> 'set category' java_expression 'to' advanced_identifier
+<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/crl_diagrams/set_category.svg" alt="set_category diagram"/></p>
+
+### group
+> 'group' advanced_identifier 'with' advanced_identifier
+<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/crl_diagrams/group.svg" alt="group diagram"/></p>
+
+### operand
+> java_expression
+<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/crl_diagrams/operand.svg" alt="operand diagram"/></p>
 
 ## Resources
 * [ANTLR Grammar of CRL](../blob/master/src/main/resources/CRL.g)
