@@ -19,7 +19,7 @@ We used our platform to implemented software for extracting data from tables of 
 
 The extracted data (relational tables) enables us to generate fragments of a conceptual model as class diagrams in UML notation. See an example of a generated class diagram in the figure below. Note that the original class diagram was presented in Russian as well as ISI reports. We translated it in English only for this demonstration.
 
-<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/example4_uml.svg" alt="Example" width="350"/></p>
+<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/niikhimmash_example_uml.svg" alt="Example" width="350"/></p>
 
 > A fragment of a conceptual model that was automatically built by using tabular data extracted from an ISI report
 
@@ -38,7 +38,7 @@ All tables can be separated into two types by their layout forms.
 
 The figure below illustrates an arbitrary table (left) as an example of Form 1 being used in ISI reports. In the figure (right), you can also see a corresponding relational table in the canonical form that is generated as a result of the table transformation.
 
-<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/example4_form1.svg" alt="Example" width="500"/></p>
+<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/niikhimmash_example_form1.svg" alt="Example" width="500"/></p>
 
 > Figure depicts the first layout form type of arbitrary tables (Form 1) extracted from ISI reports (left) and the corresponding canonical form (right)
 
@@ -59,7 +59,7 @@ The tables extracted from ISI reports satisfy the following assumptions:
 
 The figure below illustrates an arbitrary table (left) as an example of Form 2 being used in ISI reports. In the figure (right), you can also see a corresponding relational table in the canonical form that is generated as a result of the table transformation.
 
-<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/example4_form2.svg" alt="Example" width="250"/></p>
+<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/niikhimmash_example_form2.svg" alt="Example" width="250"/></p>
 
 > Figure depicts the second layout form type of arbitrary tables (Form 2) extracted from ISI reports (left) and the corresponding canonical form (right)
 
