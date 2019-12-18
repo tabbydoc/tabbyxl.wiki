@@ -28,7 +28,7 @@ This example presents the ruleset used in the workflow. It also provides a sampl
 
 ## Sample data
 
-*[Download the sample data](https://github.com/tabbydoc/examples/blob/master/tabbyxl/example3/data/tables.xlsx)*
+*[Download the sample data](https://github.com/tabbydoc/examples/blob/master/tabbyxl/irkstat_example/data/tables.xlsx)*
 
 The sample data are a result of converting all tables from a statistical report to Excel format. The original data can be requested from Irkuskstat by the report code `061god`. It contains 148 tables describing air protection in Irkutsk region in the 2013 year. Note that we added some noise to numeric values in the tables included in the sample data.
 
@@ -53,7 +53,7 @@ The assumptions listed above allowed us to develop the ruleset for transforming 
 
 ## Ruleset
 
-*[Download the ruleset](https://github.com/tabbydoc/examples/blob/master/tabbyxl/example3/results/crl2j/rules.crl)*
+*[Download the ruleset](https://github.com/tabbydoc/examples/blob/master/tabbyxl/irkstat_example/results/crl2j/rules.crl)*
 
 The ruleset we used contains 7 rules expressed in CRL format as follows:
 
