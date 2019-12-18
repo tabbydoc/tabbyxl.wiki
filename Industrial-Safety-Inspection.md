@@ -34,7 +34,7 @@ All tables can be separated into two types by their layout forms.
 
 ### Form 1
 
-*[Download the sample data](https://github.com/tabbydoc/examples/blob/master/tabbyxl/example4/form1/data/tables.xlsx)*
+*[Download the sample data](https://github.com/tabbydoc/examples/blob/master/tabbyxl/niikhimmash_example/form1/data/tables.xlsx)*
 
 The figure below illustrates an arbitrary table (left) as an example of Form 1 being used in ISI reports. In the figure (right), you can also see a corresponding relational table in the canonical form that is generated as a result of the table transformation.
 
@@ -55,7 +55,7 @@ The tables extracted from ISI reports satisfy the following assumptions:
 
 ### Form 2
 
-*[Download the sample data](https://github.com/tabbydoc/examples/blob/master/tabbyxl/example4/form2/data/tables.xlsx)*
+*[Download the sample data](https://github.com/tabbydoc/examples/blob/master/tabbyxl/niikhimmash_example/form2/data/tables.xlsx)*
 
 The figure below illustrates an arbitrary table (left) as an example of Form 2 being used in ISI reports. In the figure (right), you can also see a corresponding relational table in the canonical form that is generated as a result of the table transformation.
 
@@ -71,7 +71,7 @@ The assumptions listed above allowed us to develop two rulesets for transforming
 
 ### for Form 1
 
-*[Download the ruleset](https://github.com/tabbydoc/examples/blob/master/tabbyxl/example4/form1/results/crl2j/rules.crl)*
+*[Download the ruleset](https://github.com/tabbydoc/examples/blob/master/tabbyxl/niikhimmash_example/form1/results/crl2j/rules.crl)*
 
 The ruleset we used contains 7 rules expressed in CRL format as follows:
 
@@ -158,7 +158,7 @@ end
 
 ### for Form 2
 
-*[Download the ruleset](https://github.com/tabbydoc/examples/blob/master/tabbyxl/example4/form2/results/crl2j/rules.crl)*
+*[Download the ruleset](https://github.com/tabbydoc/examples/blob/master/tabbyxl/niikhimmash_example/form2/results/crl2j/rules.crl)*
 
 The ruleset we used contains only 1 rule expressed in CRL format.
 It generates labels from cells located in the left column and entries from cells located in the right column,
