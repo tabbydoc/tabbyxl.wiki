@@ -7,8 +7,8 @@ This simple example demonstrates the main functionality of the software platform
   - [in CRL](#in-crl)
   - [in DRL](#in-drl)
 - [Steps to reproduce](#steps-to-reproduce)
-  - [with CRL2J](#with-crl2j)
   - [with Drools](#with-drools)
+  - [with CRL2J](#with-crl2j)
   - [with MvnGen](#with-mvngen)
 
 ## Overview
@@ -206,9 +206,19 @@ cd <path to your directory>
 
 **Step 6.** Run `TabbyXL` in your console as explained below.
 
-### with CRL2J
+### with Drools
 
 **Step 6.1.** In order to obtain results, run the executable JAR with the following command:
+
+```bash
+java -jar TabbyXL-1.1.0-jar-with-dependencies.jar -input data/tables.xlsx -ruleset results/drools/rules.drl -output results/drools/extracted -ruleEngineConfig results/drools/config/drools.properties
+```
+
+See the extracted data in the output directory `results/drools/extracted`.
+
+### with CRL2J
+
+**Step 6.2.** In order to obtain results, run the executable JAR with the following command:
 
 ```bash
 java -jar TabbyXL-1.1.0-jar-with-dependencies.jar -input data/tables.xlsx -ruleset results/crl2j/rules.crl -output results/crl2j/extracted
@@ -233,16 +243,6 @@ Exception in thread "main" java.lang.IllegalStateException
 
 See the extracted data in the output directory `results/crl2j/extracted`.
 
-### with Drools
-
-**Step 6.2.** In order to obtain results, run the executable JAR with the following command:
-
-```bash
-java -jar TabbyXL-1.1.0-jar-with-dependencies.jar -input data/tables.xlsx -ruleset results/drools/rules.drl -output results/drools/extracted -ruleEngineConfig results/drools/config/drools.properties
-```
-
-See the extracted data in the output directory `results/drools/extracted`.
-
 ### with MvnGen
 
 **Step 6.3.** In order to create a Maven project containing the source code generated from the CRL ruleset, run the executable JAR with the following command:
@@ -260,11 +260,11 @@ The created project has the directory structure in accordance with Maven convent
 +-- src/
 ¦   L-- main/
 ¦       L-- java/
-¦           +-- SpreadsheetTableCanonicalizer.java <Main-class>
-¦           L-- generated/
-¦               +-- TableConsumer1.java <generated from Rule1>
-¦               +-- ...
-¦               L-- TableConsumer7.java <<generated from Rule7>
+¦           +-- generated/
+¦           ¦   +-- TableConsumer1.java <generated from Rule1>
+¦           ¦   +-- ...
+¦           ¦   L-- TableConsumer7.java <generated from Rule7>
+¦           L-- SpreadsheetTableCanonicalizer.java <Main-class>
 L-- pom.xml <POM file>
 ```
 
