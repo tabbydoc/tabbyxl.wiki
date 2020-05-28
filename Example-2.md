@@ -4,8 +4,8 @@ This simple example demonstrates the main functionality of the software platform
 
 - [Overview](#overview)
 - [Ruleset](#ruleset)
-  - [in CRL](#in-crl)
   - [in DRL](#in-drl)
+  - [in CRL](#in-crl)
 - [Steps to reproduce](#steps-to-reproduce)
   - [with Drools](#with-drools)
   - [with CRL2J](#with-crl2j)
@@ -35,72 +35,8 @@ A reference ruleset designed for this task contains only 7 rules that are execut
 7. Associate entries with column labels.
 
 Two possible implementations of this ruleset are presented below: 
-* [CRL](#crl) for running with [CRL2J](#with-crl2j) option
 * [DRL](#drl) for running with [Drools](#with-drools) option
-
-### in CRL
-*[Download the ruleset](https://github.com/tabbydoc/examples/blob/master/tabbyxl/example2/results/crl2j/rules.crl)*
-
-```
-rule #1
-  when
-    cell corner: cl == 1, rt == 1, blank
-    cell c: cr <= corner.cr, rt > corner.rb, !blank, !tagged
-  then
-    set tag "stub" to c
-    new label c
-end
-
-rule #2
-  when
-    cell corner: cl == 1, rt == 1, blank
-    cell c: rb <= corner.rb, cl > corner.cr, !blank, !tagged
-  then
-    set tag "head" to c
-    new label c
-end
-
-rule #3
-  when
-    cell corner: cl == 1, rt == 1, blank
-    cell c: cl > corner.cr, rt > corner.rb, !tagged
-  then
-    set tag "body" to c
-    new entry c
-end
-
-rule #4
-  when
-    cell c1: tag == "stub"
-    cell c2: tag == "stub", cl == c1.cl, cr == c1.cr
-  then
-    group c1.label with c2.label
-end
-
-rule #5
-  when
-    cell c1: tag == "head"
-    cell c2: tag == "head", rt == c1.rt, rb == c1.rb
-  then
-    group c1.label with c2.label
-end
-
-rule #6
-  when
-    cell c1: tag == "stub"
-    cell c2: tag == "body", rt >= c1.rt, rb <= c1.rb
-  then
-    add label c1.label to c2.entry
-end
-
-rule #7
-  when
-    cell c1: tag == "head"
-    cell c2: tag == "body", cl >= c1.cl, cr <= c1.cr
-  then
-    add label c1.label to c2.entry
-end
-```
+* [CRL](#crl) for running with [CRL2J](#with-crl2j) option
 
 ### in DRL
 *[Download the ruleset](https://github.com/tabbydoc/examples/blob/master/tabbyxl/example2/results/drools/rules.drl)*
@@ -168,6 +104,70 @@ rule "#7" salience -3 no-loop true
     c2: CCell(tag == "body", cl >= c1.cl, cr <= c1.cr);
   then
     c2.getEntry().addLabel(c1.getLabel());
+end
+```
+
+### in CRL
+*[Download the ruleset](https://github.com/tabbydoc/examples/blob/master/tabbyxl/example2/results/crl2j/rules.crl)*
+
+```
+rule #1
+  when
+    cell corner: cl == 1, rt == 1, blank
+    cell c: cr <= corner.cr, rt > corner.rb, !blank, !tagged
+  then
+    set tag "stub" to c
+    new label c
+end
+
+rule #2
+  when
+    cell corner: cl == 1, rt == 1, blank
+    cell c: rb <= corner.rb, cl > corner.cr, !blank, !tagged
+  then
+    set tag "head" to c
+    new label c
+end
+
+rule #3
+  when
+    cell corner: cl == 1, rt == 1, blank
+    cell c: cl > corner.cr, rt > corner.rb, !tagged
+  then
+    set tag "body" to c
+    new entry c
+end
+
+rule #4
+  when
+    cell c1: tag == "stub"
+    cell c2: tag == "stub", cl == c1.cl, cr == c1.cr
+  then
+    group c1.label with c2.label
+end
+
+rule #5
+  when
+    cell c1: tag == "head"
+    cell c2: tag == "head", rt == c1.rt, rb == c1.rb
+  then
+    group c1.label with c2.label
+end
+
+rule #6
+  when
+    cell c1: tag == "stub"
+    cell c2: tag == "body", rt >= c1.rt, rb <= c1.rb
+  then
+    add label c1.label to c2.entry
+end
+
+rule #7
+  when
+    cell c1: tag == "head"
+    cell c2: tag == "body", cl >= c1.cl, cr <= c1.cr
+  then
+    add label c1.label to c2.entry
 end
 ```
 
