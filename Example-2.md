@@ -312,8 +312,7 @@ Run Maven to get an executable application (JAR file) as follows:
 ```bash
 mvn clean install
 ```
-> To build the required executable JAR file with dependencies from the source code, 
-preliminary, you should download and install [Apache Maven](https://maven.apache.org).
+> To build the required executable JAR file with dependencies from the source code, preliminary, you should download and install [Apache Maven](https://maven.apache.org).
 
 See the results of the building executable application (JAR file) in the direcory `myapp/target`
 
