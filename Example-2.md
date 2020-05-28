@@ -248,12 +248,12 @@ See the extracted data in the output directory `results/drools/extracted`.
 **Step 6.3.** In order to create a Maven project containing the source code generated from the CRL ruleset, run the executable JAR with the following command:
 
 ```bash
-java -cp TabbyXL-1.1.0-jar-with-dependencies.jar ru.icc.td.tabbyxl.MvnGen results/crl2j/rules.crl results/mvngen/app
+java -cp TabbyXL-1.1.0-jar-with-dependencies.jar ru.icc.td.tabbyxl.MvnGen results/crl2j/rules.crl myapp
 ```
 
 *Please, check that you run `java` included in JDK. You also can try to use `"%JAVA_HOME%/bin/java"` instead of `java` .*
 
-See the created project in the output directory `results/mvngen/app`.
+See the created project in the output directory `myapp`.
 
 The created project has the directory structure in accordance with Maven conventions as follows:
 ```
@@ -301,20 +301,20 @@ public void accept(CTable table) {
 
 The created Maven project can be built by Apache Maven.
 
-Go the project directory to `results/mvngen/app` as follows:
+Go the project directory to `myapp` as follows:
 ```bash
-cd results/mvngen/app
+cd myapp
 ```
 
 Run Maven to get an executable application (JAR file) as follows:
 ```bash
 mvn clean install
 ```
-> See the results of the building executable application (JAR file) in the direcory `results/mvngen/app/target`
+> See the results of the building executable application (JAR file) in the direcory `myapp/target`
 
 Test the executable application (JAR file) as follows:
 ```bash
 java -jar target\SpreadsheetTableExtractorApp-1.0-SNAPSHOT-jar-with-dependencies.jar ..\..\data\tables.xlsx >> results.log
 ```
 
-See results in results.log file.
+See results in `myapp/results.log` file.
