@@ -9,6 +9,7 @@ This simple example demonstrates the main functionality of the software platform
 - [Steps to reproduce](#steps-to-reproduce)
   - [with CRL2J](#with-crl2j)
   - [with Drools](#with-drools)
+  - [with MvnGen](#with-mvngen)
 
 ## Overview
 
