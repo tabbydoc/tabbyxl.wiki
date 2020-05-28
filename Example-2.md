@@ -314,7 +314,7 @@ mvn clean install
 
 Test the executable application (JAR file) as follows:
 ```bash
-java -jar target\SpreadsheetTableExtractorApp-1.0-SNAPSHOT-jar-with-dependencies.jar ..\data\tables.xlsx >> results.log
+java -jar target/SpreadsheetTableExtractorApp-1.0-SNAPSHOT-jar-with-dependencies.jar ../data/tables.xlsx >> results.log
 ```
 
 See results in `myapp/results.log` file.
