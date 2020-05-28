@@ -7,8 +7,8 @@ This simple example demonstrates the main functionality of the software platform
   - [in CRL](#in-crl)
   - [in DRL](#in-drl)
 - [Steps to reproduce](#steps-to-reproduce)
-  - [with CRL2J](#with-crl2j)
   - [with Drools](#with-drools)
+  - [with CRL2J](#with-crl2j)
   - [with MvnGen](#with-mvngen)
 
 ## Overview
@@ -35,64 +35,8 @@ A reference ruleset designed for this task contains only 7 rules that are execut
 7. Associate row labels with the category `B`.
 
 Two possible implementations of this ruleset are presented below: 
-* [CRL](#crl) for running with [CRL2J](#with-crl2j) option
 * [DRL](#drl) for running with [Drools](#with-drools) option
-
-### in CRL
-*[Download the ruleset](https://github.com/tabbydoc/examples/blob/master/tabbyxl/example1/results/crl2j/rules.crl)*
-
-```
-rule #1
-  when
-    cell c: text.matches("NA")
-  then
-    set text "" to c
-end
-
-rule #2
-  when
-    cell c: (cl % 2) == 0, !blank
-  then
-    new entry c
-end
-
-rule #3
-  when
-    cell c: (cl % 2) == 1
-  then
-    new label c
-end
-
-rule #4
-  when
-    entry e
-    label l: cell.cr == e.cell.cr
-  then
-    add label l to e
-end
-
-rule #5
-  when
-    entry e
-    label l: cell.rt == e.cell.rt, cell.cl == e.cell.cl - 1
-  then
-    add label l to e
-end
-
-rule #6
-  when
-    label l: cell.rt == 1
-  then
-    set category "A" to l
-end
-
-rule #7
-  when
-    label l: cell.rt > 1
-  then
-    set category "B" to l
-end
-```
+* [CRL](#crl) for running with [CRL2J](#with-crl2j) option
 
 ### in DRL
 *[Download the ruleset](https://github.com/tabbydoc/examples/blob/master/tabbyxl/example1/results/drools/rules.drl)*
@@ -155,6 +99,62 @@ rule "#7" salience -4 no-loop true
 end
 ```
 
+### in CRL
+*[Download the ruleset](https://github.com/tabbydoc/examples/blob/master/tabbyxl/example1/results/crl2j/rules.crl)*
+
+```
+rule #1
+  when
+    cell c: text.matches("NA")
+  then
+    set text "" to c
+end
+
+rule #2
+  when
+    cell c: (cl % 2) == 0, !blank
+  then
+    new entry c
+end
+
+rule #3
+  when
+    cell c: (cl % 2) == 1
+  then
+    new label c
+end
+
+rule #4
+  when
+    entry e
+    label l: cell.cr == e.cell.cr
+  then
+    add label l to e
+end
+
+rule #5
+  when
+    entry e
+    label l: cell.rt == e.cell.rt, cell.cl == e.cell.cl - 1
+  then
+    add label l to e
+end
+
+rule #6
+  when
+    label l: cell.rt == 1
+  then
+    set category "A" to l
+end
+
+rule #7
+  when
+    label l: cell.rt > 1
+  then
+    set category "B" to l
+end
+```
+
 ## Steps to reproduce
 
 **Step 1.** Download and install [Java SE Development Kit 8](http://www.oracle.com/technetwork/java/javase/downloads) or more.
@@ -190,9 +190,19 @@ cd <path to your directory>
 
 **Step 6.** Run `TabbyXL` in your console as explained below.
 
-### with CRL2J
+### with Drools
 
 **Step 6.1.** In order to obtain results, run the executable JAR with the following command:
+
+```bash
+java -jar TabbyXL-1.1.0-jar-with-dependencies.jar -input data/tables.xlsx -ruleset results/drools/rules.drl -output results/drools/extracted -ruleEngineConfig results/drools/config/drools.properties
+```
+
+See the extracted data in the output directory `results/drools/extracted`.
+
+### with CRL2J
+
+**Step 6.2.** In order to obtain results, run the executable JAR with the following command:
 
 ```bash
 java -jar TabbyXL-1.1.0-jar-with-dependencies.jar -input data/tables.xlsx -ruleset results/crl2j/rules.crl -output results/crl2j/extracted
@@ -217,16 +227,6 @@ Exception in thread "main" java.lang.IllegalStateException
 
 See the extracted data in the output directory `results/crl2j/extracted`.
 
-### with Drools
-
-**Step 6.2.** In order to obtain results, run the executable JAR with the following command:
-
-```bash
-java -jar TabbyXL-1.1.0-jar-with-dependencies.jar -input data/tables.xlsx -ruleset results/drools/rules.drl -output results/drools/extracted -ruleEngineConfig results/drools/config/drools.properties
-```
-
-See the extracted data in the output directory `results/drools/extracted`.
-
 ### with MvnGen
 
 **Step 6.3.** In order to create a Maven project containing the source code generated from the CRL ruleset, run the executable JAR with the following command:
@@ -242,11 +242,11 @@ The created project has the directory structure in accordance with Maven convent
 +-- src/
 ¦   L-- main/
 ¦       L-- java/
-¦           +-- SpreadsheetTableCanonicalizer.java <Main-class>
 ¦           L-- generated/
-¦               +-- TableConsumer1.java <generated from Rule1>
-¦               +-- ...
-¦               L-- TableConsumer7.java <<generated from Rule7>
+¦           ¦   +-- TableConsumer1.java <generated from Rule1>
+¦           ¦   +-- ...
+¦           ¦   L-- TableConsumer7.java <generated from Rule7>
+¦           L-- SpreadsheetTableCanonicalizer.java <Main-class>
 L-- pom.xml <POM file>
 ```
 
