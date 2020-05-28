@@ -4,8 +4,8 @@ This simple example demonstrates the main functionality of the software platform
 
 - [Overview](#overview)
 - [Ruleset](#ruleset)
-  - [in CRL](#in-crl)
   - [in DRL](#in-drl)
+  - [in CRL](#in-crl)
 - [Steps to reproduce](#steps-to-reproduce)
   - [with Drools](#with-drools)
   - [with CRL2J](#with-crl2j)
