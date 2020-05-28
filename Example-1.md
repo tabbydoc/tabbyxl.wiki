@@ -159,13 +159,13 @@ end
 
 **Step 1.** Download and install [Java SE Development Kit 8](http://www.oracle.com/technetwork/java/javase/downloads) or more.
 
-*Note that `TabbyXL` uses Java compiler included in JDK to compile Java code automatically generated from CRL rules with `CRL2J` option. This requires to use JDK, not JRE. However, JRE is enough for reproducing this experiment with `Drools-DSL`,  `Drools`, or `Jess` option. In that case, you can use [Java SE Runtime Environment 8](http://www.oracle.com/technetwork/java/javase/downloads) or more.*
+> Note that `TabbyXL` uses Java compiler included in JDK to compile Java code automatically generated from CRL rules with `CRL2J` option. This requires to use JDK, not JRE. However, JRE is enough for reproducing this experiment with `Drools-DSL`,  `Drools`, or `Jess` option. In that case, you can use [Java SE Runtime Environment 8](http://www.oracle.com/technetwork/java/javase/downloads) or more.
 
 **Step 2.** Download and unpack [zip archive](https://github.com/tabbydoc/examples/blob/master/tabbyxl/example1.zip) that contains the data files of this example into your directory.
 
 **Step 3.** Download and unpack [`tabbyxl-1.1.0.zip`](https://github.com/tabbydoc/tabbyxl/releases/tag/v1.1.0) into this directory.
 
-*Note that you can also build `TabbyXL-1.1.0-jar-with-dependencies.jar` (the required executable JAR file with dependencies) from [the source code](https://github.com/tabbydoc/tabbyxl/releases/tag/v1.1.0) ([read the instruction on building with Apache Maven](https://github.com/tabbydoc/tabbyxl/blob/master/README.md#building-with-apache-maven)).*
+> Note that you can also build `TabbyXL-1.1.0-jar-with-dependencies.jar` (the required executable JAR file with dependencies) from [the source code](https://github.com/tabbydoc/tabbyxl/releases/tag/v1.1.0) ([read the instruction on building with Apache Maven](https://github.com/tabbydoc/tabbyxl/blob/master/README.md#building-with-apache-maven)).
 
 **Step 4.** As a result you will get the following structure of your directory:
 ```
@@ -198,7 +198,7 @@ cd <path to your directory>
 java -jar TabbyXL-1.1.0-jar-with-dependencies.jar -input data/tables.xlsx -ruleset results/crl2j/rules.crl -output results/crl2j/extracted
 ```
 
-*Note that, with this option, you should run `java` included in JDK, not JRE. Otherwise, you get the following message:*
+> Note that, with this option, you should run `java` included in JDK, not JRE. Otherwise, you get the following message:
 
 ```java
 Exception in thread "main" java.lang.IllegalStateException
@@ -209,7 +209,7 @@ Exception in thread "main" java.lang.IllegalStateException
         at ru.icc.td.tabbyxl.TabbyXL.main(TabbyXL.java:487)
 ```
 
-*If you see this message, then, please, check that you run `java` included in JDK. You also can try to use `"%JAVA_HOME%/bin/java"` instead of `java` as follows.*
+> If you see this message, then, please, check that you run `java` included in JDK. You also can try to use `"%JAVA_HOME%/bin/java"` instead of `java` as follows.*
 
 ```bash
 "%JAVA_HOME%/bin/java" -jar TabbyXL-1.1.0-jar-with-dependencies.jar -input data/tables.xlsx -ruleset results/crl2j/rules.crl -output results/crl2j/extracted
@@ -234,10 +234,8 @@ See the extracted data in the output directory `results/drools/extracted`.
 ```bash
 java -cp TabbyXL-1.1.0-jar-with-dependencies.jar ru.icc.td.tabbyxl.MvnGen results/crl2j/rules.crl myapp
 ```
-
-*Please, check that you run `java` included in JDK. You also can try to use `"%JAVA_HOME%/bin/java"` instead of `java` .*
-
-See the created project in the output directory `myapp`.
+> Please, check that you run `java` included in JDK. You also can try to use `"%JAVA_HOME%/bin/java"` instead of `java`.
+> See the created project in the output directory `myapp`.
 
 The created project has the directory structure in accordance with Maven conventions as follows:
 ```
@@ -280,12 +278,12 @@ Go the project directory to `myapp` as follows:
 ```bash
 cd myapp
 ```
-
 Run Maven to get an executable application (JAR file) as follows:
 ```bash
 mvn clean install
 ```
-> See the results of the building executable application (JAR file) in the direcory `myapp/target`
+
+See the results of the building executable application (JAR file) in the direcory `myapp/target`
 
 Test the executable application (JAR file) as follows:
 ```bash
