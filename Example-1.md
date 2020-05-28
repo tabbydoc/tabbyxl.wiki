@@ -254,9 +254,9 @@ L-- pom.xml <POM file>
 
 > Note that each rule of a source ruleset is translated from CRL to a separate Java class (`*.java` file). All generated classes implement `Consumer<T>`, a common functional interface provided by Java that represents a procedure with a single argument. Each class has a single method, `accept(T t)`, that performs an operation corresponding to a source rule on the given table. For example, a rule and the generated source code of the corresponding operation are shown below:
 ```
-  when
+when
     cell c: text.matches("NA")
-  then
+then
     set text "" to c
 ```
 ```java
