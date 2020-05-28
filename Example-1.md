@@ -9,6 +9,7 @@ This simple example demonstrates the main functionality of the software platform
 - [Steps to reproduce](#steps-to-reproduce)
   - [with CRL2J](#with-crl2j)
   - [with Drools](#with-drools)
+  - [with MvnGen](#with-mvngen)
 
 ## Overview
 
@@ -225,3 +226,70 @@ java -jar TabbyXL-1.1.0-jar-with-dependencies.jar -input data/tables.xlsx -rules
 ```
 
 See the extracted data in the output directory `results/drools/extracted`.
+
+### with MvnGen
+
+**Step 6.3.** In order to create a Maven project containing the source code generated from the CRL ruleset, run the executable JAR with the following command:
+
+```bash
+java -cp TabbyXL-1.1.0-jar-with-dependencies.jar ru.icc.td.tabbyxl.MvnGen results/crl2j/rules.crl myapp
+```
+
+*Please, check that you run `java` included in JDK. You also can try to use `"%JAVA_HOME%/bin/java"` instead of `java` .*
+
+See the created project in the output directory `myapp`.
+
+The created project has the directory structure in accordance with Maven conventions as follows:
+```
++-- src/
+¦   L-- main/
+¦       L-- java/
+¦           +-- SpreadsheetTableCanonicalizer.java <Main-class>
+¦           L-- generated/
+¦               +-- TableConsumer1.java <generated from Rule1>
+¦               +-- ...
+¦               L-- TableConsumer7.java <<generated from Rule7>
+L-- pom.xml <POM file>
+```
+
+> Note that each rule of a source ruleset is translated from CRL to a separate Java class (`*.java` file). All generated classes implement `Consumer<T>`, a common functional interface provided by Java that represents a procedure with a single argument. Each class has a single method, `accept(T t)`, that performs an operation corresponding to a source rule on the given table. For example, a rule and the generated source code of the corresponding operation are shown below:
+```
+  when
+    cell c: text.matches("NA")
+  then
+    set text "" to c
+```
+```java
+@Override
+public void accept(CTable table) {
+    Iterator<CCell> cIterator = table.getCells();
+    while (cIterator.hasNext()) {
+        CCell c = cIterator.next();
+        if (c.getText().matches("NA")) {
+            c.setText("");
+        }
+    }
+}
+```
+
+**Step 6.4.** 
+
+The created Maven project can be built by Apache Maven.
+
+Go the project directory to `myapp` as follows:
+```bash
+cd myapp
+```
+
+Run Maven to get an executable application (JAR file) as follows:
+```bash
+mvn clean install
+```
+> See the results of the building executable application (JAR file) in the direcory `myapp/target`
+
+Test the executable application (JAR file) as follows:
+```bash
+java -jar target/SpreadsheetTableExtractorApp-1.0-SNAPSHOT-jar-with-dependencies.jar ../data/tables.xlsx >> results.log
+```
+
+See results in `myapp/results.log` file.
