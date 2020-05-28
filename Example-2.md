@@ -241,3 +241,79 @@ java -jar TabbyXL-1.1.0-jar-with-dependencies.jar -input data/tables.xlsx -rules
 ```
 
 See the extracted data in the output directory `results/drools/extracted`.
+
+### with MvnGen
+
+**Step 6.3.** In order to create a Maven project containing the source code generated from the CRL ruleset, run the executable JAR with the following command:
+
+```bash
+java -cp TabbyXL-1.1.0-jar-with-dependencies.jar ru.icc.td.tabbyxl.MvnGen results/crl2j/rules.crl results/mvngen/app
+```
+
+*Please, check that you run `java` included in JDK. You also can try to use `"%JAVA_HOME%/bin/java"` instead of `java` .*
+
+See the created project in the output directory `results/mvngen/app`.
+
+The created project has the directory structure in accordance with Maven conventions as follows:
+```
++-- src/
+¦   L-- main/
+¦       L-- java/
+¦           +-- SpreadsheetTableCanonicalizer.java <Main-class>
+¦           L-- generated/
+¦               +-- TableConsumer1.java <generated from Rule1>
+¦               +-- ...
+¦               L-- TableConsumer7.java <<generated from Rule7>
+L-- pom.xml <POM file>
+```
+
+> Note that each rule of a source ruleset is translated from CRL to a separate Java class (`*.java` file). All generated classes implement `Consumer<T>`, a common functional interface provided by Java that represents a procedure with a single argument. Each class has a single method, `accept(T t)`, that performs an operation corresponding to a source rule on the given table. For example, a rule and the generated source code of the corresponding operation are shown below:
+```
+when
+    cell corner: cl == 1, rt == 1, blank
+    cell c: cr <= corner.cr, rt > corner.rb, !blank, !tagged
+then
+    set tag "stub" to c
+    new label c
+```
+```java
+@Override
+public void accept(CTable table) {
+    Iterator<CCell> cornerIterator = table.getCells();
+    while (cornerIterator.hasNext()) {
+        CCell corner = cornerIterator.next();
+        if ((corner.getCl() == 1) && (corner.getRt() == 1) && (corner.isBlank())) {
+            Iterator<CCell> cIterator = table.getCells();
+            while (cIterator.hasNext()) {
+                CCell c = cIterator.next();
+                if ((c.getCr() <= corner.getCr()) && (c.getRt() > corner.getRb()) && (!c.isBlank()) && (!c.isTagged())) {
+                    c.setTag("stub");
+                    c.newLabel();
+                }
+            }
+        }
+    }
+}
+```
+
+**Step 6.4.** 
+
+The created Maven project can be built by Apache Maven.
+
+1. Go the project directory to `results/mvngen/app` as follows:
+```bash
+cd results/mvngen/app
+```
+
+2. Run Maven to get an executable application (JAR file) as follows:
+```bash
+mvn clean install
+```
+> See the results of the building executable application (JAR file) in the direcory `results/mvngen/app/target`
+
+3. Test the executable application (JAR file) as follows:
+```bash
+java -jar target\SpreadsheetTableExtractorApp-1.0-SNAPSHOT-jar-with-dependencies.jar ..\..\data\tables.xlsx >> results.log
+```
+
+4. See results in results.log file.
