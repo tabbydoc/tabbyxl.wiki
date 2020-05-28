@@ -300,20 +300,20 @@ public void accept(CTable table) {
 
 The created Maven project can be built by Apache Maven.
 
-1. Go the project directory to `results/mvngen/app` as follows:
+Go the project directory to `results/mvngen/app` as follows:
 ```bash
 cd results/mvngen/app
 ```
 
-2. Run Maven to get an executable application (JAR file) as follows:
+Run Maven to get an executable application (JAR file) as follows:
 ```bash
 mvn clean install
 ```
 > See the results of the building executable application (JAR file) in the direcory `results/mvngen/app/target`
 
-3. Test the executable application (JAR file) as follows:
+Test the executable application (JAR file) as follows:
 ```bash
 java -jar target\SpreadsheetTableExtractorApp-1.0-SNAPSHOT-jar-with-dependencies.jar ..\..\data\tables.xlsx >> results.log
 ```
 
-4. See results in results.log file.
+See results in results.log file.
