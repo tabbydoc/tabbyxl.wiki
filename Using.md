@@ -1,6 +1,6 @@
 # Usage
 
-# TabbyXL
+## TabbyXL
 
 Use the following command to run TabbyXL:
 
