@@ -14,12 +14,12 @@ We demonstrate the applicability of the software platform for extracting data it
 
 ![A table fragment from SAUS corpora](https://github.com/tabbydoc/images/blob/master/tabbyxl/example_saus_sample1.svg "A table fragment from SAUS corpora")
 
-Originally, 1369 of SAUS tables was collected and published by Chen and Cafarella as a part of Senbazuru project [1]. Afterward George Nagy randomly selected 200 tables of them and published this subset [2]. This example aims to transforming all 200 tables of Nagy's subet to a canonical form. We made minor changes in them by removing empty columns and hidden columns that duplicate other visible columns. The modified subset is availbale as a part of this example [3].
+Originally, 1369 of SAUS tables was collected and published by Chen and Cafarella as a part of Senbazuru project [1]. Afterward George Nagy randomly selected 200 tables of them and published this subset [2]. This example aims to transforming all 200 tables of Nagy's subset to a canonical form. We made minor changes in them by removing empty columns and hidden columns that duplicate other visible columns. The modified subset is availbale as a part of this example [3].
 
 ### References
-[1] http://dbgroup.eecs.umich.edu/project/sheets/datasets.html
-[2] http://tc11.cvc.uab.es/datasets/Troy_200_1
-[3] https://github.com/tabbydoc/examples/blob/master/tabbyxl/example1/data/tables.xlsx
+1. SAUS, http://dbgroup.eecs.umich.edu/project/sheets/datasets.html
+2. Nagy's subet http://tc11.cvc.uab.es/datasets/Troy_200_1
+3. Modified subset, https://github.com/tabbydoc/examples/blob/master/tabbyxl/example_saus/data/tables.xlsx
 
 ## Ruleset
 
