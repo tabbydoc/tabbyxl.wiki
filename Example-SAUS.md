@@ -21,6 +21,8 @@ Originally, 1369 of SAUS tables was collected and published by Chen and Cafarell
 2. Nagy's subset http://tc11.cvc.uab.es/datasets/Troy_200_1
 3. Modified subset, https://github.com/tabbydoc/examples/blob/master/tabbyxl/example_saus/data/tables.xlsx
 
+![The workflow on reproducing the example](https://github.com/tabbydoc/images/blob/master/tabbyxl/example_saus_workflow.svg "The workflow on reproducing the example")
+
 ## Ruleset
 
 The ruleset consists of 13 CRL-rules for analysis and interparertation of SAUS tables:
