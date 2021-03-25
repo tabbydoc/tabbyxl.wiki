@@ -10,7 +10,7 @@ This example demonstrates how the software platform can be applied to extract da
 
 ## Overview
 
-We demonstrate the applicability of the software platform for extracting data items and their relationships from spreadsheet tables of SAUS (The 2010 Statistical Abstract of the United States) corpora. Note, many of these tables have a complex structure that prevents statistical facts containing in them be automatically indexing and querying. (See a sample of such structure in the picture below).
+We demonstrate the applicability of the software platform for extracting data items and their relationships from spreadsheet tables of SAUS (The 2010 Statistical Abstract of the United States) corpora. Note, many of these tables have a complex structure that prevents statistical facts containing in them be indexing and querying directly. (See a sample of such structure in the picture below).
 
 ![A table fragment from SAUS corpora](https://github.com/tabbydoc/images/blob/master/tabbyxl/example_saus_sample1.svg "A table fragment from SAUS corpora")
 
