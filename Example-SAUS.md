@@ -23,20 +23,7 @@ Originally, 1369 of SAUS tables was collected and published by Chen and Cafarell
 
 ## Ruleset
 
-A reference ruleset designed for this task contains only 7 rules that are executed in the following order:
-1. Cleanse data (Remove "NA" values);
-2. Generate entries; 
-3. Generate labels; 
-4. Associate entries with column labels; 
-5. Associate entries with row labels;
-6. Associate column labels with the category `A`;
-7. Associate row labels with the category `B`.
-
-Two possible implementations of this ruleset are presented below: 
-* [CRL](#crl) for running with [CRL2J](#with-crl2j) option
-
-### in CRL
-*[Download the ruleset](https://github.com/tabbydoc/examples/blob/master/tabbyxl/example1/results/crl2j/rules.crl)*
+The ruleset consists of 13 CRL-rules for analysis and interparertation of SAUS tables:
 
 ```
 import static ru.icc.td.tabbyxl.model.style.HorzAlignment.*
@@ -158,12 +145,13 @@ rule #13
 end
 
 ```
+*[Download this ruleset](https://github.com/tabbydoc/examples/blob/master/tabbyxl/example_saus/rules/rules.crl)*
 
 ## Steps to reproduce
 
 **Step 1.** Download and install [Java SE Development Kit 8](http://www.oracle.com/technetwork/java/javase/downloads) or more.
 
-> Note that `TabbyXL` uses Java compiler included in JDK to compile Java code automatically generated from CRL rules with `CRL2J` option. This requires to use JDK, not JRE. However, JRE is enough for reproducing this experiment with `Drools-DSL`,  `Drools`, or `Jess` option. In that case, you can use [Java SE Runtime Environment 8](http://www.oracle.com/technetwork/java/javase/downloads) or more.
+> Note that `TabbyXL` uses Java compiler included in JDK to compile Java code automatically generated from CRL rules with `CRL2J` option. This requires to use JDK, not JRE.
 
 **Step 2.** Download and unpack [zip archive](https://github.com/tabbydoc/examples/blob/master/tabbyxl/example1.zip) that contains the data files of this example into your directory.
 
@@ -175,15 +163,12 @@ end
 ```
 +-- data/
 ¦   L-- tables.xlsx
-+-- results/
-¦   +-- crl2j/
-¦   ¦   +-- extracted/ 
-¦   ¦   L-- rules.crl
-¦   +-- drools/
-¦       +-- extracted/ 
-¦       +-- config/
-¦       ¦   L-- drools.properties
-¦       L-- rules.drl
++-- rules/
+¦   L-- rules.crl
++-- extracted/
+¦   +-- from not corrected tables/
+¦   +-- from tables corrected by HeadRecog/ 
+¦   L-- from tables corrected manually/ 
 L-- TabbyXL-1.1.0-jar-with-dependencies.jar
 ```
 
@@ -194,46 +179,9 @@ cd <path to your directory>
 
 **Step 6.** Run `TabbyXL` in your console as explained below.
 
-### with Drools
+### Generating a Maven project with the source code by using MvnGen
 
-**Step 6.1.** In order to obtain results, run the executable JAR with the following command:
-
-```bash
-java -jar TabbyXL-1.1.0-jar-with-dependencies.jar -input data/tables.xlsx -ruleset results/drools/rules.drl -output results/drools/extracted -ruleEngineConfig results/drools/config/drools.properties
-```
-
-See the extracted data in the output directory `results/drools/extracted`.
-
-### with CRL2J
-
-**Step 6.2.** In order to obtain results, run the executable JAR with the following command:
-
-```bash
-java -jar TabbyXL-1.1.0-jar-with-dependencies.jar -input data/tables.xlsx -ruleset results/crl2j/rules.crl -output results/crl2j/extracted
-```
-
-> Note that, with this option, you should run `java` included in JDK, not JRE. Otherwise, you get the following message:
-
-```java
-Exception in thread "main" java.lang.IllegalStateException
-        at ru.icc.td.tabbyxl.crl2j.compiler.CharSequenceCompiler.<init>(CharSequenceCompiler.java:44)
-        at ru.icc.td.tabbyxl.crl2j.RuleCodeGen.compileAllRules(RuleCodeGen.java:38)
-        at ru.icc.td.tabbyxl.TabbyXL.loadCRL2J(TabbyXL.java:638)
-        at ru.icc.td.tabbyxl.TabbyXL.runRulesetWithCRL2J(TabbyXL.java:648)
-        at ru.icc.td.tabbyxl.TabbyXL.main(TabbyXL.java:487)
-```
-
-> If you see this message, then, please, check that you run `java` included in JDK. You also can try to use `"%JAVA_HOME%/bin/java"` instead of `java` as follows.*
-
-```bash
-"%JAVA_HOME%/bin/java" -jar TabbyXL-1.1.0-jar-with-dependencies.jar -input data/tables.xlsx -ruleset results/crl2j/rules.crl -output results/crl2j/extracted
-```
-
-See the extracted data in the output directory `results/crl2j/extracted`.
-
-### with MvnGen
-
-**Step 6.3.** In order to create a Maven project containing the source code generated from the CRL ruleset, run the executable JAR with the following command:
+**Step 6.1.** In order to create a Maven project containing the source code generated from the CRL ruleset, run the executable JAR with the following command:
 
 ```bash
 java -cp TabbyXL-1.1.0-jar-with-dependencies.jar ru.icc.td.tabbyxl.MvnGen results/crl2j/rules.crl myapp
@@ -274,7 +222,7 @@ public void accept(CTable table) {
 }
 ```
 
-**Step 6.4.** 
+**Step 6.2.** 
 
 The created Maven project can be built by Apache Maven.
 
@@ -296,3 +244,14 @@ java -jar target/SpreadsheetTableExtractorApp-1.0-SNAPSHOT-jar-with-dependencies
 ```
 
 See results in `myapp/results.log` file.
+
+### Running generated application to process not corrected tables and evaluating the results
+
+### Correcting the messy strcucture of header cells by using HRecog
+
+### Running generated application to process tables corrected by HeadRecog and evaluating the results
+
+### Running generated application to process tables corrected manually and evaluating the results
+
+
+
