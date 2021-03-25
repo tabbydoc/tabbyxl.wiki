@@ -18,7 +18,7 @@ Originally, 1369 of SAUS tables was collected and published by Chen and Cafarell
 
 ### References
 1. SAUS, http://dbgroup.eecs.umich.edu/project/sheets/datasets.html
-2. Nagy's subet http://tc11.cvc.uab.es/datasets/Troy_200_1
+2. Nagy's subset http://tc11.cvc.uab.es/datasets/Troy_200_1
 3. Modified subset, https://github.com/tabbydoc/examples/blob/master/tabbyxl/example_saus/data/tables.xlsx
 
 ## Ruleset
