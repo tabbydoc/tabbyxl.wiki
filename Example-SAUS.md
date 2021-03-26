@@ -154,45 +154,48 @@ end
 
 ## Steps to reproduce
 
-### Software and data preparing
+### Deploy software and data
 
-**Step 1.1.** Download and install [Java SE Development Kit 8](http://www.oracle.com/technetwork/java/javase/downloads) or more.
+Download and install [Java SE Development Kit 8](http://www.oracle.com/technetwork/java/javase/downloads) or more.
 
 > Note that `TabbyXL` uses Java compiler included in JDK to compile Java code automatically generated from CRL rules with `CRL2J` option. This requires to use JDK, not JRE.
 
-**Step 1.2.** Download and unpack [zip archive](https://github.com/tabbydoc/examples/blob/master/tabbyxl/example1.zip) that contains the data files of this example into your directory.
+Download and install [Apache Maven](https://maven.apache.org).
 
-**Step 1.3.** Download and unpack [`tabbyxl-1.1.0.zip`](https://github.com/tabbydoc/tabbyxl/releases/tag/v1.1.0) into this directory.
+> Note that this is needed to build the executable JAR file from the generated source code.
+
+Download and unpack [zip archive](https://github.com/tabbydoc/examples/blob/master/tabbyxl/example1.zip) that contains the data files of this example into your directory.
+
+Download and unpack [`tabbyxl-1.1.0.zip`](https://github.com/tabbydoc/tabbyxl/releases/tag/v1.1.0) into this directory.
 
 > Note that you can also build `TabbyXL-1.1.0-jar-with-dependencies.jar` (the required executable JAR file with dependencies) from [the source code](https://github.com/tabbydoc/tabbyxl/releases/tag/v1.1.0) ([read the instruction on building with Apache Maven](https://github.com/tabbydoc/tabbyxl/blob/master/README.md#building-with-apache-maven)).
 
-**Step 1.4.** As a result you will get the following structure of your directory:
+As a result you will get the following structure of your directory:
 ```
 +-- data/
-¦   L-- tables.xlsx
+¦   +-- tables_original.xlsx
+¦   L-- tables_reference.xlsx
 +-- rules/
 ¦   L-- rules.crl
-+-- extracted/
-¦   +-- from not corrected tables/
-¦   +-- from tables corrected by HeadRecog/ 
-¦   L-- from tables corrected manually/ 
++-- my_extractor/
++-- results/
 L-- TabbyXL-1.1.0-jar-with-dependencies.jar
 ```
 
-**Step 1.5.** Change to your directory that contains the unpacked data and `TabbyXL`
+Change to your directory that contains the unpacked data and `TabbyXL`
 ```bash
 cd <path to your directory>
 ```
 
 ### Generate source code of Extractor
 
-**Step 2.** In order to create a Maven project containing the source code generated from the CRL ruleset, run the executable JAR with the following command:
+To generate a Maven project containing the source code generated from the CRL ruleset, run the executable JAR with the following command:
 
 ```bash
-java -cp TabbyXL-1.1.0-jar-with-dependencies.jar ru.icc.td.tabbyxl.MvnGen results/crl2j/rules.crl myapp
+java -cp TabbyXL-1.1.0-jar-with-dependencies.jar ru.icc.td.tabbyxl.MvnGen rules/rules.crl my_extractor
 ```
 > Please, check that you run `java` included in JDK. You also can try to use `"%JAVA_HOME%/bin/java"` instead of `java`.
-> See the created project in the output directory `myapp`.
+> See the created project in the output directory `my_extractor`.
 
 The created project has the directory structure in accordance with Maven conventions as follows:
 ```
@@ -229,11 +232,9 @@ public void accept(CTable table) {
 
 ### Build Extractor
 
-**Step 3.** 
-
 The created Maven project can be built by Apache Maven.
 
-Go the project directory to `myapp` as follows:
+Go the project directory to `my_extractor` as follows:
 ```bash
 cd myapp
 ```
@@ -241,9 +242,7 @@ Run Maven to get an executable application (JAR file) as follows:
 ```bash
 mvn clean install
 ```
-> To build the required executable JAR file with dependencies from the source code, preliminary, you should download and install [Apache Maven](https://maven.apache.org).
-
-See the results of the building executable application (JAR file) in the direcory `myapp/target`
+See the results of the building executable application (JAR file) in the direcory `my_extractor/target`
 
 ### Correct source tables automatically
 
@@ -255,7 +254,7 @@ Correcting the messy strcucture of header cells by using HRecog
 
 To extract data from not corrected tables, run `SpreadsheetTableExtractorApp` (executable JAR file) as follows:
 ```bash
-java -jar target/SpreadsheetTableExtractorApp-1.0-SNAPSHOT-jar-with-dependencies.jar ../data/source_tables/not_corrected.xlsx >> results.log
+java -jar my_extractor/target/SpreadsheetTableExtractorApp-1.0-SNAPSHOT-jar-with-dependencies.jar data/tables_original.xlsx >> results.log
 ```
 
 See results in `myapp/results.log` file.
