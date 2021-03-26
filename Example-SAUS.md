@@ -8,10 +8,7 @@ This example demonstrates how the software platform can be applied to extract da
   - [Software and data preparing](#software_and_data_preparing)
   - [Generate source code of Extractor](#generate_source_code_of_extractor)
   - [Build Extractor]()
-  - [Extract data from not corrected tables]()
-  - [Correct messy header cells automatically]()
-  - [Extract data from tables corrected automatically]()
-  - [Extract data from tables corrected manually]()
+  - [Extract data from tables]()
   - [Evaluate results]()
 
 ## Overview
@@ -248,34 +245,43 @@ mvn clean install
 
 See the results of the building executable application (JAR file) in the direcory `myapp/target`
 
-Test the executable application (JAR file) as follows:
+### Correct source tables automatically
+
+Correcting the messy strcucture of header cells by using HRecog
+
+### Extract data from tables
+
+#### Case 1. Source tables without correction
+
+To extract data from not corrected tables, run `SpreadsheetTableExtractorApp` (executable JAR file) as follows:
 ```bash
-java -jar target/SpreadsheetTableExtractorApp-1.0-SNAPSHOT-jar-with-dependencies.jar ../data/tables.xlsx >> results.log
+java -jar target/SpreadsheetTableExtractorApp-1.0-SNAPSHOT-jar-with-dependencies.jar ../data/source_tables/not_corrected.xlsx >> results.log
 ```
 
 See results in `myapp/results.log` file.
 
-### Extract data from not corrected tables
+####  Case 2. Source tables with auto-correction
 
-Running generated application to process not corrected tables and evaluating the results
+To extract data from tables corrected automatically by HeadRecog, run `SpreadsheetTableExtractorApp` (executable JAR file) as follows:
+```bash
+java -jar target/SpreadsheetTableExtractorApp-1.0-SNAPSHOT-jar-with-dependencies.jar ../data/source_tables/corrected_auto.xlsx >> results.log
+```
 
-### Correct messy header cells automatically
+See results in `myapp/results.log` file.
 
-Correcting the messy strcucture of header cells by using HRecog
+#### Case 3. Source tables with manual correction
 
-### Extract data from tables corrected automatically
+To extract data from tables corrected manually by experts, run `SpreadsheetTableExtractorApp` (executable JAR file) as follows:
+```bash
+java -jar target/SpreadsheetTableExtractorApp-1.0-SNAPSHOT-jar-with-dependencies.jar ../data/source_tables/corrected_man.xlsx >> results.log
+```
 
-Running generated application to process tables corrected by HeadRecog
-
-### Extract data from tables corrected manually
-
-Running generated application to process tables corrected manually
+See results in `myapp/results.log` file.
 
 ### Evaluate results
 
 > Note, that you should change to your directory that contains the
 > unpacked data and `TabbyXL`
-
 ```bash
 cd <path to your directory>
 ```
@@ -283,13 +289,11 @@ cd <path to your directory>
 #### Case 1. Source tables without correction
 
 To evaluate the results of data extraction from not corrected tables, run `TabbyXL` with the following command:
-
 ```bash
-java -cp TabbyXL-1.1.0-jar-with-dependencies.jar ru.icc.td.tabbyxl.evaluation.Evaluator results/not_corrected data/gt
+java -cp TabbyXL-1.1.0-jar-with-dependencies.jar ru.icc.td.tabbyxl.evaluation.Evaluator results/not_corrected data/gt >> eval.log
 ```
 
-See SUMMARY OF RESULTS in the console output:
-
+You can see the following SUMMARY OF RESULTS in `eval.log`:
 
 |           |`entries`                 |`labels`               |`entry-label pairs`      |`label-label pairs`|
 |-----------|--------------------------|-----------------------|-------------------------|-------------------------|
@@ -299,13 +303,11 @@ See SUMMARY OF RESULTS in the console output:
 ####  Case 2. Source tables with auto-correction
 
 To evaluate the results of data extraction from tables corrected automatically by using HeadRecog, run `TabbyXL` with the following command:
-
 ```bash
-java -cp TabbyXL-1.1.0-jar-with-dependencies.jar ru.icc.td.tabbyxl.evaluation.Evaluator results/corrected_auto data/gt
+java -cp TabbyXL-1.1.0-jar-with-dependencies.jar ru.icc.td.tabbyxl.evaluation.Evaluator results/corrected_auto data/gt >> eval.log
 ```
 
-See SUMMARY OF RESULTS in the console output:
-
+You can see the following SUMMARY OF RESULTS in `eval.log`:
 |           |`entries`                 |`labels`               |`entry-label pairs`      |`label-label pairs`|
 |-----------|--------------------------|-----------------------|-------------------------|-------------------------|
 |`recall`   |`0.8790854 (120229/136766)` |`0.8564389 (17205/20089)`|`0.80031174 (310120/387499)`|`0.7506408 (13471/17946)`
@@ -313,14 +315,12 @@ See SUMMARY OF RESULTS in the console output:
 
 #### Case 3. Source tables with manual correction
 
-To evaluate the results of data extraction from tables corrected manually by 3 experts, run `TabbyXL` with the following command:
-
+To evaluate the results of data extraction from tables corrected manually by experts, run `TabbyXL` with the following command:
 ```bash
-java -cp TabbyXL-1.1.0-jar-with-dependencies.jar ru.icc.td.tabbyxl.evaluation.Evaluator results/corrected_man data/gt
+java -cp TabbyXL-1.1.0-jar-with-dependencies.jar ru.icc.td.tabbyxl.evaluation.Evaluator results/corrected_man data/gt >> eval.log
 ```
 
-See SUMMARY OF RESULTS in the console output:
-
+You can see the following SUMMARY OF RESULTS in `eval.log`:
 |           |`entries`                 |`labels`               |`entry-label pairs`      |`label-label pairs`|
 |-----------|--------------------------|-----------------------|-------------------------|-------------------------|
 |`recall`   |`0.9928272 (135785/136766)` |`0.9302106 (18687/20089)`|`0.91021913 (352709/387499)`|`0.8334448 (14957/17946)`
