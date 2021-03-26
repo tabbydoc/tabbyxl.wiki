@@ -152,7 +152,7 @@ end
 
 ## Steps to reproduce
 
-![The workflow on reproducing the example](https://github.com/tabbydoc/images/blob/master/tabbyxl/example_saus_workflow.svg "The workflow on reproducing the example")
+<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/example_saus_workflow.svg" alt="The workflow on reproducing the example" width="600"/></p>
 
 ### Deploy software and data
 
