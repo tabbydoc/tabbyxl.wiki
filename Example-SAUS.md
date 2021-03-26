@@ -5,7 +5,7 @@ This example demonstrates how the software platform can be applied to extract da
 - [Overview](#overview)
 - [Ruleset](#ruleset)
 - [Steps to reproduce](#steps-to-reproduce)
-  - [Software and data preparing](#software-and-data-preparing)
+  - [Deploy software and data](#deploy-software-and-data)
   - [Generate source code of Extractor](#generate-source-code-of-extractor)
   - [Build Extractor](#build-extractor)
   - [Extract data from tables](#extract-data-from-tables)
