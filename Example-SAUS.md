@@ -15,7 +15,7 @@ This example demonstrates how the software platform can be applied to extract da
 
 We demonstrate the applicability of the software platform for extracting data items and their relationships from spreadsheet tables of SAUS (The 2010 Statistical Abstract of the United States) corpora. Note, many of these tables have a complex structure that prevents statistical facts containing in them be indexing and querying directly. (See a sample of such structure in the picture below).
 
-![A table fragment from SAUS corpora](https://github.com/tabbydoc/images/blob/master/tabbyxl/example_saus_sample1.svg "A table fragment from SAUS corpora")
+<p><img src="https://github.com/tabbydoc/images/blob/master/tabbyxl/example_saus_sample1.svg" alt="The table fragment from SAUS corpora" width="600"/></p>
 
 Originally, 1369 of SAUS tables was collected and published by Chen and Cafarella as a part of Senbazuru project [1]. Afterward George Nagy randomly selected 200 tables of them and published this subset [2]. This example aims to transforming all 200 tables of Nagy's subset to a canonical form. We made minor changes in them by removing empty columns and hidden columns that duplicate other visible columns. The modified subset is availbale as a part of this example [3].
 
