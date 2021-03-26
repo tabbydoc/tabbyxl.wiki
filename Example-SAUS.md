@@ -214,25 +214,7 @@ The created project has the directory structure in accordance with Maven convent
 L-- pom.xml <POM file>
 ```
 
-> Note that each rule of a source ruleset is translated from CRL to a separate Java class (`*.java` file). All generated classes implement `Consumer<T>`, a common functional interface provided by Java that represents a procedure with a single argument. Each class has a single method, `accept(T t)`, that performs an operation corresponding to a source rule on the given table. For example, a rule and the generated source code of the corresponding operation are shown below:
-```
-when
-    cell c: text.matches("NA")
-then
-    set text "" to c
-```
-```java
-@Override
-public void accept(CTable table) {
-    Iterator<CCell> cIterator = table.getCells();
-    while (cIterator.hasNext()) {
-        CCell c = cIterator.next();
-        if (c.getText().matches("NA")) {
-            c.setText("");
-        }
-    }
-}
-```
+> Note that each rule of a source ruleset is translated from CRL to a separate Java class (`*.java` file). All generated classes implement `Consumer<T>`, a common functional interface provided by Java that represents a procedure with a single argument. Each class has a single method, `accept(T t)`, that performs an operation corresponding to a source rule on the given table. 
 
 ### Build Extractor
 
@@ -240,7 +222,7 @@ The created Maven project can be built by Apache Maven.
 
 Go the project directory to `my_extractor` as follows:
 ```bash
-cd myapp
+cd my_extractor
 ```
 Run Maven to get an executable application (JAR file) as follows:
 ```bash
@@ -249,6 +231,11 @@ mvn clean install
 See the results of the building executable application (JAR file) in the direcory `my_extractor/target`
 
 ### Correct source tables automatically
+
+Сhange to your directory that contains the unpacked data and `TabbyXL`:
+```bash
+cd ..
+```
 
 To correct the source tables by HeadRecog utility, run `TabbyXL` with the following command:
 ```bash
