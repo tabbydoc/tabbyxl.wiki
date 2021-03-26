@@ -190,12 +190,16 @@ cd <path to your directory>
 ### Generate source code of Extractor
 
 To generate a Maven project containing the source code generated from the CRL ruleset, run the executable JAR with the following command:
-
 ```bash
 java -cp TabbyXL-1.1.0-jar-with-dependencies.jar ru.icc.td.tabbyxl.MvnGen rules/rules.crl my_extractor
 ```
-> Please, check that you run `java` included in JDK. You also can try to use `"%JAVA_HOME%/bin/java"` instead of `java`.
-> See the created project in the output directory `my_extractor`.
+
+> Please, check that you run `java` included in JDK. You also can try to use `"%JAVA_HOME%/bin/java"` instead of `java` as follows:
+```bash
+    "%JAVA_HOME%/bin/java" -cp TabbyXL-1.1.0-jar-with-dependencies.jar ru.icc.td.tabbyxl.MvnGen rules/rules.crl my_extractor
+```
+
+See the created project in the output directory `my_extractor`.
 
 The created project has the directory structure in accordance with Maven conventions as follows:
 ```
