@@ -1,12 +1,18 @@
-This example demonstrates how the software platform can be applied to extract data from spreadsheet tables of government statistics in real-world settings
+This example demonstrates how the software platform can be applied to extract data from spreadsheet tables of government statistics in real-world settings.
 
 ## Contents
 
 - [Overview](#overview)
 - [Ruleset](#ruleset)
-  - [in CRL](#in-crl)
 - [Steps to reproduce](#steps-to-reproduce)
-  - [with MvnGen](#with-mvngen)
+  - [Software and data preparing](#software_and_data_preparing)
+  - [Generate source code of Extractor](#generate_source_code_of_extractor)
+  - [Build Extractor]()
+  - [Extract data from not corrected tables]()
+  - [Correct messy header cells automatically]()
+  - [Extract data from tables corrected automatically]()
+  - [Extract data from tables corrected manually]()
+  - [Evaluate results]()
 
 ## Overview
 
@@ -151,17 +157,19 @@ end
 
 ## Steps to reproduce
 
-**Step 1.** Download and install [Java SE Development Kit 8](http://www.oracle.com/technetwork/java/javase/downloads) or more.
+### Software and data preparing
+
+**Step 1.1.** Download and install [Java SE Development Kit 8](http://www.oracle.com/technetwork/java/javase/downloads) or more.
 
 > Note that `TabbyXL` uses Java compiler included in JDK to compile Java code automatically generated from CRL rules with `CRL2J` option. This requires to use JDK, not JRE.
 
-**Step 2.** Download and unpack [zip archive](https://github.com/tabbydoc/examples/blob/master/tabbyxl/example1.zip) that contains the data files of this example into your directory.
+**Step 1.2.** Download and unpack [zip archive](https://github.com/tabbydoc/examples/blob/master/tabbyxl/example1.zip) that contains the data files of this example into your directory.
 
-**Step 3.** Download and unpack [`tabbyxl-1.1.0.zip`](https://github.com/tabbydoc/tabbyxl/releases/tag/v1.1.0) into this directory.
+**Step 1.3.** Download and unpack [`tabbyxl-1.1.0.zip`](https://github.com/tabbydoc/tabbyxl/releases/tag/v1.1.0) into this directory.
 
 > Note that you can also build `TabbyXL-1.1.0-jar-with-dependencies.jar` (the required executable JAR file with dependencies) from [the source code](https://github.com/tabbydoc/tabbyxl/releases/tag/v1.1.0) ([read the instruction on building with Apache Maven](https://github.com/tabbydoc/tabbyxl/blob/master/README.md#building-with-apache-maven)).
 
-**Step 4.** As a result you will get the following structure of your directory:
+**Step 1.4.** As a result you will get the following structure of your directory:
 ```
 +-- data/
 ¦   L-- tables.xlsx
@@ -174,16 +182,14 @@ end
 L-- TabbyXL-1.1.0-jar-with-dependencies.jar
 ```
 
-**Step 5.** Change to your directory that contains the unpacked data and `TabbyXL`
+**Step 1.5.** Change to your directory that contains the unpacked data and `TabbyXL`
 ```bash
 cd <path to your directory>
 ```
 
-**Step 6.** Run `TabbyXL` in your console as explained below.
+### Generate source code of Extractor
 
-### Generating a Maven project with the source code by using MvnGen
-
-**Step 6.1.** In order to create a Maven project containing the source code generated from the CRL ruleset, run the executable JAR with the following command:
+**Step 2.** In order to create a Maven project containing the source code generated from the CRL ruleset, run the executable JAR with the following command:
 
 ```bash
 java -cp TabbyXL-1.1.0-jar-with-dependencies.jar ru.icc.td.tabbyxl.MvnGen results/crl2j/rules.crl myapp
@@ -199,7 +205,7 @@ The created project has the directory structure in accordance with Maven convent
 ¦           L-- generated/
 ¦           ¦   +-- TableConsumer1.java <generated from Rule1>
 ¦           ¦   +-- ...
-¦           ¦   L-- TableConsumer7.java <generated from Rule7>
+¦           ¦   L-- TableConsumer13.java <generated from Rule13>
 ¦           L-- SpreadsheetTableCanonicalizer.java <Main-class>
 L-- pom.xml <POM file>
 ```
@@ -224,7 +230,9 @@ public void accept(CTable table) {
 }
 ```
 
-**Step 6.2.** 
+### Build Extractor
+
+**Step 3.** 
 
 The created Maven project can be built by Apache Maven.
 
@@ -247,13 +255,73 @@ java -jar target/SpreadsheetTableExtractorApp-1.0-SNAPSHOT-jar-with-dependencies
 
 See results in `myapp/results.log` file.
 
-### Running generated application to process not corrected tables and evaluating the results
+### Extract data from not corrected tables
 
-### Correcting the messy strcucture of header cells by using HRecog
+Running generated application to process not corrected tables and evaluating the results
 
-### Running generated application to process tables corrected by HeadRecog and evaluating the results
+### Correct messy header cells automatically
 
-### Running generated application to process tables corrected manually and evaluating the results
+Correcting the messy strcucture of header cells by using HRecog
+
+### Extract data from tables corrected automatically
+
+Running generated application to process tables corrected by HeadRecog
+
+### Extract data from tables corrected manually
+
+Running generated application to process tables corrected manually
+
+### Evaluate results
+
+> Note, that you should change to your directory that contains the
+> unpacked data and `TabbyXL`
+
+```bash
+cd <path to your directory>
+```
+
+#### Case 1. Source tables without correction
+
+To evaluate the results of data extraction from not corrected tables, run `TabbyXL` with the following command:
+
+```bash
+java -cp TabbyXL-1.1.0-jar-with-dependencies.jar ru.icc.td.tabbyxl.evaluation.Evaluator results/not_corrected data/gt
+```
+
+See SUMMARY OF RESULTS in the console output:
 
 
+|           |`entries`                 |`labels`               |`entry-label pairs`      |`label-label pairs`|
+|-----------|--------------------------|-----------------------|-------------------------|-------------------------|
+|`recall`   |`0.8783031 (120122/136766)` |`0.7491662 (15050/20089)`|`0.67921466 (263195/387499)`|`0.6341803 (11381/17946)`
+|`precision`|`0.81835335 (120122/146785)`|`0.81962746 (15050/18362)`|`0.7711612 (263195/341297)`|`0.6989069 (11381/16284)`
 
+####  Case 2. Source tables with auto-correction
+
+To evaluate the results of data extraction from tables corrected automatically by using HeadRecog, run `TabbyXL` with the following command:
+
+```bash
+java -cp TabbyXL-1.1.0-jar-with-dependencies.jar ru.icc.td.tabbyxl.evaluation.Evaluator results/corrected_auto data/gt
+```
+
+See SUMMARY OF RESULTS in the console output:
+
+|           |`entries`                 |`labels`               |`entry-label pairs`      |`label-label pairs`|
+|-----------|--------------------------|-----------------------|-------------------------|-------------------------|
+|`recall`   |`0.8790854 (120229/136766)` |`0.8564389 (17205/20089)`|`0.80031174 (310120/387499)`|`0.7506408 (13471/17946)`
+|`precision`|`0.83047134 (120229/144772)`|`0.8563962 (17205/20090)`|`0.807945 (310120/383838)`|`0.7702996 (13471/17488)`
+
+#### Case 3. Source tables with manual correction
+
+To evaluate the results of data extraction from tables corrected manually by 3 experts, run `TabbyXL` with the following command:
+
+```bash
+java -cp TabbyXL-1.1.0-jar-with-dependencies.jar ru.icc.td.tabbyxl.evaluation.Evaluator results/corrected_man data/gt
+```
+
+See SUMMARY OF RESULTS in the console output:
+
+|           |`entries`                 |`labels`               |`entry-label pairs`      |`label-label pairs`|
+|-----------|--------------------------|-----------------------|-------------------------|-------------------------|
+|`recall`   |`0.9928272 (135785/136766)` |`0.9302106 (18687/20089)`|`0.91021913 (352709/387499)`|`0.8334448 (14957/17946)`
+|`precision`|`0.9413237 (135785/144249)`|`0.9443125 (18687/19789)`|`0.92444485 (352709/381536)`|`0.86262184 (14957/17339)`
