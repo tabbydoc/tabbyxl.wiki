@@ -178,7 +178,7 @@ As a result you will get the following structure of your directory:
 +-- rules/
 ¦   L-- rules.crl
 +-- my_extractor/
-+-- results/
++-- extracted/
 L-- TabbyXL-1.1.0-jar-with-dependencies.jar
 ```
 
@@ -246,7 +246,13 @@ See the results of the building executable application (JAR file) in the direcor
 
 ### Correct source tables automatically
 
-Correcting the messy strcucture of header cells by using HRecog
+To correct the source tables by HeadRecog utility, run `TabbyXL` with the following command:
+```bash
+java -cp TabbyXL-1.1.0-jar-with-dependencies.jar 
+ru.icc.td.tabbyxl.HRecog -input data/tables_original.xlsx data/tables_autocorrected.xlsx
+```
+
+As a result, the corrected tables should be written in the workbook `data/tables_autocorrected.xlsx`.
 
 ### Extract data from tables
 
@@ -254,28 +260,28 @@ Correcting the messy strcucture of header cells by using HRecog
 
 To extract data from not corrected tables, run `SpreadsheetTableExtractorApp` (executable JAR file) as follows:
 ```bash
-java -jar my_extractor/target/SpreadsheetTableExtractorApp-1.0-SNAPSHOT-jar-with-dependencies.jar data/tables_original.xlsx >> results.log
+java -jar my_extractor/target/SpreadsheetTableExtractorApp-1.0-SNAPSHOT-jar-with-dependencies.jar data/tables_original.xlsx >> results_case1.log
 ```
 
-See results in `myapp/results.log` file.
+See results in `results_case1.log` file.
 
 ####  Case 2. Source tables with auto-correction
 
 To extract data from tables corrected automatically by HeadRecog, run `SpreadsheetTableExtractorApp` (executable JAR file) as follows:
 ```bash
-java -jar target/SpreadsheetTableExtractorApp-1.0-SNAPSHOT-jar-with-dependencies.jar ../data/source_tables/corrected_auto.xlsx >> results.log
+java -jar my_extractor/target/SpreadsheetTableExtractorApp-1.0-SNAPSHOT-jar-with-dependencies.jar data/tables_autocorrected.xlsx >> results_case2.log
 ```
 
-See results in `myapp/results.log` file.
+See results in `results_case2.log` file.
 
 #### Case 3. Source tables with manual correction
 
 To extract data from tables corrected manually by experts, run `SpreadsheetTableExtractorApp` (executable JAR file) as follows:
 ```bash
-java -jar target/SpreadsheetTableExtractorApp-1.0-SNAPSHOT-jar-with-dependencies.jar ../data/source_tables/corrected_man.xlsx >> results.log
+java -jar my_extractor/target/SpreadsheetTableExtractorApp-1.0-SNAPSHOT-jar-with-dependencies.jar data/tables_reference.xlsx >> results_case3.log
 ```
 
-See results in `myapp/results.log` file.
+See results in `results_case3.log` file.
 
 ### Evaluate results
 
