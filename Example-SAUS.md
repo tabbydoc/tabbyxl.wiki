@@ -7,9 +7,9 @@ This example demonstrates how the software platform can be applied to extract da
 - [Steps to reproduce](#steps-to-reproduce)
   - [Software and data preparing](#software_and_data_preparing)
   - [Generate source code of Extractor](#generate_source_code_of_extractor)
-  - [Build Extractor](build_extractor)
-  - [Extract data from tables](extract_data_from_tables)
-  - [Evaluate results](evaluate_results)
+  - [Build Extractor](#build_extractor)
+  - [Extract data from tables](#extract_data_from_tables)
+  - [Evaluate results](#evaluate_results)
 
 ## Overview
 
