@@ -27,15 +27,28 @@ Originally, 1369 of SAUS tables was collected and published by Chen and Cafarell
 ## Ruleset
 
 The ruleset consists of 13 CRL-rules for analysis and interparertation of SAUS tables:
+<![endif]-->
+
+ - Rule #1 removes next line characters from the textual content of a
+   cell. 
+ - Rule #2 creates and categorize a label in a stub-head cell.
+ - Rule #3 creates and categorize a label in a stub cell. 
+ - Rule #4 creates and categorize a label in a head cell. 
+ - Rule #5 creates an entry in a body cell. 
+ - Rules #6-10 create a parent-child pair from two labels in stub cells (each rule for a for a separate layout trick used in a stub).
+  - Rule #10 creates a parent-child pair from two labels in stub cells. 
+  - Rule #11 associates a label originated from a stub cell with an entry. 
+  - Rule #12 creates a parent-child pair from two labels in head cells. 
+  - Rule #13 associates a label originated from a head cell with an entry.
 
 ```
 import static ru.icc.td.tabbyxl.model.style.HorzAlignment.*
 
 rule #1
-	when
-		cell c: !blank, t: text
-	then
-		set text t.replaceAll("\\n", "") to c
+  when
+    cell c: !blank, t: text
+  then
+    set text t.replaceAll("\\n", "") to c
 end
 
 rule #2
