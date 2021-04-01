@@ -252,37 +252,44 @@ cd ..
 
 To correct the source tables by HeadRecog utility, run `TabbyXL` with the following command:
 ```bash
-java -cp TabbyXL-1.1.0-jar-with-dependencies.jar 
-ru.icc.td.tabbyxl.HRecog -input data/tables_original.xlsx data/tables_autocorrected.xlsx
+java -Xmx1024M -cp TabbyXL-1.1.1.jar 
+ru.icc.td.tabbyxl.HRecog -input data/tables_original.xlsx -output data/tables_autocorrected.xlsx
 ```
 
 As a result, the corrected tables should be written in the workbook `data/tables_autocorrected.xlsx`.
 
-### Extract data from tables
+When you see something like this instead of the result 
+```bash
+Exception in thread "main" java.lang.OutOfMemoryError: Java heap space
+```
+Then you should prefer to use `java` included in JDK as follows:
+```bash
+"%JAVA_HOME%/bin/java" -cp TabbyXL-1.1.1.jar ru.icc.td.tabbyxl.HeadRecog -input data/tables_original.xlsx -output data/tables_autocorrected.xlsx
+```
+Or you can configure more memory for your JVM as follows:
+```bash
+java -Xmx2048M -cp TabbyXL-1.1.1.jar ru.icc.td.tabbyxl.HeadRecog -input data/tables_original.xlsx -output data/tables_autocorrected.xlsx
+```
 
 #### Case 1. Source tables without correction
 
-To extract data from not corrected tables, run `SpreadsheetTableExtractorApp` (executable JAR file) as follows:
+To extract data from not corrected tables, run `MyExtractor` (the executable JAR file with dependencies) as follows:
 ```bash
-java -jar my_extractor/target/SpreadsheetTableExtractorApp-1.0-SNAPSHOT-jar-with-dependencies.jar data/tables_original.xlsx >> results_case1.log
+java -Xmx1024M -jar my_extractor/target/MyExtractor-1.0-jar-with-dependencies.jar data/tables_original.xlsx extracted/from_original_tables
 ```
-
-See results in `results_case1.log` file.
 
 ####  Case 2. Source tables with auto-correction
 
-To extract data from tables corrected automatically by HeadRecog, run `SpreadsheetTableExtractorApp` (executable JAR file) as follows:
+To extract data from tables corrected automatically by HeadRecog, run `MyExtractor` (the executable JAR file with dependencies) as follows:
 ```bash
-java -jar my_extractor/target/SpreadsheetTableExtractorApp-1.0-SNAPSHOT-jar-with-dependencies.jar data/tables_autocorrected.xlsx >> results_case2.log
+java -Xmx1024M -jar my_extractor/target/MyExtractor-1.0-jar-with-dependencies.jar  data/tables_autocorrected.xlsx extracted/from_autocorrected_tables
 ```
-
-See results in `results_case2.log` file.
 
 #### Case 3. Source tables with manual correction
 
-To extract data from tables corrected manually by experts, run `SpreadsheetTableExtractorApp` (executable JAR file) as follows:
+To extract data from tables corrected manually by experts, run `MyExtractor` (the executable JAR file with dependencies) as follows:
 ```bash
-java -jar my_extractor/target/SpreadsheetTableExtractorApp-1.0-SNAPSHOT-jar-with-dependencies.jar data/tables_reference.xlsx >> results_case3.log
+java -Xmx1024M -jar my_extractor/target/MyExtractor-1.0-jar-with-dependencies.jar data/tables_reference.xlsx extracted/from_reference_tables
 ```
 
 See results in `results_case3.log` file.
@@ -306,8 +313,8 @@ You can see the following SUMMARY OF RESULTS in `eval.log`:
 
 |           |`entries`                 |`labels`               |`entry-label pairs`      |`label-label pairs`|
 |-----------|--------------------------|-----------------------|-------------------------|-------------------------|
-|`recall`   |`0.8783031 (120122/136766)` |`0.7491662 (15050/20089)`|`0.67921466 (263195/387499)`|`0.6341803 (11381/17946)`
-|`precision`|`0.81835335 (120122/146785)`|`0.81962746 (15050/18362)`|`0.7711612 (263195/341297)`|`0.6989069 (11381/16284)`
+|`recall`   |`0.8783031 (120122/136766)` |`0.7543929 (15155/20089)`|`0.6896431 (267236/387499)`|`0.6391954 (11471/17946)`
+|`precision`|`0.81885546 (120122/146695)`|`0.8206531 (15155/18467)`|`0.76679796 (267236/348509)`|`0.70069027 (11471/16371)`
 
 ####  Case 2. Source tables with auto-correction
 
@@ -319,8 +326,8 @@ java -cp TabbyXL-1.1.0-jar-with-dependencies.jar ru.icc.td.tabbyxl.evaluation.Ev
 You can see the following SUMMARY OF RESULTS in `eval.log`:
 |           |`entries`                 |`labels`               |`entry-label pairs`      |`label-label pairs`|
 |-----------|--------------------------|-----------------------|-------------------------|-------------------------|
-|`recall`   |`0.8790854 (120229/136766)` |`0.8564389 (17205/20089)`|`0.80031174 (310120/387499)`|`0.7506408 (13471/17946)`
-|`precision`|`0.83047134 (120229/144772)`|`0.8563962 (17205/20090)`|`0.807945 (310120/383838)`|`0.7702996 (13471/17488)`
+|`recall`   |`0.8790854 (120229/136766)` |`0.8616656 (17310/20089)`|`0.8378835 (324679/387499)`|`0.7556559 (13561/17946)`
+|`precision`|`0.83098793 (120229/144682)`|`0.85714287 (17310/20195))`|`0.81081575 (324679/400435)`|`0.7716074 (13561/17575)`
 
 #### Case 3. Source tables with manual correction
 
@@ -332,5 +339,5 @@ java -cp TabbyXL-1.1.0-jar-with-dependencies.jar ru.icc.td.tabbyxl.evaluation.Ev
 You can see the following SUMMARY OF RESULTS in `eval.log`:
 |           |`entries`                 |`labels`               |`entry-label pairs`      |`label-label pairs`|
 |-----------|--------------------------|-----------------------|-------------------------|-------------------------|
-|`recall`   |`0.9928272 (135785/136766)` |`0.9302106 (18687/20089)`|`0.91021913 (352709/387499)`|`0.8334448 (14957/17946)`
-|`precision`|`0.9413237 (135785/144249)`|`0.9443125 (18687/19789)`|`0.92444485 (352709/381536)`|`0.86262184 (14957/17339)`
+|`recall`   |`0.9928272 (135785/136766)` |`0.9360346 (18804/20089)`|`0.95489794 (370022/387499)`|`0.83907276 (15058/17946)`
+|`precision`|`0.9419832 (135785/144148)`|`0.9446398 (18804/19906)`|`0.9274501 (370022/398967)`|`0.863566 (15058/17437)`
