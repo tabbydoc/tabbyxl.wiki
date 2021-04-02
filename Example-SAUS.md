@@ -53,35 +53,65 @@ end
 
 rule #2
   when
-    cell c: cl == 1, !blank, !text.matches("(\\u005c[0-9]+)|([Uu]nit indicator)")
+    cell c: cl == 1, rt > 1, text.matches("[Uu]nit indicator")
   then
-    set tag "STUB" to c
+    set tag "HEAD1" to c
     new label c
     set category c.tag to c.label
 end
 
 rule #3
   when
-    cell corner: cl == 1, rt == 1
-    cell c1: cl > corner.cr, rt == corner.rt, rb == corner.rb, text.matches(".*(([Uu]nit)|([Pp]ost [Oo]ffice)|([Cc]ode)|(CODE)|([Ss]tation)|(ANSI)|(ABBREVIATION)|([Aa]bbreviation)|([Pp]resident)|([Ff]ips)|(FIPS)).*")
-    cell c2: cl == c1.cl, cr == c1.cr, !blank
+    cell c1: tag == "HEAD1"
+    cell c2: cl > 1, rt == c1.rt, !blank, !tagged
   then
-    set tag "STUB" + (c1.cl - 1) to c2
+    set tag "HEAD1" to c2
     new label c2
     set category c2.tag to c2.label
 end
 
 rule #4
   when
+    cell c: cl == 1, !blank, !tagged, !text.matches("(\\u005c[0-9]+)|([Uu]nit indicator)")
+  then
+    set tag "STUB" to c
+    new label c
+    set category c.tag to c.label
+end
+
+rule #5
+  when
     cell corner: cl == 1, rt == 1
-    cell c: cl > corner.cr, !blank, tag == null, rt >= corner.rt, rb <= corner.rb
+    cell c1: cl > corner.cr, rt == corner.rt, rb == corner.rb, text.matches(".*(([Uu]nit)|([Pp]ost [Oo]ffice)|([Cc]ode)|(CODE)|([Ss]tation)|(ANSI)|(ABBREVIATION)|([Aa]bbreviation)|([Pp]resident)|([Ff]ips)|(FIPS)).*")
+    cell c2: cl == c1.cl, cr == c1.cr, !blank, !tagged
+  then
+    set tag "STUB" + (c1.cl - 1) to c2
+    new label c2
+    set category c2.tag to c2.label
+end
+
+rule #6
+  when
+    cell corner: cl == 1, rt == 1
+    cell c1: cl > corner.cr, rb <= corner.rb, !blank, !tagged
+    cell c2: cl > corner.cr, rt == c1.rb + 1, rb <= corner.rb, (cl <= c1.cl && c1.cr < cr ) || ( cl < c1.cl && c1.cr <= cr ), !blank, !tagged
+  then
+    set tag "HEAD1" to c2
+    new label c2
+    set category c2.tag to c2.label
+end
+
+rule #7
+  when
+    cell corner: cl == 1, rt == 1
+    cell c: cl > corner.cr, !blank, !tagged, rt >= corner.rt, rb <= corner.rb
   then
     set tag "HEAD" to c
     new label c
     set category c.tag to c.label
 end
 
-rule #5
+rule #8
   when
     cell c1: cl == 1, rt == 1
     cell c2: cl > c1.cr, rt > c1.rb, tag == null, !blank, !text.matches("\\u005c[0-9]+")
@@ -90,17 +120,17 @@ rule #5
     new entry c2
 end
 
-rule #6
+rule #9
   when
     label l1: category.name.equals("STUB"), cell.rt > 1, !cell.style.font.bold
     label l2: category.name.equals("STUB"), !cell.style.font.bold, cell.rt > l1.cell.rb, cell.indent > l1.cell.indent
     no labels: category.name.equals("STUB"), !cell.style.font.bold, cell.rt > l1.cell.rb, cell.rb < l2.cell.rt, cell.indent >= l1.cell.indent, cell.indent < l2.cell.indent
-    no cells: cl == 1, rt > l1.cell.rb, rb < l2.cell.rt, blank
+    no cells: cl == 1, rt > l1.cell.rb, rb < l2.cell.rt, blank, !tagged
   then
     set parent l1 to l2
 end
 
-rule #7
+rule #10
   when
     label l1: category.name.equals("STUB"), cell.rt > 1, cell.style.font.bold, cell.indent > 0, !cell.text.matches("([Uu]nited [Ss]tates)|([Tt]otal)")
     label l2: category.name.equals("STUB"), !cell.style.font.bold, cell.rt > l1.cell.rb, cell.indent == 0, parent == null
@@ -109,7 +139,7 @@ rule #7
     set parent l1 to l2
 end
 
-rule #8
+rule #11
   when
     label l1: category.name.equals("STUB"), cell.rt > 1, cell.style.horzAlignment == CENTER
     label l2: category.name.equals("STUB"), cell.rt > l1.cell.rb, cell.style.horzAlignment == GENERAL || cell.style.horzAlignment == LEFT, parent == null
@@ -118,7 +148,7 @@ rule #8
     set parent l1 to l2
 end
 
-rule #9
+rule #12
   when
     label l1: category.name.equals("STUB"), cell.rt == 1
     label l2: category.name.equals("STUB"), cell.rt > 1, parent == null
@@ -126,7 +156,7 @@ rule #9
     set parent l1 to l2
 end
 
-rule #10
+rule #13
   when
     label l1: category.name.matches("STUB([0-9])"), cell.rt == 1
     label l2: category.name.equals(l1.category.name), cell.rt > l1.cell.rb
@@ -134,7 +164,7 @@ rule #10
     set parent l1 to l2
 end
 
-rule #11
+rule #14
   when
     entry e
     label l: category.name.matches("STUB[0-9]?"), cell.rt == e.cell.rt, cell.rb == e.cell.rb
@@ -142,7 +172,7 @@ rule #11
     add label l to e
 end
 
-rule #12
+rule #15
   when
     label l1: category.name.equals("HEAD")
     label l2: category.name.equals("HEAD"), cell.rt > l1.cell.rb, cell.cl >= l1.cell.cl, cell.cr <= l1.cell.cr
@@ -151,7 +181,15 @@ rule #12
     set parent l1 to l2
 end
 
-rule #13
+rule #16
+  when
+    label l1: category.name.equals("HEAD1"), cell.cl == 1
+    label l2: category.name.equals("HEAD1"), cell.cl > 1
+  then
+    set parent l1 to l2
+end
+
+rule #17
   when
     entry e
     label l: category.name.equals("HEAD"), cell.cl <= e.cell.cl, cell.cr >= e.cell.cr
@@ -160,6 +198,13 @@ rule #13
     add label l to e
 end
 
+rule #18
+  when
+    entry e
+    label l: category.name.equals("HEAD1"), cell.cl <= e.cell.cl, cell.cr >= e.cell.cr
+  then
+    add label l to e
+end
 ```
 *[Download this ruleset](https://github.com/tabbydoc/examples/blob/master/tabbyxl/example_saus/rules/rules.crl)*
 
@@ -192,7 +237,7 @@ As a result you will get the following structure of your directory:
 ¦   L-- rules.crl
 +-- my_extractor/
 +-- extracted/
-L-- TabbyXL-1.1.0-jar-with-dependencies.jar
+L-- TabbyXL-1.1.1.jar
 ```
 
 Change to your directory that contains the unpacked data and `TabbyXL`
@@ -204,12 +249,12 @@ cd <path to your directory>
 
 To generate a Maven project containing the source code generated from the CRL ruleset, run the executable JAR with the following command:
 ```bash
-java -cp TabbyXL-1.1.0-jar-with-dependencies.jar ru.icc.td.tabbyxl.MvnGen rules/rules.crl my_extractor
+java -cp -cp TabbyXL-1.1.1.jar ru.icc.td.tabbyxl.MvnGen rules/rules.crl my_extractor
 ```
 
 > Please, check that you run `java` included in JDK. You also can try to use `"%JAVA_HOME%/bin/java"` instead of `java` as follows:
 ```bash
-    "%JAVA_HOME%/bin/java" -cp TabbyXL-1.1.0-jar-with-dependencies.jar ru.icc.td.tabbyxl.MvnGen rules/rules.crl my_extractor
+"%JAVA_HOME%/bin/java" -cp TabbyXL-1.1.1.jar ru.icc.td.tabbyxl.MvnGen rules/rules.crl my_extractor
 ```
 
 See the created project in the output directory `my_extractor`.
@@ -222,8 +267,8 @@ The created project has the directory structure in accordance with Maven convent
 ¦           L-- generated/
 ¦           ¦   +-- TableConsumer1.java <generated from Rule1>
 ¦           ¦   +-- ...
-¦           ¦   L-- TableConsumer13.java <generated from Rule13>
-¦           L-- SpreadsheetTableCanonicalizer.java <Main-class>
+¦           ¦   L-- TableConsumer18.java <generated from Rule18>
+¦           L-- SpreadsheetDataExtractorApp.java <Main-class>
 L-- pom.xml <POM file>
 ```
 
@@ -252,8 +297,7 @@ cd ..
 
 To correct the source tables by HeadRecog utility, run `TabbyXL` with the following command:
 ```bash
-java -Xmx1024M -cp TabbyXL-1.1.1.jar 
-ru.icc.td.tabbyxl.HRecog -input data/tables_original.xlsx -output data/tables_autocorrected.xlsx
+java -Xmx1024M -cp TabbyXL-1.1.1.jar  ru.icc.td.tabbyxl.HeadRecog -input data/tables_original.xlsx -output data/tables_autocorrected.xlsx
 ```
 
 As a result, the corrected tables should be written in the workbook `data/tables_autocorrected.xlsx`.
@@ -264,11 +308,11 @@ Exception in thread "main" java.lang.OutOfMemoryError: Java heap space
 ```
 Then you should prefer to use `java` included in JDK as follows:
 ```bash
-"%JAVA_HOME%/bin/java" -cp TabbyXL-1.1.1.jar ru.icc.td.tabbyxl.HeadRecog -input data/tables_original.xlsx -output data/tables_autocorrected.xlsx
+"%JAVA_HOME%/bin/java" -cp TabbyXL-1.1.1.jar  ru.icc.td.tabbyxl.HeadRecog -input data/tables_original.xlsx -output data/tables_autocorrected.xlsx
 ```
 Or you can configure more memory for your JVM as follows:
 ```bash
-java -Xmx2048M -cp TabbyXL-1.1.1.jar ru.icc.td.tabbyxl.HeadRecog -input data/tables_original.xlsx -output data/tables_autocorrected.xlsx
+java -Xmx2048M -cp TabbyXL-1.1.1.jar  ru.icc.td.tabbyxl.HeadRecog -input data/tables_original.xlsx -output data/tables_autocorrected.xlsx
 ```
 
 #### Case 1. Source tables without correction
@@ -306,7 +350,7 @@ cd <path to your directory>
 
 To evaluate the results of data extraction from not corrected tables, run `TabbyXL` with the following command:
 ```bash
-java -cp TabbyXL-1.1.0-jar-with-dependencies.jar ru.icc.td.tabbyxl.evaluation.Evaluator results/not_corrected data/gt >> eval.log
+java -cp TabbyXL-1.1.1.jar ru.icc.td.tabbyxl.evaluation.Evaluator extracted/from_original_tables gt >> eval_case1.log
 ```
 
 You can see the following SUMMARY OF RESULTS in `eval.log`:
@@ -320,7 +364,7 @@ You can see the following SUMMARY OF RESULTS in `eval.log`:
 
 To evaluate the results of data extraction from tables corrected automatically by using HeadRecog, run `TabbyXL` with the following command:
 ```bash
-java -cp TabbyXL-1.1.0-jar-with-dependencies.jar ru.icc.td.tabbyxl.evaluation.Evaluator results/corrected_auto data/gt >> eval.log
+java -cp TabbyXL-1.1.1.jar ru.icc.td.tabbyxl.evaluation.Evaluator extracted/from_autocorrected_tables gt >> eval_case2.log
 ```
 
 You can see the following SUMMARY OF RESULTS in `eval.log`:
@@ -333,7 +377,7 @@ You can see the following SUMMARY OF RESULTS in `eval.log`:
 
 To evaluate the results of data extraction from tables corrected manually by experts, run `TabbyXL` with the following command:
 ```bash
-java -cp TabbyXL-1.1.0-jar-with-dependencies.jar ru.icc.td.tabbyxl.evaluation.Evaluator results/corrected_man data/gt >> eval.log
+java -cp TabbyXL-1.1.1.jar ru.icc.td.tabbyxl.evaluation.Evaluator extracted/from_reference_tables gt >> eval_case3.log
 ```
 
 You can see the following SUMMARY OF RESULTS in `eval.log`:
