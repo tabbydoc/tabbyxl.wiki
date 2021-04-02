@@ -26,20 +26,22 @@ Originally, 1369 of SAUS tables was collected and published by Chen and Cafarell
 
 ## Ruleset
 
-The ruleset consists of 13 CRL-rules for analysis and interparertation of SAUS tables:
+The ruleset consists of 18 CRL-rules for analysis and interparertation of SAUS tables:
 <![endif]-->
 
  - Rule #1 removes next line characters from the textual content of a
    cell. 
- - Rule #2 creates and categorize a label in a stub-head cell.
- - Rule #3 creates and categorize a label in a stub cell. 
- - Rule #4 creates and categorize a label in a head cell. 
- - Rule #5 creates an entry in a body cell. 
- - Rules #6-10 create a parent-child pair from two labels in stub cells (each rule for a for a separate layout trick used in a stub).
-  - Rule #10 creates a parent-child pair from two labels in stub cells. 
-  - Rule #11 associates a label originated from a stub cell with an entry. 
-  - Rule #12 creates a parent-child pair from two labels in head cells. 
-  - Rule #13 associates a label originated from a head cell with an entry.
+ - Rules #2-3 creates and categorize a label in a cut-in cell.
+ - Rules #4-5 creates and categorize a label in a stub-head cell.
+ - Rule #6 creates and categorize a label in a cut-in cell.
+ - Rule #7 creates and categorize a label in a head cell. 
+ - Rule #8 creates an entry in a body cell. 
+ - Rules #9-13 create a parent-child pair from two labels in stub cells (each rule for a for a separate layout trick used in a stub).
+  - Rule #14 associates a label originated from a stub cell with an entry. 
+  - Rule #15 creates a parent-child pair from two labels in head cells. 
+  - Rule #16 creates a parent-child pair from two labels in cut-in cells. 
+  - Rule #17 associates a label originated from a head cell with an entry.
+  - Rule #18 associates a label originated from a cut-in cell with an entry.
 
 ```
 import static ru.icc.td.tabbyxl.model.style.HorzAlignment.*
@@ -310,10 +312,7 @@ Then you should prefer to use `java` included in JDK as follows:
 ```bash
 "%JAVA_HOME%/bin/java" -cp TabbyXL-1.1.1.jar  ru.icc.td.tabbyxl.HeadRecog -input data/tables_original.xlsx -output data/tables_autocorrected.xlsx
 ```
-Or you can configure more memory for your JVM as follows:
-```bash
-java -Xmx2048M -cp TabbyXL-1.1.1.jar  ru.icc.td.tabbyxl.HeadRecog -input data/tables_original.xlsx -output data/tables_autocorrected.xlsx
-```
+Or you can configure more memory for your JVM by setting `-Xmx`-option.
 
 #### Case 1. Source tables without correction
 
