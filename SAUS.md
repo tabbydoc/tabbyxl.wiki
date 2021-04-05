@@ -239,6 +239,9 @@ As a result you will get the following structure of your directory:
 ¦   L-- rules.crl
 +-- my_extractor/
 +-- extracted/
+¦   +-- from_original_tables/
+¦   +-- from_autocorrected_tables/
+¦   L-- from_reference_tables/
 L-- TabbyXL-1.1.1.jar
 ```
 
