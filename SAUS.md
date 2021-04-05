@@ -1,4 +1,4 @@
-This example demonstrates how the software platform can be applied to extract data from spreadsheet tables of government statistics in real-world settings.
+This case study demonstrates how the software platform can be applied to extract data from spreadsheet tables of government statistics in real-world settings.
 
 ## Contents
 
@@ -26,8 +26,7 @@ Originally, 1369 of SAUS tables was collected and published by Chen and Cafarell
 
 ## Ruleset
 
-The ruleset consists of 18 CRL-rules for analysis and interparertation of SAUS tables:
-<![endif]-->
+The ruleset consists of 18 CRL-rules for analysis and interpretation of SAUS tables:
 
  - Rule #1 removes next line characters from the textual content of a
    cell. 
