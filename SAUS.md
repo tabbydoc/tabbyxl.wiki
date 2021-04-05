@@ -224,7 +224,7 @@ Download and install [Apache Maven](https://maven.apache.org).
 
 > Note that this is needed to build the executable JAR file from the generated source code.
 
-Download and unpack [zip archive](https://github.com/tabbydoc/examples/blob/master/tabbyxl/example1.zip) that contains the data files of this example into your directory.
+Download and unpack [zip archive](https://github.com/tabbydoc/examples/blob/master/tabbyxl/saus200.zip) that contains the data files of this example into your directory.
 
 Download and unpack [`tabbyxl-1.1.1.zip`](https://github.com/tabbydoc/tabbyxl/releases/tag/v1.1.1) into this directory.
 
