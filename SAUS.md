@@ -8,6 +8,7 @@ This case study demonstrates how the software platform can be applied to extract
   - [Deploy software and data](#deploy-software-and-data)
   - [Generate source code of Extractor](#generate-source-code-of-extractor)
   - [Build Extractor](#build-extractor)
+  - [Correct source tables](#correct-source-tables)
   - [Extract data from tables](#extract-data-from-tables)
   - [Evaluate results](#evaluate-results)
 
@@ -292,7 +293,7 @@ mvn clean install
 ```
 See the results of the building executable application (JAR file) in the direcory `my_extractor/target`
 
-### Correct source tables automatically
+### Correct source tables
 
 Сhange to your directory that contains the unpacked data and `TabbyXL`:
 ```bash
@@ -315,6 +316,8 @@ Then you should prefer to use `java` included in JDK as follows:
 "%JAVA_HOME%/bin/java" -cp TabbyXL-1.1.1.jar  ru.icc.td.tabbyxl.HeadRecog -input data/tables_original.xlsx -output data/tables_autocorrected.xlsx
 ```
 Or you can configure more memory for your JVM by setting `-Xmx`-option.
+
+### Extract data from tables
 
 #### Case 1. Source tables without correction
 
