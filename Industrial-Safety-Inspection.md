@@ -231,3 +231,14 @@ java -jar TabbyXL-1.1.0-jar-with-dependencies.jar -input form2/data/tables.xlsx 
 Please, check that you run `java` included in JDK. You also can try to use `"%JAVA_HOME%/bin/java"` instead of `java` as follows.*
 
 See the extracted data in the output directories `form1/results/crl2j/extracted` and `form2/results/crl2j/extracted`.
+
+
+**Step 7.** Download and install [Personal Knowledge Base Designer (PKBD)](http://www.knowledge-core.ru/index.php?p=pkbd&lan=en).
+
+**Step 8.** Run the PKBD.
+
+**Step 9.** Load resulted TabbyXL data via the following PKBD Top Menu: "File->Import->TabbyXL canonical Tables (.csv)"
+
+<p><img src="https://github.com/tabbydoc/images/blob/master/pkbd/import_canonical_tables.png" alt="..." width="350"/></p>
+
+> Figure 
