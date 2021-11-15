@@ -237,35 +237,35 @@ See the extracted data in the output directories `form1/results/crl2j/extracted`
 
 **Step 8.** Run `PKBD`.
 
-**Step 9.** Load resulted TabbyXL data via the following PKBD Top Menu: "File->Import->TabbyXL canonical Tables (.csv)"
+**Step 9.** Load resulted `TabbyXL` data via the following `PKBD` Top Menu: "File->Import->TabbyXL canonical Tables (.csv)"
 
 <p><img src="https://github.com/tabbydoc/images/blob/master/pkbd/import_canonical_tables.png" alt="Import canonical tables" width="600"/></p>
 
-> Figure 1
+> Figure depicts the call the TabbyXL integration module
 
 **Step 9.1.** Select strategies for elements aggregation.
 
 <p><img src="https://github.com/tabbydoc/images/blob/master/pkbd/aggregation_strategies.png" alt="Aggregation strategies" width="400"/></p>
 
-> Figure 2
+> Figure depicts the selection of strategies for extracted elements aggregation
 
 **Step 9.2.** Select importing elements.
 
 <p><img src="https://github.com/tabbydoc/images/blob/master/pkbd/select_elements.png" alt="Select table elements" width="650"/></p>
 
-> Figure 3
+> Figure depicts the selection of importing extracted elements
 
 **Step 10.** Clarify importing elements.
 
 <p><img src="https://github.com/tabbydoc/images/blob/master/pkbd/rvml_schema.png" alt="RVML schema tab" width="800"/></p>
 
-> Figure 4
+> Figure depicts the preview of extracted elements in the form of a logical rule
 
 **Step 11.** Generate source codes.
 
 <p><img src="https://github.com/tabbydoc/images/blob/master/pkbd/clips_code.png" alt="CLIPS code tab" width="800"/></p>
 
-> Figure 5
+> Figure depicts the preview of generated code of a knowledge base
 
 [Here](http://www.knowledge-core.ru/downloads/pkbd/demos/importing-a-tabbyxl-file.avi) you can download a video describing steps 9-11.
 
