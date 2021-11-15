@@ -232,20 +232,19 @@ Please, check that you run `java` included in JDK. You also can try to use `"%JA
 
 See the extracted data in the output directories `form1/results/crl2j/extracted` and `form2/results/crl2j/extracted`.
 
-
 **Step 7.** Download and install [Personal Knowledge Base Designer (PKBD)](http://www.knowledge-core.ru/index.php?p=pkbd&lan=en).
 
 **Step 8.** Run `PKBD`.
 
 **Step 9.** Load resulted `TabbyXL` data via the following `PKBD` Top Menu: "File->Import->TabbyXL canonical Tables (.csv)"
 
-<p><img src="https://github.com/tabbydoc/images/blob/master/pkbd/import_canonical_tables.png" alt="Import canonical tables" width="600"/></p>
+<kbd><img src="https://github.com/tabbydoc/images/blob/master/pkbd/import_canonical_tables.png" alt="Import canonical tables" width="600"/></kbd>
 
 > Figure depicts the call the TabbyXL integration module
 
 **Step 9.1.** Select strategies for elements aggregation.
 
-<p><img src="https://github.com/tabbydoc/images/blob/master/pkbd/aggregation_strategies.png" alt="Aggregation strategies" width="400"/></p>
+<kbd><img src="https://github.com/tabbydoc/images/blob/master/pkbd/aggregation_strategies.png" alt="Aggregation strategies" width="400"/></kbd>
 
 > Figure depicts the selection of strategies for extracted elements aggregation
 
@@ -257,13 +256,13 @@ See the extracted data in the output directories `form1/results/crl2j/extracted`
 
 **Step 10.** Clarify importing elements.
 
-<p><img src="https://github.com/tabbydoc/images/blob/master/pkbd/rvml_schema.png" alt="RVML schema tab" width="800"/></p>
+<kbd><img src="https://github.com/tabbydoc/images/blob/master/pkbd/rvml_schema.png" alt="RVML schema tab" width="800"/></kbd>
 
 > Figure depicts the preview of extracted elements in the form of a logical rule
 
 **Step 11.** Generate source codes.
 
-<p><img src="https://github.com/tabbydoc/images/blob/master/pkbd/clips_code.png" alt="CLIPS code tab" width="800"/></p>
+<kbd><img src="https://github.com/tabbydoc/images/blob/master/pkbd/clips_code.png" alt="CLIPS code tab" width="800"/></kbd>
 
 > Figure depicts the preview of generated code of a knowledge base
 
