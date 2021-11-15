@@ -251,7 +251,7 @@ See the extracted data in the output directories `form1/results/crl2j/extracted`
 
 **Step 9.2.** Select importing elements.
 
-<p><img src="https://github.com/tabbydoc/images/blob/master/pkbd/select_elements.png" alt="Select table elements" width="650"/></p>
+<p><img src="https://github.com/tabbydoc/images/blob/master/pkbd/select_elements.png" alt="Select table elements" width="550" border="2"/></p>
 
 > Figure depicts the selection of importing extracted elements
 
