@@ -235,10 +235,10 @@ See the extracted data in the output directories `form1/results/crl2j/extracted`
 
 **Step 7.** Download and install [Personal Knowledge Base Designer (PKBD)](http://www.knowledge-core.ru/index.php?p=pkbd&lan=en).
 
-**Step 8.** Run the PKBD.
+**Step 8.** Run `PKBD`.
 
 **Step 9.** Load resulted TabbyXL data via the following PKBD Top Menu: "File->Import->TabbyXL canonical Tables (.csv)"
 
-<p><img src="https://github.com/tabbydoc/images/blob/master/pkbd/import_canonical_tables.png" alt="..." width="350"/></p>
+<p><img src="https://github.com/tabbydoc/images/blob/master/pkbd/import_canonical_tables.png" alt="..." width="700"/></p>
 
 > Figure 
