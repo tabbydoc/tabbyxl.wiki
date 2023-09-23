@@ -1,3 +1,4 @@
+```java
 import static ru.icc.td.tabbyxl.model.style.HorzAlignment.*
 
 rule #1
@@ -161,3 +162,4 @@ rule #18
   then
     add label l to e
 end
+```
